@@ -121,6 +121,7 @@
         },
         elf: {}
       };
+      if (settings.parent_pin) cfg.nice.pin = settings.parent_pin;
       if (settings.language) cfg.language = settings.language;
       if (settings.date) cfg.date = settings.date;
       if (settings.target) cfg.hero.target = settings.target;
@@ -862,6 +863,11 @@
 
           <section class="np-sec">
             <h3 class="np-sec-title">${escapeHtml(L.sec_kiosk)}</h3>
+            <div class="np-field">
+              <label for="np-parent-pin">${escapeHtml(L.lbl_parent_pin)}</label>
+              <input class="np-input" id="np-parent-pin" type="password" inputmode="numeric" maxlength="16" autocomplete="off" placeholder="${escapeHtml(L.ph_parent_pin)}" value="${escapeHtml(settings.parent_pin)}">
+              <p class="np-hint">${escapeHtml(L.hint_parent_pin)}</p>
+            </div>
             <label class="np-check">
               <input type="checkbox" id="np-kid-lock" ${settings.kid_lock ? "checked" : ""}>
               <span>${escapeHtml(L.lbl_kid_lock)}</span>
@@ -989,6 +995,11 @@
       $("np-overlay").addEventListener("change", e => updateSettings({ overlay: e.target.value }));
       $("np-cctv").addEventListener("change", e => updateSettings({ cctv_style: e.target.value }));
       $("np-snow").addEventListener("change", e => updateSettings({ snow: e.target.checked }));
+      $("np-parent-pin").addEventListener("change", e => {
+        const raw = e.target.value.trim().slice(0, 16);
+        updateSettings({ parent_pin: raw });
+        e.target.value = settings.parent_pin;
+      });
       $("np-kid-lock").addEventListener("change", e => updateSettings({ kid_lock: e.target.checked }));
       $("np-wake-lock").addEventListener("change", e => {
         const on = e.target.checked;

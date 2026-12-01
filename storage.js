@@ -28,6 +28,7 @@
     cctv_style: "color",
     snow: true,
     kid_lock: false,
+    parent_pin: "",
     wake_lock: false,
     sound_enabled: false,
     pulse_opt_out: false,
@@ -114,6 +115,8 @@
 
     if (typeof raw.snow === "boolean") out.snow = raw.snow;
     if (typeof raw.kid_lock === "boolean") out.kid_lock = raw.kid_lock;
+    const pin = String(raw.parent_pin != null && raw.parent_pin !== false ? raw.parent_pin : "").trim().slice(0, 16);
+    if (pin) out.parent_pin = pin;
     if (typeof raw.wake_lock === "boolean") out.wake_lock = raw.wake_lock;
     if (typeof raw.sound_enabled === "boolean") out.sound_enabled = raw.sound_enabled;
     if (typeof raw.pulse_opt_out === "boolean") out.pulse_opt_out = raw.pulse_opt_out;

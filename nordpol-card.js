@@ -3,7 +3,7 @@
    Cam clips stream from CAM_REMOTE_DIR (GitHub Pages) by default. Your own /local/nordpol clips are used with
    cams.prefer_files: true (local first) or cams.remote: false (local only, never contacts github.io). */
 (() => {
-const VER = "2.6.1";
+const VER = "2.6.2";
 const REPO_URL = "https://github.com/DKAnord/nordpol-card";
 /* === Camera periods (override in card config: periods / file_dir). Each period starts at "from" (local time). === */
 const CAM_PERIODS = [
@@ -47,6 +47,7 @@ const I18N = {
   periods:{morning:"🌅 morgen", day:"☀️ dag", evening:"🌙 aften", morgen:"🌅 morgen", dag:"☀️ dag", aften:"🌙 aften"},
   nice_title:"⭐ Artig-listen", nice_sub:"Julemandens notesbog", parent:"🔓 Forældre-tilstand (lukker selv efter 2 min)",
   why:"Hvad skete der? (fx hjalp med at dække bord)", log_title:"📜 Nisseloggen", no_log:"Ingen notater endnu…", hold:"🔒 hold på overskriften i 1 sek.",
+  hold_pin:"🔒 hold 1 sek. · PIN", pin_title:"🔒 Forældre-PIN", pin_wrong:"Forkert PIN – prøv igen", pin_ph:"Indtast PIN", pin_unlock:"Lås op",
   lv:["Uh-oh… kul i sokken? 🪨","Nisserne holder øje 👀","Næsten artig 🙂","Artig ⭐","SUPER-artig 🌟"],
   reset:"🔄 Nulstil artig-listen", reset_q:"Nulstil artig-listen?", reset_txt:"Alle børn sættes til deres startpoint, og nisseloggen starter forfra.",
   yes_reset:"Ja, nulstil", cancel:"Annullér", new_start:"Ny start – nisserne holder øje! 👀",
@@ -114,6 +115,7 @@ const I18N = {
   periods:{morning:"🌅 morgon", day:"☀️ dag", evening:"🌙 kväll", morgen:"🌅 morgon", dag:"☀️ dag", aften:"🌙 kväll"},
   nice_title:"⭐ Snällistan", nice_sub:"Tomtens anteckningsbok", parent:"🔓 Föräldraläge (stängs efter 2 min)",
   why:"Vad hände? (t.ex. hjälpte till att duka)", log_title:"📜 Nisseloggbok", no_log:"Inga anteckningar än…", hold:"🔒 håll på rubriken i 1 sek.",
+  hold_pin:"🔒 håll 1 sek. · PIN", pin_title:"🔒 Föräldra-PIN", pin_wrong:"Fel PIN – försök igen", pin_ph:"Ange PIN", pin_unlock:"Lås upp",
   lv:["Oj då… kol i strumpan? 🪨","Nissarna håller koll 👀","Nästan snäll 🙂","Snäll ⭐","SUPERsnäll 🌟"],
   reset:"🔄 Nollställ snällistan", reset_q:"Nollställa snällistan?", reset_txt:"Alla barn får tillbaka sin startpoäng och nisseloggen börjar om.",
   yes_reset:"Ja, nollställ", cancel:"Avbryt", new_start:"Nystart – nissarna håller koll! 👀",
@@ -181,6 +183,7 @@ const I18N = {
   periods:{morning:"🌅 morning", day:"☀️ day", evening:"🌙 evening", morgen:"🌅 morning", dag:"☀️ day", aften:"🌙 evening"},
   nice_title:"⭐ Nice list", nice_sub:"Santa's notebook", parent:"🔓 Parent mode (closes after 2 min)",
   why:"What happened? (e.g. helped set the table)", log_title:"📜 Elf log", no_log:"No notes yet…", hold:"🔒 hold the title for 1 sec.",
+  hold_pin:"🔒 hold 1 sec. · PIN", pin_title:"🔒 Parent PIN", pin_wrong:"Wrong PIN – try again", pin_ph:"Enter PIN", pin_unlock:"Unlock",
   lv:["Uh-oh… coal in the stocking? 🪨","The elves are watching 👀","Almost nice 🙂","Nice ⭐","SUPER nice 🌟"],
   reset:"🔄 Reset nice list", reset_q:"Reset the nice list?", reset_txt:"Every child goes back to their starting score and the elf log starts over.",
   yes_reset:"Yes, reset", cancel:"Cancel", new_start:"Fresh start – the elves are watching! 👀",
@@ -248,6 +251,7 @@ const I18N = {
   periods:{morning:"🌅 matin", day:"☀️ journée", evening:"🌙 soir", morgen:"🌅 matin", dag:"☀️ journée", aften:"🌙 soir"},
   nice_title:"⭐ Liste des enfants sages", nice_sub:"Le carnet du Père Noël", parent:"🔓 Mode parents (se ferme après 2 min)",
   why:"Que s’est-il passé ? (ex. a aidé à mettre la table)", log_title:"📜 Journal des lutins", no_log:"Aucune note pour l’instant…", hold:"🔒 maintenir le titre 1 sec.",
+  hold_pin:"🔒 maintenir 1 s · PIN", pin_title:"🔒 Code PIN parents", pin_wrong:"Code PIN incorrect – réessayez", pin_ph:"Saisir le code PIN", pin_unlock:"Déverrouiller",
   lv:["Oups… du charbon dans la chaussette ? 🪨","Les lutins observent 👀","Presque sage 🙂","Sage ⭐","SUPER sage 🌟"],
   reset:"🔄 Réinitialiser la liste", reset_q:"Réinitialiser la liste des enfants sages ?", reset_txt:"Chaque enfant revient à son score de départ et le journal des lutins repart à zéro.",
   yes_reset:"Oui, réinitialiser", cancel:"Annuler", new_start:"Nouveau départ – les lutins observent ! 👀",
@@ -315,6 +319,7 @@ const I18N = {
   periods:{morning:"🌅 Morgen", day:"☀️ Tag", evening:"🌙 Abend", morgen:"🌅 Morgen", dag:"☀️ Tag", aften:"🌙 Abend"},
   nice_title:"⭐ Artig-Liste", nice_sub:"Notizbuch des Weihnachtsmanns", parent:"🔓 Elternmodus (schließt nach 2 Min.)",
   why:"Was ist passiert? (z. B. beim Tischdecken geholfen)", log_title:"📜 Wichtel-Logbuch", no_log:"Noch keine Einträge…", hold:"🔒 Titel 1 Sek. gedrückt halten",
+  hold_pin:"🔒 1 Sek. halten · PIN", pin_title:"🔒 Eltern-PIN", pin_wrong:"Falsche PIN – nochmal versuchen", pin_ph:"PIN eingeben", pin_unlock:"Entsperren",
   lv:["Oh-oh… Kohle im Stiefel? 🪨","Die Wichtel schauen zu 👀","Fast artig 🙂","Artig ⭐","SUPER artig 🌟"],
   reset:"🔄 Liste zurücksetzen", reset_q:"Artig-Liste zurücksetzen?", reset_txt:"Alle Kinder werden auf ihren Startwert zurückgesetzt und das Wichtel-Logbuch beginnt von vorn.",
   yes_reset:"Ja, zurücksetzen", cancel:"Abbrechen", new_start:"Neustart – die Wichtel schauen zu! 👀",
@@ -382,6 +387,7 @@ const I18N = {
   periods:{morning:"🌅 mañana", day:"☀️ día", evening:"🌙 noche", morgen:"🌅 mañana", dag:"☀️ día", aften:"🌙 noche"},
   nice_title:"⭐ Lista de niños buenos", nice_sub:"El cuaderno de Papá Noel", parent:"🔓 Modo padres (se cierra en 2 min)",
   why:"¿Qué pasó? (p. ej. ayudó a poner la mesa)", log_title:"📜 Diario de los elfos", no_log:"Aún no hay notas…", hold:"🔒 mantén pulsado el título 1 seg.",
+  hold_pin:"🔒 mantén 1 s · PIN", pin_title:"🔒 PIN de padres", pin_wrong:"PIN incorrecto – inténtalo de nuevo", pin_ph:"Introduce el PIN", pin_unlock:"Desbloquear",
   lv:["Uy… ¿carbón en el calcetín? 🪨","Los elfos están mirando 👀","Casi bueno 🙂","Bueno ⭐","¡SÚPER bueno! 🌟"],
   reset:"🔄 Reiniciar lista", reset_q:"¿Reiniciar la lista de niños buenos?", reset_txt:"Todos los niños volverán a su puntuación inicial y el diario de los elfos empezará de cero.",
   yes_reset:"Sí, reiniciar", cancel:"Cancelar", new_start:"¡Nuevo comienzo – los elfos están mirando! 👀",
@@ -449,6 +455,7 @@ const I18N = {
   periods:{morning:"🌅 morgen",day:"☀️ dag",evening:"🌙 kveld",morgen:"🌅 morgen",dag:"☀️ dag",aften:"🌙 kveld"},
   nice_title:"⭐ Snillelisten", nice_sub:"Julenissens notatbok", parent:"🔓 Foreldremodus (lukkes etter 2 min)",
   why:"Hva skjedde? (f.eks. hjalp til med å dekke bordet)", log_title:"📜 Nisselogg", no_log:"Ingen notater ennå…", hold:"🔒 hold inne tittelen i 1 sek.",
+  hold_pin:"🔒 hold 1 sek. · PIN", pin_title:"🔒 Foreldre-PIN", pin_wrong:"Feil PIN – prøv igjen", pin_ph:"Skriv inn PIN", pin_unlock:"Lås opp",
   lv:["Uh-oh… kull i strømpen? 🪨","Nissene holder øye 👀","Nesten snill 🙂","Snill ⭐","SUPER-snill 🌟"],
   reset:"🔄 Nullstill snillelisten", reset_q:"Nullstille snillelisten?",
   reset_txt:"Hvert barn settes tilbake til startpoengsummen, og nisselogen starter på nytt.",
@@ -489,6 +496,7 @@ const I18N = {
   periods:{morning:"🌅 ochtend",day:"☀️ dag",evening:"🌙 avond",morgen:"🌅 ochtend",dag:"☀️ dag",aften:"🌙 avond"},
   nice_title:"⭐ Lieve lijst", nice_sub:"Het notitieboek van de Kerstman", parent:"🔓 Oudermodus (sluit na 2 min)",
   why:"Wat gebeurde er? (bijv. hielp de tafel te dekken)", log_title:"📜 Elfenlogboek", no_log:"Nog geen aantekeningen…", hold:"🔒 houd de titel 1 sec. ingedrukt.",
+  hold_pin:"🔒 houd 1 sec. · PIN", pin_title:"🔒 Ouder-PIN", pin_wrong:"Verkeerde PIN – probeer opnieuw", pin_ph:"Voer PIN in", pin_unlock:"Ontgrendelen",
   lv:["Uh-oh… kool in de sok? 🪨","De elfen kijken mee 👀","Bijna lief 🙂","Lief ⭐","SUPER lief 🌟"],
   reset:"🔄 Lieve lijst resetten", reset_q:"De lieve lijst resetten?",
   reset_txt:"Elk kind gaat terug naar de startscore en het elfenlogboek begint opnieuw.",
@@ -529,6 +537,7 @@ const I18N = {
   periods:{morning:"🌅 aamu",day:"☀️ päivä",evening:"🌙 ilta",morgen:"🌅 aamu",dag:"☀️ päivä",aften:"🌙 ilta"},
   nice_title:"⭐ Kilttilista", nice_sub:"Joulupukin muistikirja", parent:"🔓 Vanhempien tila (sulkeutuu 2 min kuluttua)",
   why:"Mitä tapahtui? (esim. auttoi kattamaan pöydän)", log_title:"📜 Tonttuloki", no_log:"Ei merkintöjä vielä…", hold:"🔒 pidä otsikkoa painettuna 1 s.",
+  hold_pin:"🔒 pidä 1 s · PIN", pin_title:"🔒 Vanhempien PIN", pin_wrong:"Väärä PIN – yritä uudelleen", pin_ph:"Syötä PIN", pin_unlock:"Avaa",
   lv:["Voi ei… kiviä sukkaan? 🪨","Tontut tarkkailevat 👀","Melkein kiltti 🙂","Kiltti ⭐","SUPER-kiltti 🌟"],
   reset:"🔄 Nollaa kilttilista", reset_q:"Nollataanko kilttilista?",
   reset_txt:"Jokainen lapsi palaa aloituspisteisiin, ja tonttuloki alkaa alusta.",
@@ -569,6 +578,7 @@ const I18N = {
   periods:{morning:"🌅 poranek",day:"☀️ dzień",evening:"🌙 wieczór",morgen:"🌅 poranek",dag:"☀️ dzień",aften:"🌙 wieczór"},
   nice_title:"⭐ Lista grzecznych", nice_sub:"Notatnik Świętego Mikołaja", parent:"🔓 Tryb rodzica (zamyka się po 2 min)",
   why:"Co się stało? (np. pomógł nakryć do stołu)", log_title:"📜 Dziennik elfów", no_log:"Na razie brak notatek…", hold:"🔒 przytrzymaj tytuł przez 1 s.",
+  hold_pin:"🔒 przytrzymaj 1 s · PIN", pin_title:"🔒 PIN rodzica", pin_wrong:"Błędny PIN – spróbuj ponownie", pin_ph:"Wpisz PIN", pin_unlock:"Odblokuj",
   lv:["Ojej… węgiel w skarpecie? 🪨","Elfy patrzą 👀","Prawie grzeczny 🙂","Grzeczny ⭐","SUPER-grzeczny 🌟"],
   reset:"🔄 Resetuj listę grzecznych", reset_q:"Zresetować listę grzecznych?",
   reset_txt:"Każde dziecko wraca do swojej punktacji startowej, a dziennik elfów zaczyna się od nowa.",
@@ -609,6 +619,7 @@ const I18N = {
   periods:{morning:"🌅 mattina",day:"☀️ giorno",evening:"🌙 sera",morgen:"🌅 mattina",dag:"☀️ giorno",aften:"🌙 sera"},
   nice_title:"⭐ Lista dei buoni", nice_sub:"Il taccuino di Babbo Natale", parent:"🔓 Modalità genitori (si chiude dopo 2 min)",
   why:"Cos'è successo? (es. ha aiutato a apparecchiare)", log_title:"📜 Diario degli elfi", no_log:"Ancora nessuna nota…", hold:"🔒 tieni premuto il titolo per 1 sec.",
+  hold_pin:"🔒 tieni 1 sec. · PIN", pin_title:"🔒 PIN genitori", pin_wrong:"PIN errato – riprova", pin_ph:"Inserisci PIN", pin_unlock:"Sblocca",
   lv:["Uh-oh… carbone nella calza? 🪨","Gli elfi stanno guardando 👀","Quasi buono 🙂","Buono ⭐","SUPER buono 🌟"],
   reset:"🔄 Reimposta la lista dei buoni", reset_q:"Reimpostare la lista dei buoni?",
   reset_txt:"Ogni bambino torna al punteggio iniziale e il diario degli elfi riparte da capo.",
@@ -649,6 +660,7 @@ const I18N = {
   periods:{morning:"🌅 manhã",day:"☀️ dia",evening:"🌙 noite",morgen:"🌅 manhã",dag:"☀️ dia",aften:"🌙 noite"},
   nice_title:"⭐ Lista dos bem-comportados", nice_sub:"O caderno do Pai Natal", parent:"🔓 Modo dos pais (fecha após 2 min)",
   why:"O que aconteceu? (p. ex. ajudou a pôr a mesa)", log_title:"📜 Diário dos elfos", no_log:"Ainda não há notas…", hold:"🔒 mantém o título premido durante 1 s.",
+  hold_pin:"🔒 premir 1 s · PIN", pin_title:"🔒 PIN dos pais", pin_wrong:"PIN incorreto – tente novamente", pin_ph:"Introduza o PIN", pin_unlock:"Desbloquear",
   lv:["Uh-oh… carvão na meia? 🪨","Os elfos estão a ver 👀","Quase bem-comportado 🙂","Bem-comportado ⭐","SUPER bem-comportado 🌟"],
   reset:"🔄 Repor a lista dos bem-comportados", reset_q:"Repor a lista dos bem-comportados?",
   reset_txt:"Cada criança volta à pontuação inicial e o diário dos elfos recomeça.",
@@ -689,6 +701,7 @@ const I18N = {
   periods:{morning:"🌅 ráno",day:"☀️ den",evening:"🌙 večer",morgen:"🌅 ráno",dag:"☀️ den",aften:"🌙 večer"},
   nice_title:"⭐ Seznam hodných", nice_sub:"Ježíškův zápisník", parent:"🔓 Režim rodičů (zavře se po 2 min)",
   why:"Co se stalo? (např. pomohl prostřít stůl)", log_title:"📜 Elfí deník", no_log:"Zatím žádné poznámky…", hold:"🔒 podržte titulek 1 s.",
+  hold_pin:"🔒 podržte 1 s · PIN", pin_title:"🔒 Rodičovský PIN", pin_wrong:"Špatný PIN – zkuste to znovu", pin_ph:"Zadejte PIN", pin_unlock:"Odemknout",
   lv:["Ouha… uhlí v punčoše? 🪨","Elfové se dívají 👀","Skoro hodný 🙂","Hodný ⭐","SUPER hodný 🌟"],
   reset:"🔄 Resetovat seznam hodných", reset_q:"Resetovat seznam hodných?",
   reset_txt:"Každé dítě se vrátí na svou startovní bodovou hodnotu a elfí deník začne znovu.",
@@ -729,6 +742,7 @@ const I18N = {
   periods:{morning:"🌅 reggel",day:"☀️ nappal",evening:"🌙 este",morgen:"🌅 reggel",dag:"☀️ nappal",aften:"🌙 este"},
   nice_title:"⭐ Jók listája", nice_sub:"A Mikulás aranykönyve", parent:"🔓 Szülői mód (2 perc után bezárul)",
   why:"Mi történt? (pl. segített megteríteni)", log_title:"📜 Manónapló", no_log:"Még nincs bejegyzés…", hold:"🔒 tartsd lenyomva a címet 1 mp-ig.",
+  hold_pin:"🔒 tartsd 1 mp-ig · PIN", pin_title:"🔒 Szülői PIN", pin_wrong:"Hibás PIN – próbáld újra", pin_ph:"Add meg a PIN-kódot", pin_unlock:"Feloldás",
   lv:["Jaj… virgács a csizmában? 🪵","A manók figyelnek 👀","Majdnem jó 🙂","Jó ⭐","SZUPER jó 🌟"],
   reset:"🔄 Lista visszaállítása", reset_q:"Visszaállítod a jók listáját?",
   reset_txt:"Minden gyerek visszakapja a kezdő pontszámát, és a manónapló elölről kezdődik.",
@@ -841,46 +855,46 @@ const OV_OPTS = OV_OPTS_L.en;
 const CCTV_OPTS = CCTV_OPTS_L.en;
 const VIEW_OPTS = VIEW_OPTS_L.en;
 const ED_T = {
- en: {view:"Camera layout",lang:"Language",tab:"Default tab",date:"Celebration date (MM-DD)",target:"Countdown target (MM-DD HH:MM)",until:"Countdown heading",eta:"Sleigh ETA (HH:MM)",store:"Nice list (Local To-do entity)",sel:"Select to-do list",log:"Elf log entity (optional)",dstart:"Default starting score",llines:"Visible log lines",ov:"Camera overlay",cctv:"CCTV filter style",df:"Camera clock format",foot:"Camera footer text",gl:"Camera signal glitch effect",hb:"Home button path (optional)",snow:"Falling snow in hero",tz:"Time zone (optional)",title:"Card title",sub:"Subtitle",elf_ent:"Custom elf entity (optional)",tip:"Tip: Advanced options (custom cams, strings, extra sleigh stops) are preserved in YAML."},
- da: {view:"Kamera-visning",lang:"Sprog",tab:"Startfane",date:"Festdato (MM-DD)",target:"Nedtællingsmål (MM-DD TT:MM)",until:"Nedtællingstekst",eta:"Kane-ankomst (TT:MM)",store:"Artig-liste (Local To-do entitet)",sel:"Vælg to-do liste",log:"Nisse-log entitet (valgfri)",dstart:"Startpoint som standard",llines:"Synlige loglinjer",ov:"Kamera-overlay",cctv:"CCTV-filterstil",df:"Kamera-ur format",foot:"Kamera-bundtekst",gl:"Kamera signal-glitch effekt",hb:"Hjem-knap sti (valgfri)",snow:"Snevejr i toppen",tz:"Tidszone (valgfri)",title:"Korttitel",sub:"Undertitel",elf_ent:"Brugerdefineret nisse-entitet (valgfri)",tip:"Tip: Avancerede felter (kameraer, tekster, ekstra stop) bevares i YAML."},
- fr: {view:"Disposition caméras",lang:"Langue",tab:"Onglet par défaut",date:"Date de fête (MM-JJ)",target:"Cible du compte à rebours (MM-JJ HH:MM)",until:"Titre du compte à rebours",eta:"Arrivée du traîneau (HH:MM)",store:"Liste des enfants sages (entité To-do)",sel:"Choisir une liste",log:"Entité journal des lutins (optionnel)",dstart:"Score de départ par défaut",llines:"Lignes de journal visibles",ov:"Superposition caméra",cctv:"Style de filtre CCTV",df:"Format de l’horloge caméra",foot:"Texte pied de carte caméra",gl:"Effet de brouillage caméra",hb:"Chemin bouton Accueil (optionnel)",snow:"Neige qui tombe dans l’en-tête",tz:"Fuseau horaire (optionnel)",title:"Titre de la carte",sub:"Sous-titre",elf_ent:"Entité lutin personnalisée (optionnel)",tip:"Astuce : Les options avancées (caméras, textes, arrêts) sont conservées en YAML."},
- de: {view:"Kamera-Ansicht",lang:"Sprache",tab:"Start-Tab",date:"Festtag (MM-TT)",target:"Countdown-Ziel (MM-TT HH:MM)",until:"Countdown-Überschrift",eta:"Schlitten-Ankunft (HH:MM)",store:"Artig-Liste (Local-To-do-Entität)",sel:"To-do-Liste wählen",log:"Wichtel-Log-Entität (optional)",dstart:"Standard-Startpunktzahl",llines:"Sichtbare Log-Zeilen",ov:"Kamera-Overlay",cctv:"CCTV-Filterstil",df:"Kamera-Uhrformat",foot:"Kamera-Fußzeile",gl:"Kamera-Signalstörung (Glitch)",hb:"Home-Button-Pfad (optional)",snow:"Schneefall im Kopfbereich",tz:"Zeitzone (optional)",title:"Kartentitel",sub:"Untertitel",elf_ent:"Benutzerdefinierte Wichtel-Entität (optional)",tip:"Tipp: Erweiterte Optionen (Kameras, Texte, Extra-Stopps) bleiben in YAML erhalten."},
- es: {view:"Vista de cámaras",lang:"Idioma",tab:"Pestaña inicial",date:"Fecha de celebración (MM-DD)",target:"Objetivo cuenta atrás (MM-DD HH:MM)",until:"Título cuenta atrás",eta:"Llegada del trineo (HH:MM)",store:"Lista de niños buenos (entidad To-do)",sel:"Seleccionar lista",log:"Entidad de registro élfico (opcional)",dstart:"Puntuación inicial por defecto",llines:"Líneas de registro visibles",ov:"Superposición de cámara",cctv:"Estilo de filtro CCTV",df:"Formato del reloj de cámara",foot:"Texto de pie de cámara",gl:"Efecto de interferencia en cámara",hb:"Ruta botón Inicio (opcional)",snow:"Nieve cayendo en la cabecera",tz:"Zona horaria (opcional)",title:"Título de la tarjeta",sub:"Subtítulo",elf_ent:"Entidad de elfo personalizada (opcional)",tip:"Consejo: Las opciones avanzadas (cámaras, textos, paradas) se conservan en YAML."},
- sv: {view:"Kameravy",lang:"Språk",tab:"Startflik",date:"Festdatum (MM-DD)",target:"Nedräkningsmål (MM-DD TT:MM)",until:"Nedräkningsrubrik",eta:"Slädens ankomst (TT:MM)",store:"Snällista (Local To-do-entitet)",sel:"Välj att göra-lista",log:"Nisselogg-entitet (valfri)",dstart:"Startpoäng som standard",llines:"Synliga loggrader",ov:"Kameraöverlägg",cctv:"CCTV-filterstil",df:"Format för kameraklocka",foot:"Kamerans sidfot",gl:"Signalstörningseffekt för kamera",hb:"Sökväg för hemknapp (valfri)",snow:"Snöfall i toppen",tz:"Tidszon (valfri)",title:"Korttitel",sub:"Underrubrik",elf_ent:"Egen nisse-entitet (valfri)",tip:"Tips: Avancerade inställningar (kameror, texter, extra stopp) bevaras i YAML."},
- nb: {view:"Kameravisning",lang:"Språk",tab:"Startfane",date:"Festdato (MM-DD)",target:"Nedtellingsmål (MM-DD TT:MM)",until:"Nedtellingsoverskrift",eta:"Sledeankomst (TT:MM)",store:"Snilleliste (Local To-do-entitet)",sel:"Velg gjøremålsliste",log:"Nisselogg-entitet (valgfri)",dstart:"Standard startpoeng",llines:"Synlige logglinjer",ov:"Kameraoverlegg",cctv:"CCTV-filterstil",df:"Format for kameraklokke",foot:"Kameratekst nederst",gl:"Glitch-effekt for kamerasignalet",hb:"Sti for hjem-knapp (valgfri)",snow:"Snøfall i toppen",tz:"Tidssone (valgfri)",title:"Korttittel",sub:"Undertittel",elf_ent:"Egendefinert nisse-entitet (valgfri)",tip:"Tips: Avanserte innstillinger (kameraer, tekster, ekstra stopp) beholdes i YAML."},
- nl: {view:"Camera-indeling",lang:"Taal",tab:"Standaardtabblad",date:"Feestdatum (MM-DD)",target:"Afteldoel (MM-DD UU:MM)",until:"Afteltitel",eta:"Aankomst arrenslee (UU:MM)",store:"Lieve lijst (Local To-do-entiteit)",sel:"Kies takenlijst",log:"Elfenlogboek-entiteit (optioneel)",dstart:"Standaard startscore",llines:"Zichtbare logregels",ov:"Camera-overlay",cctv:"CCTV-filterstijl",df:"Formaat cameraklok",foot:"Cameratekst onderaan",gl:"Camerasignaal-glitcheffect",hb:"Pad van de startknop (optioneel)",snow:"Vallende sneeuw bovenaan",tz:"Tijdzone (optioneel)",title:"Kaarttitel",sub:"Ondertitel",elf_ent:"Aangepaste elf-entiteit (optioneel)",tip:"Tip: geavanceerde opties (camera's, teksten, extra stops) blijven bewaard in YAML."},
- fi: {view:"Kameranäkymä",lang:"Kieli",tab:"Oletusvälilehti",date:"Juhlapäivä (KK-PP)",target:"Laskurin kohde (KK-PP TT:MM)",until:"Laskurin otsikko",eta:"Reen saapuminen (TT:MM)",store:"Kilttilista (Local To-do -entiteetti)",sel:"Valitse tehtävälista",log:"Tonttuloki-entiteetti (valinnainen)",dstart:"Oletusaloituspisteet",llines:"Näkyvät lokirivit",ov:"Kameran peittokuva",cctv:"CCTV-suodattimen tyyli",df:"Kamerakellon muoto",foot:"Kameran alatunniste",gl:"Kamerasignaalin häiriötehoste",hb:"Koti-painikkeen polku (valinnainen)",snow:"Putoavaa lunta yläosassa",tz:"Aikavyöhyke (valinnainen)",title:"Kortin otsikko",sub:"Alaotsikko",elf_ent:"Oma tonttu-entiteetti (valinnainen)",tip:"Vinkki: lisäasetukset (kamerat, tekstit, lisäpysähdykset) säilyvät YAML:ssä."},
- pl: {view:"Układ kamer",lang:"Język",tab:"Domyślna karta",date:"Data święta (MM-DD)",target:"Cel odliczania (MM-DD GG:MM)",until:"Nagłówek odliczania",eta:"Przyjazd sań (GG:MM)",store:"Lista grzecznych (encja Local To-do)",sel:"Wybierz listę zadań",log:"Encja dziennika elfów (opcjonalnie)",dstart:"Domyślna punktacja początkowa",llines:"Widoczne wiersze dziennika",ov:"Nakładka kamery",cctv:"Styl filtra CCTV",df:"Format zegara kamery",foot:"Stopka kamery",gl:"Efekt zakłócenia sygnału kamery",hb:"Ścieżka przycisku Strona główna (opcjonalnie)",snow:"Padający śnieg u góry",tz:"Strefa czasowa (opcjonalnie)",title:"Tytuł karty",sub:"Podtytuł",elf_ent:"Własna encja elfa (opcjonalnie)",tip:"Wskazówka: opcje zaawansowane (kamery, teksty, dodatkowe przystanki) zostają w YAML."},
- it: {view:"Layout telecamere",lang:"Lingua",tab:"Scheda predefinita",date:"Data della festa (MM-GG)",target:"Obiettivo conto alla rovescia (MM-GG HH:MM)",until:"Titolo del conto alla rovescia",eta:"Arrivo della slitta (HH:MM)",store:"Lista dei buoni (entità Local To-do)",sel:"Seleziona elenco attività",log:"Entità diario degli elfi (facoltativa)",dstart:"Punteggio iniziale predefinito",llines:"Righe visibili del diario",ov:"Sovrapposizione telecamera",cctv:"Stile filtro CCTV",df:"Formato orologio telecamera",foot:"Piè di pagina della telecamera",gl:"Effetto disturbo del segnale",hb:"Percorso del pulsante Home (facoltativo)",snow:"Neve che cade in alto",tz:"Fuso orario (facoltativo)",title:"Titolo della scheda",sub:"Sottotitolo",elf_ent:"Entità elfo personalizzata (facoltativa)",tip:"Suggerimento: le opzioni avanzate (telecamere, testi, tappe extra) restano nel YAML."},
- pt: {view:"Disposição das câmaras",lang:"Idioma",tab:"Separador predefinido",date:"Data da festa (MM-DD)",target:"Alvo da contagem (MM-DD HH:MM)",until:"Título da contagem",eta:"Chegada do trenó (HH:MM)",store:"Lista dos bem-comportados (entidade Local To-do)",sel:"Escolher lista de tarefas",log:"Entidade do diário dos elfos (opcional)",dstart:"Pontuação inicial predefinida",llines:"Linhas visíveis do diário",ov:"Sobreposição da câmara",cctv:"Estilo do filtro CCTV",df:"Formato do relógio da câmara",foot:"Rodapé da câmara",gl:"Efeito de interferência do sinal",hb:"Caminho do botão Início (opcional)",snow:"Neve a cair no topo",tz:"Fuso horário (opcional)",title:"Título do cartão",sub:"Subtítulo",elf_ent:"Entidade de elfo personalizada (opcional)",tip:"Dica: as opções avançadas (câmaras, textos, paragens extra) mantêm-se no YAML."},
- cs: {view:"Rozvržení kamer",lang:"Jazyk",tab:"Výchozí karta",date:"Datum svátku (MM-DD)",target:"Cíl odpočtu (MM-DD HH:MM)",until:"Nadpis odpočtu",eta:"Příjezd saní (HH:MM)",store:"Seznam hodných (entita Local To-do)",sel:"Vybrat seznam úkolů",log:"Entita elfího deníku (volitelné)",dstart:"Výchozí startovní skóre",llines:"Viditelné řádky deníku",ov:"Překryv kamery",cctv:"Styl filtru CCTV",df:"Formát hodin kamery",foot:"Zápatí kamery",gl:"Efekt rušení kamerového signálu",hb:"Cesta tlačítka Domů (volitelné)",snow:"Padající sníh nahoře",tz:"Časové pásmo (volitelné)",title:"Název karty",sub:"Podtitul",elf_ent:"Vlastní entita elfa (volitelné)",tip:"Tip: pokročilé volby (kamery, texty, další zastávky) zůstanou v YAML."},
- hu: {view:"Kameranézet",lang:"Nyelv",tab:"Kezdő lap",date:"Ünnepnap (HH-NN)",target:"Visszaszámlálás célja (HH-NN ÓÓ:PP)",until:"Visszaszámlálás címe",eta:"Szán érkezése (ÓÓ:PP)",store:"Jók listája (Local To-do entitás)",sel:"Teendőlista kiválasztása",log:"Manónapló entitás (opcionális)",dstart:"Alapértelmezett kezdő pontszám",llines:"Látható naplósorok",ov:"Kamera-átfedés",cctv:"CCTV-szűrő stílusa",df:"Kameraóra formátuma",foot:"Kamera lábléc szövege",gl:"Kamerajel-zavar effekt",hb:"Kezdőlap gomb útvonala (opcionális)",snow:"Hóesés a fejlécben",tz:"Időzóna (opcionális)",title:"Kártya címe",sub:"Alcím",elf_ent:"Saját manó entitás (opcionális)",tip:"Tipp: a haladó beállítások (saját kamerák, szövegek, extra szánmegállók) YAML-ben megmaradnak."}
+ en: {view:"Camera layout",lang:"Language",tab:"Default tab",date:"Celebration date (MM-DD)",target:"Countdown target (MM-DD HH:MM)",until:"Countdown heading",eta:"Sleigh ETA (HH:MM)",store:"Nice list (Local To-do entity)",sel:"Select to-do list",log:"Elf log entity (optional)",dstart:"Default starting score",llines:"Visible log lines",pin:"Parent PIN (optional)",ov:"Camera overlay",cctv:"CCTV filter style",df:"Camera clock format",foot:"Camera footer text",gl:"Camera signal glitch effect",hb:"Home button path (optional)",snow:"Falling snow in hero",tz:"Time zone (optional)",title:"Card title",sub:"Subtitle",elf_ent:"Custom elf entity (optional)",tip:"Tip: Advanced options (custom cams, strings, extra sleigh stops) are preserved in YAML."},
+ da: {view:"Kamera-visning",lang:"Sprog",tab:"Startfane",date:"Festdato (MM-DD)",target:"Nedtællingsmål (MM-DD TT:MM)",until:"Nedtællingstekst",eta:"Kane-ankomst (TT:MM)",store:"Artig-liste (Local To-do entitet)",sel:"Vælg to-do liste",log:"Nisse-log entitet (valgfri)",dstart:"Startpoint som standard",llines:"Synlige loglinjer",pin:"Forældre-PIN (valgfri)",ov:"Kamera-overlay",cctv:"CCTV-filterstil",df:"Kamera-ur format",foot:"Kamera-bundtekst",gl:"Kamera signal-glitch effekt",hb:"Hjem-knap sti (valgfri)",snow:"Snevejr i toppen",tz:"Tidszone (valgfri)",title:"Korttitel",sub:"Undertitel",elf_ent:"Brugerdefineret nisse-entitet (valgfri)",tip:"Tip: Avancerede felter (kameraer, tekster, ekstra stop) bevares i YAML."},
+ fr: {view:"Disposition caméras",lang:"Langue",tab:"Onglet par défaut",date:"Date de fête (MM-JJ)",target:"Cible du compte à rebours (MM-JJ HH:MM)",until:"Titre du compte à rebours",eta:"Arrivée du traîneau (HH:MM)",store:"Liste des enfants sages (entité To-do)",sel:"Choisir une liste",log:"Entité journal des lutins (optionnel)",dstart:"Score de départ par défaut",llines:"Lignes de journal visibles",pin:"Code PIN parents (optionnel)",ov:"Superposition caméra",cctv:"Style de filtre CCTV",df:"Format de l’horloge caméra",foot:"Texte pied de carte caméra",gl:"Effet de brouillage caméra",hb:"Chemin bouton Accueil (optionnel)",snow:"Neige qui tombe dans l’en-tête",tz:"Fuseau horaire (optionnel)",title:"Titre de la carte",sub:"Sous-titre",elf_ent:"Entité lutin personnalisée (optionnel)",tip:"Astuce : Les options avancées (caméras, textes, arrêts) sont conservées en YAML."},
+ de: {view:"Kamera-Ansicht",lang:"Sprache",tab:"Start-Tab",date:"Festtag (MM-TT)",target:"Countdown-Ziel (MM-TT HH:MM)",until:"Countdown-Überschrift",eta:"Schlitten-Ankunft (HH:MM)",store:"Artig-Liste (Local-To-do-Entität)",sel:"To-do-Liste wählen",log:"Wichtel-Log-Entität (optional)",dstart:"Standard-Startpunktzahl",llines:"Sichtbare Log-Zeilen",pin:"Eltern-PIN (optional)",ov:"Kamera-Overlay",cctv:"CCTV-Filterstil",df:"Kamera-Uhrformat",foot:"Kamera-Fußzeile",gl:"Kamera-Signalstörung (Glitch)",hb:"Home-Button-Pfad (optional)",snow:"Schneefall im Kopfbereich",tz:"Zeitzone (optional)",title:"Kartentitel",sub:"Untertitel",elf_ent:"Benutzerdefinierte Wichtel-Entität (optional)",tip:"Tipp: Erweiterte Optionen (Kameras, Texte, Extra-Stopps) bleiben in YAML erhalten."},
+ es: {view:"Vista de cámaras",lang:"Idioma",tab:"Pestaña inicial",date:"Fecha de celebración (MM-DD)",target:"Objetivo cuenta atrás (MM-DD HH:MM)",until:"Título cuenta atrás",eta:"Llegada del trineo (HH:MM)",store:"Lista de niños buenos (entidad To-do)",sel:"Seleccionar lista",log:"Entidad de registro élfico (opcional)",dstart:"Puntuación inicial por defecto",llines:"Líneas de registro visibles",pin:"PIN de padres (opcional)",ov:"Superposición de cámara",cctv:"Estilo de filtro CCTV",df:"Formato del reloj de cámara",foot:"Texto de pie de cámara",gl:"Efecto de interferencia en cámara",hb:"Ruta botón Inicio (opcional)",snow:"Nieve cayendo en la cabecera",tz:"Zona horaria (opcional)",title:"Título de la tarjeta",sub:"Subtítulo",elf_ent:"Entidad de elfo personalizada (opcional)",tip:"Consejo: Las opciones avanzadas (cámaras, textos, paradas) se conservan en YAML."},
+ sv: {view:"Kameravy",lang:"Språk",tab:"Startflik",date:"Festdatum (MM-DD)",target:"Nedräkningsmål (MM-DD TT:MM)",until:"Nedräkningsrubrik",eta:"Slädens ankomst (TT:MM)",store:"Snällista (Local To-do-entitet)",sel:"Välj att göra-lista",log:"Nisselogg-entitet (valfri)",dstart:"Startpoäng som standard",llines:"Synliga loggrader",pin:"Föräldra-PIN (valfri)",ov:"Kameraöverlägg",cctv:"CCTV-filterstil",df:"Format för kameraklocka",foot:"Kamerans sidfot",gl:"Signalstörningseffekt för kamera",hb:"Sökväg för hemknapp (valfri)",snow:"Snöfall i toppen",tz:"Tidszon (valfri)",title:"Korttitel",sub:"Underrubrik",elf_ent:"Egen nisse-entitet (valfri)",tip:"Tips: Avancerade inställningar (kameror, texter, extra stopp) bevaras i YAML."},
+ nb: {view:"Kameravisning",lang:"Språk",tab:"Startfane",date:"Festdato (MM-DD)",target:"Nedtellingsmål (MM-DD TT:MM)",until:"Nedtellingsoverskrift",eta:"Sledeankomst (TT:MM)",store:"Snilleliste (Local To-do-entitet)",sel:"Velg gjøremålsliste",log:"Nisselogg-entitet (valgfri)",dstart:"Standard startpoeng",llines:"Synlige logglinjer",pin:"Foreldre-PIN (valgfri)",ov:"Kameraoverlegg",cctv:"CCTV-filterstil",df:"Format for kameraklokke",foot:"Kameratekst nederst",gl:"Glitch-effekt for kamerasignalet",hb:"Sti for hjem-knapp (valgfri)",snow:"Snøfall i toppen",tz:"Tidssone (valgfri)",title:"Korttittel",sub:"Undertittel",elf_ent:"Egendefinert nisse-entitet (valgfri)",tip:"Tips: Avanserte innstillinger (kameraer, tekster, ekstra stopp) beholdes i YAML."},
+ nl: {view:"Camera-indeling",lang:"Taal",tab:"Standaardtabblad",date:"Feestdatum (MM-DD)",target:"Afteldoel (MM-DD UU:MM)",until:"Afteltitel",eta:"Aankomst arrenslee (UU:MM)",store:"Lieve lijst (Local To-do-entiteit)",sel:"Kies takenlijst",log:"Elfenlogboek-entiteit (optioneel)",dstart:"Standaard startscore",llines:"Zichtbare logregels",pin:"Ouder-PIN (optioneel)",ov:"Camera-overlay",cctv:"CCTV-filterstijl",df:"Formaat cameraklok",foot:"Cameratekst onderaan",gl:"Camerasignaal-glitcheffect",hb:"Pad van de startknop (optioneel)",snow:"Vallende sneeuw bovenaan",tz:"Tijdzone (optioneel)",title:"Kaarttitel",sub:"Ondertitel",elf_ent:"Aangepaste elf-entiteit (optioneel)",tip:"Tip: geavanceerde opties (camera's, teksten, extra stops) blijven bewaard in YAML."},
+ fi: {view:"Kameranäkymä",lang:"Kieli",tab:"Oletusvälilehti",date:"Juhlapäivä (KK-PP)",target:"Laskurin kohde (KK-PP TT:MM)",until:"Laskurin otsikko",eta:"Reen saapuminen (TT:MM)",store:"Kilttilista (Local To-do -entiteetti)",sel:"Valitse tehtävälista",log:"Tonttuloki-entiteetti (valinnainen)",dstart:"Oletusaloituspisteet",llines:"Näkyvät lokirivit",pin:"Vanhempien PIN (valinnainen)",ov:"Kameran peittokuva",cctv:"CCTV-suodattimen tyyli",df:"Kamerakellon muoto",foot:"Kameran alatunniste",gl:"Kamerasignaalin häiriötehoste",hb:"Koti-painikkeen polku (valinnainen)",snow:"Putoavaa lunta yläosassa",tz:"Aikavyöhyke (valinnainen)",title:"Kortin otsikko",sub:"Alaotsikko",elf_ent:"Oma tonttu-entiteetti (valinnainen)",tip:"Vinkki: lisäasetukset (kamerat, tekstit, lisäpysähdykset) säilyvät YAML:ssä."},
+ pl: {view:"Układ kamer",lang:"Język",tab:"Domyślna karta",date:"Data święta (MM-DD)",target:"Cel odliczania (MM-DD GG:MM)",until:"Nagłówek odliczania",eta:"Przyjazd sań (GG:MM)",store:"Lista grzecznych (encja Local To-do)",sel:"Wybierz listę zadań",log:"Encja dziennika elfów (opcjonalnie)",dstart:"Domyślna punktacja początkowa",llines:"Widoczne wiersze dziennika",pin:"PIN rodzica (opcjonalnie)",ov:"Nakładka kamery",cctv:"Styl filtra CCTV",df:"Format zegara kamery",foot:"Stopka kamery",gl:"Efekt zakłócenia sygnału kamery",hb:"Ścieżka przycisku Strona główna (opcjonalnie)",snow:"Padający śnieg u góry",tz:"Strefa czasowa (opcjonalnie)",title:"Tytuł karty",sub:"Podtytuł",elf_ent:"Własna encja elfa (opcjonalnie)",tip:"Wskazówka: opcje zaawansowane (kamery, teksty, dodatkowe przystanki) zostają w YAML."},
+ it: {view:"Layout telecamere",lang:"Lingua",tab:"Scheda predefinita",date:"Data della festa (MM-GG)",target:"Obiettivo conto alla rovescia (MM-GG HH:MM)",until:"Titolo del conto alla rovescia",eta:"Arrivo della slitta (HH:MM)",store:"Lista dei buoni (entità Local To-do)",sel:"Seleziona elenco attività",log:"Entità diario degli elfi (facoltativa)",dstart:"Punteggio iniziale predefinito",llines:"Righe visibili del diario",pin:"PIN genitori (facoltativo)",ov:"Sovrapposizione telecamera",cctv:"Stile filtro CCTV",df:"Formato orologio telecamera",foot:"Piè di pagina della telecamera",gl:"Effetto disturbo del segnale",hb:"Percorso del pulsante Home (facoltativo)",snow:"Neve che cade in alto",tz:"Fuso orario (facoltativo)",title:"Titolo della scheda",sub:"Sottotitolo",elf_ent:"Entità elfo personalizzata (facoltativa)",tip:"Suggerimento: le opzioni avanzate (telecamere, testi, tappe extra) restano nel YAML."},
+ pt: {view:"Disposição das câmaras",lang:"Idioma",tab:"Separador predefinido",date:"Data da festa (MM-DD)",target:"Alvo da contagem (MM-DD HH:MM)",until:"Título da contagem",eta:"Chegada do trenó (HH:MM)",store:"Lista dos bem-comportados (entidade Local To-do)",sel:"Escolher lista de tarefas",log:"Entidade do diário dos elfos (opcional)",dstart:"Pontuação inicial predefinida",llines:"Linhas visíveis do diário",pin:"PIN dos pais (opcional)",ov:"Sobreposição da câmara",cctv:"Estilo do filtro CCTV",df:"Formato do relógio da câmara",foot:"Rodapé da câmara",gl:"Efeito de interferência do sinal",hb:"Caminho do botão Início (opcional)",snow:"Neve a cair no topo",tz:"Fuso horário (opcional)",title:"Título do cartão",sub:"Subtítulo",elf_ent:"Entidade de elfo personalizada (opcional)",tip:"Dica: as opções avançadas (câmaras, textos, paragens extra) mantêm-se no YAML."},
+ cs: {view:"Rozvržení kamer",lang:"Jazyk",tab:"Výchozí karta",date:"Datum svátku (MM-DD)",target:"Cíl odpočtu (MM-DD HH:MM)",until:"Nadpis odpočtu",eta:"Příjezd saní (HH:MM)",store:"Seznam hodných (entita Local To-do)",sel:"Vybrat seznam úkolů",log:"Entita elfího deníku (volitelné)",dstart:"Výchozí startovní skóre",llines:"Viditelné řádky deníku",pin:"Rodičovský PIN (volitelné)",ov:"Překryv kamery",cctv:"Styl filtru CCTV",df:"Formát hodin kamery",foot:"Zápatí kamery",gl:"Efekt rušení kamerového signálu",hb:"Cesta tlačítka Domů (volitelné)",snow:"Padající sníh nahoře",tz:"Časové pásmo (volitelné)",title:"Název karty",sub:"Podtitul",elf_ent:"Vlastní entita elfa (volitelné)",tip:"Tip: pokročilé volby (kamery, texty, další zastávky) zůstanou v YAML."},
+ hu: {view:"Kameranézet",lang:"Nyelv",tab:"Kezdő lap",date:"Ünnepnap (HH-NN)",target:"Visszaszámlálás célja (HH-NN ÓÓ:PP)",until:"Visszaszámlálás címe",eta:"Szán érkezése (ÓÓ:PP)",store:"Jók listája (Local To-do entitás)",sel:"Teendőlista kiválasztása",log:"Manónapló entitás (opcionális)",dstart:"Alapértelmezett kezdő pontszám",llines:"Látható naplósorok",pin:"Szülői PIN (opcionális)",ov:"Kamera-átfedés",cctv:"CCTV-szűrő stílusa",df:"Kameraóra formátuma",foot:"Kamera lábléc szövege",gl:"Kamerajel-zavar effekt",hb:"Kezdőlap gomb útvonala (opcionális)",snow:"Hóesés a fejlécben",tz:"Időzóna (opcionális)",title:"Kártya címe",sub:"Alcím",elf_ent:"Saját manó entitás (opcionális)",tip:"Tipp: a haladó beállítások (saját kamerák, szövegek, extra szánmegállók) YAML-ben megmaradnak."}
 };
 const ED_H = {
- en: {date:"Default 12-24 (or e.g. 12-25, 01-07).",target:"MM-DD HH:MM or HH:MM (uses celebration date). Default 12-24 18:00 (fr/es/nl/it/pt 12-25 00:00).",eta:"Local 24-hour arrival time (default 23:59).",tz:"IANA zone, e.g. Europe/Copenhagen (defaults to Home Assistant time zone).",df:"Tokens: YYYY, MM, DD, HH, mm, ss.",hb:"Lovelace path, e.g. /lovelace/0 (adds a Home tab button).",store:"Stores children & scores; defaults to todo.nordpol_nice_list if present.",log:"Optional input_text entity; otherwise logs are saved inside the To-do list.",elf_ent:"State formatted as Name|Joke? Answer|Task."},
- da: {date:"Standard 12-24 (eller f.eks. 12-25, 01-07).",target:"MM-DD TT:MM eller TT:MM (bruger festdato). Standard 12-24 18:00.",eta:"Lokal ankomsttid i 24-timers format (standard 23:59).",tz:"IANA-tidszone, f.eks. Europe/Copenhagen (bruger ellers HA’s tidszone).",df:"Koder: YYYY, MM, DD, HH, mm, ss.",hb:"Lovelace-sti, f.eks. /lovelace/0 (tilføjer en Hjem-fane).",store:"Gemmer børn og point; bruger todo.nordpol_nice_list hvis den findes.",log:"Valgfri input_text-entitet; ellers gemmes loggen i To-do listen.",elf_ent:"Tilstand i formatet Navn|Vittighed? Svar|Opgave."},
- fr: {date:"Par défaut 12-24 (ou p. ex. 12-25, 01-07).",target:"MM-JJ HH:MM ou HH:MM (utilise la date de fête). Par défaut 12-25 00:00.",eta:"Heure locale d’arrivée sur 24 h (par défaut 23:59).",tz:"Fuseau IANA, p. ex. Europe/Paris (sinon celui de Home Assistant).",df:"Jetons : YYYY, MM, DD, HH, mm, ss.",hb:"Chemin Lovelace, p. ex. /lovelace/0 (ajoute un bouton Accueil).",store:"Stocke enfants et scores ; utilise todo.nordpol_nice_list si présente.",log:"Entité input_text optionnelle ; sinon le journal reste dans la liste To-do.",elf_ent:"État au format Nom|Blague ? Réponse|Mission."},
- de: {date:"Standard 12-24 (oder z. B. 12-25, 01-07).",target:"MM-TT HH:MM oder HH:MM (nutzt Festtag). Standard 12-24 18:00.",eta:"Lokale Ankunftszeit im 24h-Format (Standard 23:59).",tz:"IANA-Zeitzone, z. B. Europe/Berlin (sonst HA-Zeitzone).",df:"Platzhalter: YYYY, MM, DD, HH, mm, ss.",hb:"Lovelace-Pfad, z. B. /lovelace/0 (fügt einen Home-Button hinzu).",store:"Speichert Kinder & Punkte; nutzt todo.nordpol_nice_list falls vorhanden.",log:"Optionale input_text-Entität; sonst wird das Log in der To-do-Liste gespeichert.",elf_ent:"Zustand im Format Name|Witz? Antwort|Aufgabe."},
- es: {date:"Por defecto 12-24 (o p. ej. 12-25, 01-07).",target:"MM-DD HH:MM o HH:MM (usa la fecha de celebración). Por defecto 12-25 00:00.",eta:"Hora local de llegada en formato 24 h (por defecto 23:59).",tz:"Zona IANA, p. ej. Europe/Madrid (si no, la de Home Assistant).",df:"Códigos: YYYY, MM, DD, HH, mm, ss.",hb:"Ruta de Lovelace, p. ej. /lovelace/0 (añade un botón de Inicio).",store:"Guarda niños y puntos; usa todo.nordpol_nice_list si existe.",log:"Entidad input_text opcional; si no, el registro se guarda en la lista To-do.",elf_ent:"Estado con formato Nombre|Chiste? Respuesta|Misión."},
- sv: {date:"Standard 12-24 (eller t.ex. 12-25, 01-07).",target:"MM-DD TT:MM eller TT:MM (använder festdatum). Standard 12-24 18:00.",eta:"Lokal ankomsttid i 24-timmarsformat (standard 23:59).",tz:"IANA-tidszon, t.ex. Europe/Stockholm (annars används HA:s tidszon).",df:"Koder: YYYY, MM, DD, HH, mm, ss.",hb:"Lovelace-sökväg, t.ex. /lovelace/0 (lägger till en Hem-flik).",store:"Sparar barn och poäng; använder todo.nordpol_nice_list om den finns.",log:"Valfri input_text-entitet; annars sparas loggen i att göra-listan.",elf_ent:"Tillstånd i formatet Namn|Vits? Svar|Uppdrag."},
- nb: {date:"Standard 12-24 (eller f.eks. 12-25, 01-07).",target:"MM-DD TT:MM eller TT:MM (bruker festdato). Standard 12-24 18:00.",eta:"Lokal ankomsttid i 24-timersformat (standard 23:59).",tz:"IANA-tidssone, f.eks. Europe/Oslo (ellers brukes HA-tidssonen).",df:"Koder: YYYY, MM, DD, HH, mm, ss.",hb:"Lovelace-sti, f.eks. /lovelace/0 (legger til en Hjem-fane).",store:"Lagrer barn og poeng; bruker todo.nordpol_nice_list hvis den finnes.",log:"Valgfri input_text-entitet; ellers lagres loggen i gjøremålslisten.",elf_ent:"Tilstand i formatet Navn|Vits? Svar|Oppdrag."},
- nl: {date:"Standaard 12-24 (of bijv. 12-25, 01-07).",target:"MM-DD UU:MM of UU:MM (gebruikt de feestdatum). Standaard 12-25 00:00.",eta:"Lokale aankomsttijd in 24-uursnotatie (standaard 23:59).",tz:"IANA-tijdzone, bijv. Europe/Amsterdam (anders de tijdzone van HA).",df:"Codes: YYYY, MM, DD, HH, mm, ss.",hb:"Lovelace-pad, bijv. /lovelace/0 (voegt een Start-tabblad toe).",store:"Slaat kinderen en scores op; gebruikt todo.nordpol_nice_list als die er is.",log:"Optionele input_text-entiteit; anders wordt het logboek in de takenlijst bewaard.",elf_ent:"Status in het formaat Naam|Grap? Antwoord|Opdracht."},
- fi: {date:"Oletus 12-24 (tai esim. 12-25, 01-07).",target:"KK-PP TT:MM tai TT:MM (käyttää juhlapäivää). Oletus 12-24 18:00.",eta:"Paikallinen saapumisaika 24 tunnin muodossa (oletus 23:59).",tz:"IANA-aikavyöhyke, esim. Europe/Helsinki (muuten käytetään HA:n aikavyöhykettä).",df:"Koodit: YYYY, MM, DD, HH, mm, ss.",hb:"Lovelace-polku, esim. /lovelace/0 (lisää Koti-välilehden).",store:"Tallentaa lapset ja pisteet; käyttää todo.nordpol_nice_list-listaa, jos se on olemassa.",log:"Valinnainen input_text-entiteetti; muuten loki tallennetaan tehtävälistaan.",elf_ent:"Tila muodossa Nimi|Vitsi? Vastaus|Tehtävä."},
- pl: {date:"Domyślnie 12-24 (lub np. 12-25, 01-07).",target:"MM-DD GG:MM lub GG:MM (używa daty święta). Domyślnie 12-24 18:00.",eta:"Lokalna godzina przylotu w formacie 24-godzinnym (domyślnie 23:59).",tz:"Strefa IANA, np. Europe/Warsaw (w przeciwnym razie strefa HA).",df:"Kody: YYYY, MM, DD, HH, mm, ss.",hb:"Ścieżka Lovelace, np. /lovelace/0 (dodaje kartę Strona główna).",store:"Przechowuje dzieci i punkty; używa todo.nordpol_nice_list, jeśli istnieje.",log:"Opcjonalna encja input_text; w przeciwnym razie dziennik jest w liście zadań.",elf_ent:"Stan w formacie Imię|Żart? Odpowiedź|Zadanie."},
- it: {date:"Predefinito 12-24 (o ad es. 12-25, 01-07).",target:"MM-GG HH:MM o HH:MM (usa la data della festa). Predefinito 12-25 00:00.",eta:"Orario locale di arrivo in formato 24 ore (predefinito 23:59).",tz:"Fuso IANA, ad es. Europe/Rome (altrimenti quello di Home Assistant).",df:"Codici: YYYY, MM, DD, HH, mm, ss.",hb:"Percorso Lovelace, ad es. /lovelace/0 (aggiunge una scheda Home).",store:"Salva bambini e punteggi; usa todo.nordpol_nice_list se presente.",log:"Entità input_text facoltativa; altrimenti il diario resta nell'elenco attività.",elf_ent:"Stato nel formato Nome|Barzelletta? Risposta|Compito."},
- pt: {date:"Predefinido 12-24 (ou p. ex. 12-25, 01-07).",target:"MM-DD HH:MM ou HH:MM (usa a data da festa). Predefinido 12-25 00:00.",eta:"Hora local de chegada no formato de 24 horas (predefinido 23:59).",tz:"Fuso IANA, p. ex. Europe/Lisbon (caso contrário, o do Home Assistant).",df:"Códigos: YYYY, MM, DD, HH, mm, ss.",hb:"Caminho Lovelace, p. ex. /lovelace/0 (adiciona um separador Início).",store:"Guarda crianças e pontuações; usa todo.nordpol_nice_list se existir.",log:"Entidade input_text opcional; caso contrário, o diário fica na lista de tarefas.",elf_ent:"Estado no formato Nome|Piada? Resposta|Tarefa."},
- cs: {date:"Výchozí 12-24 (nebo např. 12-25, 01-07).",target:"MM-DD HH:MM nebo HH:MM (použije datum svátku). Výchozí 12-24 18:00.",eta:"Místní čas příletu ve 24hodinovém formátu (výchozí 23:59).",tz:"IANA pásmo, např. Europe/Prague (jinak se použije pásmo HA).",df:"Kódy: YYYY, MM, DD, HH, mm, ss.",hb:"Cesta Lovelace, např. /lovelace/0 (přidá kartu Domů).",store:"Ukládá děti a body; použije todo.nordpol_nice_list, pokud existuje.",log:"Volitelná entita input_text; jinak se deník ukládá do seznamu úkolů.",elf_ent:"Stav ve formátu Jméno|Vtip? Odpověď|Úkol."},
- hu: {date:"Alapértelmezés: 12-24 (vagy pl. 12-25, 01-07).",target:"HH-NN ÓÓ:PP vagy ÓÓ:PP (az ünnepnapot használja). Alapértelmezés: 12-24 18:00.",eta:"Helyi érkezési idő 24 órás formátumban (alapértelmezés: 23:59).",tz:"IANA-zóna, pl. Europe/Budapest (egyébként a Home Assistant időzónája).",df:"Kódok: YYYY, MM, DD, HH, mm, ss.",hb:"Lovelace-útvonal, pl. /lovelace/0 (Kezdőlap gombot ad hozzá).",store:"A gyerekeket és a pontokat tárolja; ha létezik, a todo.nordpol_nice_list az alapértelmezett.",log:"Opcionális input_text entitás; egyébként a napló a teendőlistában marad.",elf_ent:"Állapot formátuma: Név|Vicc? Válasz|Feladat."}
+ en: {date:"Default 12-24 (or e.g. 12-25, 01-07).",target:"MM-DD HH:MM or HH:MM (uses celebration date). Default 12-24 18:00 (fr/es/nl/it/pt 12-25 00:00).",eta:"Local 24-hour arrival time (default 23:59).",tz:"IANA zone, e.g. Europe/Copenhagen (defaults to Home Assistant time zone).",df:"Tokens: YYYY, MM, DD, HH, mm, ss.",hb:"Lovelace path, e.g. /lovelace/0 (adds a Home tab button).",store:"Stores children & scores; defaults to todo.nordpol_nice_list if present.",log:"Optional input_text entity; otherwise logs are saved inside the To-do list.",pin:"Require a PIN to unlock Nice list Parent Mode (leave blank for 1-second hold only).",elf_ent:"State formatted as Name|Joke? Answer|Task."},
+ da: {date:"Standard 12-24 (eller f.eks. 12-25, 01-07).",target:"MM-DD TT:MM eller TT:MM (bruger festdato). Standard 12-24 18:00.",eta:"Lokal ankomsttid i 24-timers format (standard 23:59).",tz:"IANA-tidszone, f.eks. Europe/Copenhagen (bruger ellers HA’s tidszone).",df:"Koder: YYYY, MM, DD, HH, mm, ss.",hb:"Lovelace-sti, f.eks. /lovelace/0 (tilføjer en Hjem-fane).",store:"Gemmer børn og point; bruger todo.nordpol_nice_list hvis den findes.",log:"Valgfri input_text-entitet; ellers gemmes loggen i To-do listen.",pin:"Kræv PIN-kode for at åbne forældre-tilstand på Artig-listen (lad feltet være tomt for kun 1 sek. hold).",elf_ent:"Tilstand i formatet Navn|Vittighed? Svar|Opgave."},
+ fr: {date:"Par défaut 12-24 (ou p. ex. 12-25, 01-07).",target:"MM-JJ HH:MM ou HH:MM (utilise la date de fête). Par défaut 12-25 00:00.",eta:"Heure locale d’arrivée sur 24 h (par défaut 23:59).",tz:"Fuseau IANA, p. ex. Europe/Paris (sinon celui de Home Assistant).",df:"Jetons : YYYY, MM, DD, HH, mm, ss.",hb:"Chemin Lovelace, p. ex. /lovelace/0 (ajoute un bouton Accueil).",store:"Stocke enfants et scores ; utilise todo.nordpol_nice_list si présente.",log:"Entité input_text optionnelle ; sinon le journal reste dans la liste To-do.",pin:"Exige un code PIN pour ouvrir le mode parents (laisser vide pour le maintien de 1 s uniquement).",elf_ent:"État au format Nom|Blague ? Réponse|Mission."},
+ de: {date:"Standard 12-24 (oder z. B. 12-25, 01-07).",target:"MM-TT HH:MM oder HH:MM (nutzt Festtag). Standard 12-24 18:00.",eta:"Lokale Ankunftszeit im 24h-Format (Standard 23:59).",tz:"IANA-Zeitzone, z. B. Europe/Berlin (sonst HA-Zeitzone).",df:"Platzhalter: YYYY, MM, DD, HH, mm, ss.",hb:"Lovelace-Pfad, z. B. /lovelace/0 (fügt einen Home-Button hinzu).",store:"Speichert Kinder & Punkte; nutzt todo.nordpol_nice_list falls vorhanden.",log:"Optionale input_text-Entität; sonst wird das Log in der To-do-Liste gespeichert.",pin:"Verlangt eine PIN für den Elternmodus der Artig-Liste (leer lassen für nur 1 Sek. halten).",elf_ent:"Zustand im Format Name|Witz? Antwort|Aufgabe."},
+ es: {date:"Por defecto 12-24 (o p. ej. 12-25, 01-07).",target:"MM-DD HH:MM o HH:MM (usa la fecha de celebración). Por defecto 12-25 00:00.",eta:"Hora local de llegada en formato 24 h (por defecto 23:59).",tz:"Zona IANA, p. ej. Europe/Madrid (si no, la de Home Assistant).",df:"Códigos: YYYY, MM, DD, HH, mm, ss.",hb:"Ruta de Lovelace, p. ej. /lovelace/0 (añade un botón de Inicio).",store:"Guarda niños y puntos; usa todo.nordpol_nice_list si existe.",log:"Entidad input_text opcional; si no, el registro se guarda en la lista To-do.",pin:"Pide un PIN para abrir el modo padres de la lista (déjalo vacío para solo mantener 1 s).",elf_ent:"Estado con formato Nombre|Chiste? Respuesta|Misión."},
+ sv: {date:"Standard 12-24 (eller t.ex. 12-25, 01-07).",target:"MM-DD TT:MM eller TT:MM (använder festdatum). Standard 12-24 18:00.",eta:"Lokal ankomsttid i 24-timmarsformat (standard 23:59).",tz:"IANA-tidszon, t.ex. Europe/Stockholm (annars används HA:s tidszon).",df:"Koder: YYYY, MM, DD, HH, mm, ss.",hb:"Lovelace-sökväg, t.ex. /lovelace/0 (lägger till en Hem-flik).",store:"Sparar barn och poäng; använder todo.nordpol_nice_list om den finns.",log:"Valfri input_text-entitet; annars sparas loggen i att göra-listan.",pin:"Kräv PIN-kod för att låsa upp föräldraläget i Snällistan (lämna tomt för bara 1 sek håll).",elf_ent:"Tillstånd i formatet Namn|Vits? Svar|Uppdrag."},
+ nb: {date:"Standard 12-24 (eller f.eks. 12-25, 01-07).",target:"MM-DD TT:MM eller TT:MM (bruker festdato). Standard 12-24 18:00.",eta:"Lokal ankomsttid i 24-timersformat (standard 23:59).",tz:"IANA-tidssone, f.eks. Europe/Oslo (ellers brukes HA-tidssonen).",df:"Koder: YYYY, MM, DD, HH, mm, ss.",hb:"Lovelace-sti, f.eks. /lovelace/0 (legger til en Hjem-fane).",store:"Lagrer barn og poeng; bruker todo.nordpol_nice_list hvis den finnes.",log:"Valgfri input_text-entitet; ellers lagres loggen i gjøremålslisten.",pin:"Krev PIN-kode for å låse opp foreldremodus på Snillelisten (la stå tomt for bare 1 sek hold).",elf_ent:"Tilstand i formatet Navn|Vits? Svar|Oppdrag."},
+ nl: {date:"Standaard 12-24 (of bijv. 12-25, 01-07).",target:"MM-DD UU:MM of UU:MM (gebruikt de feestdatum). Standaard 12-25 00:00.",eta:"Lokale aankomsttijd in 24-uursnotatie (standaard 23:59).",tz:"IANA-tijdzone, bijv. Europe/Amsterdam (anders de tijdzone van HA).",df:"Codes: YYYY, MM, DD, HH, mm, ss.",hb:"Lovelace-pad, bijv. /lovelace/0 (voegt een Start-tabblad toe).",store:"Slaat kinderen en scores op; gebruikt todo.nordpol_nice_list als die er is.",log:"Optionele input_text-entiteit; anders wordt het logboek in de takenlijst bewaard.",pin:"Vraag een PIN-code voor de oudermodus van de Lieve lijst (leeg laten voor alleen 1 sec vasthouden).",elf_ent:"Status in het formaat Naam|Grap? Antwoord|Opdracht."},
+ fi: {date:"Oletus 12-24 (tai esim. 12-25, 01-07).",target:"KK-PP TT:MM tai TT:MM (käyttää juhlapäivää). Oletus 12-24 18:00.",eta:"Paikallinen saapumisaika 24 tunnin muodossa (oletus 23:59).",tz:"IANA-aikavyöhyke, esim. Europe/Helsinki (muuten käytetään HA:n aikavyöhykettä).",df:"Koodit: YYYY, MM, DD, HH, mm, ss.",hb:"Lovelace-polku, esim. /lovelace/0 (lisää Koti-välilehden).",store:"Tallentaa lapset ja pisteet; käyttää todo.nordpol_nice_list-listaa, jos se on olemassa.",log:"Valinnainen input_text-entiteetti; muuten loki tallennetaan tehtävälistaan.",pin:"Vaadi PIN-koodi Kilttilistan vanhempien tilaan (jätä tyhjäksi pelkkää 1 s painallusta varten).",elf_ent:"Tila muodossa Nimi|Vitsi? Vastaus|Tehtävä."},
+ pl: {date:"Domyślnie 12-24 (lub np. 12-25, 01-07).",target:"MM-DD GG:MM lub GG:MM (używa daty święta). Domyślnie 12-24 18:00.",eta:"Lokalna godzina przylotu w formacie 24-godzinnym (domyślnie 23:59).",tz:"Strefa IANA, np. Europe/Warsaw (w przeciwnym razie strefa HA).",df:"Kody: YYYY, MM, DD, HH, mm, ss.",hb:"Ścieżka Lovelace, np. /lovelace/0 (dodaje kartę Strona główna).",store:"Przechowuje dzieci i punkty; używa todo.nordpol_nice_list, jeśli istnieje.",log:"Opcjonalna encja input_text; w przeciwnym razie dziennik jest w liście zadań.",pin:"Wymagaj kodu PIN do trybu rodzica na Liście grzecznych (zostaw puste dla samego przytrzymania 1 s).",elf_ent:"Stan w formacie Imię|Żart? Odpowiedź|Zadanie."},
+ it: {date:"Predefinito 12-24 (o ad es. 12-25, 01-07).",target:"MM-GG HH:MM o HH:MM (usa la data della festa). Predefinito 12-25 00:00.",eta:"Orario locale di arrivo in formato 24 ore (predefinito 23:59).",tz:"Fuso IANA, ad es. Europe/Rome (altrimenti quello di Home Assistant).",df:"Codici: YYYY, MM, DD, HH, mm, ss.",hb:"Percorso Lovelace, ad es. /lovelace/0 (aggiunge una scheda Home).",store:"Salva bambini e punteggi; usa todo.nordpol_nice_list se presente.",log:"Entità input_text facoltativa; altrimenti il diario resta nell'elenco attività.",pin:"Richiedi un PIN per sbloccare la modalità genitori (lascia vuoto per tenere premuto 1 sec).",elf_ent:"Stato nel formato Nome|Barzelletta? Risposta|Compito."},
+ pt: {date:"Predefinido 12-24 (ou p. ex. 12-25, 01-07).",target:"MM-DD HH:MM ou HH:MM (usa a data da festa). Predefinido 12-25 00:00.",eta:"Hora local de chegada no formato de 24 horas (predefinido 23:59).",tz:"Fuso IANA, p. ex. Europe/Lisbon (caso contrário, o do Home Assistant).",df:"Códigos: YYYY, MM, DD, HH, mm, ss.",hb:"Caminho Lovelace, p. ex. /lovelace/0 (adiciona um separador Início).",store:"Guarda crianças e pontuações; usa todo.nordpol_nice_list se existir.",log:"Entidade input_text opcional; caso contrário, o diário fica na lista de tarefas.",pin:"Pede um PIN para desbloquear o modo dos pais (deixe vazio para apenas premir 1 s).",elf_ent:"Estado no formato Nome|Piada? Resposta|Tarefa."},
+ cs: {date:"Výchozí 12-24 (nebo např. 12-25, 01-07).",target:"MM-DD HH:MM nebo HH:MM (použije datum svátku). Výchozí 12-24 18:00.",eta:"Místní čas příletu ve 24hodinovém formátu (výchozí 23:59).",tz:"IANA pásmo, např. Europe/Prague (jinak se použije pásmo HA).",df:"Kódy: YYYY, MM, DD, HH, mm, ss.",hb:"Cesta Lovelace, např. /lovelace/0 (přidá kartu Domů).",store:"Ukládá děti a body; použije todo.nordpol_nice_list, pokud existuje.",log:"Volitelná entita input_text; jinak se deník ukládá do seznamu úkolů.",pin:"Vyžadovat PIN pro režim rodičů v Seznamu hodných (nechte prázdné pro podržení 1 s).",elf_ent:"Stav ve formátu Jméno|Vtip? Odpověď|Úkol."},
+ hu: {date:"Alapértelmezés: 12-24 (vagy pl. 12-25, 01-07).",target:"HH-NN ÓÓ:PP vagy ÓÓ:PP (az ünnepnapot használja). Alapértelmezés: 12-24 18:00.",eta:"Helyi érkezési idő 24 órás formátumban (alapértelmezés: 23:59).",tz:"IANA-zóna, pl. Europe/Budapest (egyébként a Home Assistant időzónája).",df:"Kódok: YYYY, MM, DD, HH, mm, ss.",hb:"Lovelace-útvonal, pl. /lovelace/0 (Kezdőlap gombot ad hozzá).",store:"A gyerekeket és a pontokat tárolja; ha létezik, a todo.nordpol_nice_list az alapértelmezett.",log:"Opcionális input_text entitás; egyébként a napló a teendőlistában marad.",pin:"PIN-kód kérése a Jók listája szülői módjához (hagyd üresen, ha elég az 1 mp-es nyomva tartás).",elf_ent:"Állapot formátuma: Név|Vicc? Válasz|Feladat."}
 };
 const ED_KEY = {
   language:"lang", default_tab:"tab", date:"date", target:"target", until:"until", eta:"eta",
-  store:"store", log_entity:"log", default_start:"dstart", log_lines:"llines",
+  store:"store", log_entity:"log", default_start:"dstart", log_lines:"llines", pin:"pin",
   view:"view", overlay:"ov", cctv_style:"cctv", date_format:"df", footer:"foot", glitch:"gl",
   home_button_path:"hb", snow:"snow", time_zone:"tz", title:"title", subtitle:"sub", entity:"elf_ent"
 };
 const ED_HKEY = {
   date:"date", target:"target", eta:"eta", time_zone:"tz", date_format:"df",
-  home_button_path:"hb", store:"store", log_entity:"log", entity:"elf_ent"
+  home_button_path:"hb", store:"store", log_entity:"log", pin:"pin", entity:"elf_ent"
 };
 const edOf = c => ED_T[langOf(c && typeof c==="object" ? c : null)] || ED_T.en;
 const edHOf = c => ED_H[langOf(c && typeof c==="object" ? c : null)] || ED_H.en;
@@ -1713,7 +1727,8 @@ class NordpolNice extends HTMLElement {
         {type:"grid", schema:[
           {name:"default_start", default:75, selector:{number:{min:0, max:100, step:1, mode:"box"}}},
           {name:"log_lines", default:4, selector:{number:{min:0, max:30, step:1, mode:"box"}}}
-        ]}
+        ]},
+        {name:"pin", selector:{text:{type:"password"}}}
       ],
       assertConfig(c){ assertObj(c); },
       computeLabel: mkLabel(),
@@ -1721,7 +1736,8 @@ class NordpolNice extends HTMLElement {
     };
   }
   setConfig(c){ const prev=this._c ? this._store() : undefined;
-    this._c=Object.assign({store:null, log_entity:null, default_start:75, log_lines:4}, c||{}); this._t=T(this._c); this._tr=TRaw(this._c);
+    this._closePin && this._closePin();
+    this._c=Object.assign({store:null, log_entity:null, default_start:75, log_lines:4, pin:null}, c||{}); this._t=T(this._c); this._tr=TRaw(this._c);
     this._parent=false; this._built=false; this._edit=false;
     /* a different to-do list (e.g. picked in the editor) → drop the old subscription and load the new one */
     if(prev!==undefined && prev!==this._store()){ this._pend={}; this._logMem=null; this._logMade=false; this._retry(); return; }
@@ -1736,7 +1752,7 @@ class NordpolNice extends HTMLElement {
   getCardSize(){ return 5; }
   getGridOptions(){ return {columns:"full", rows:"auto"}; }
   connectedCallback(){ this._sub(); }
-  disconnectedCallback(){ clearTimeout(this._pt); clearTimeout(this._lt); this._gen=(this._gen||0)+1; this._fbBusy=false; const u=this._unsub; this._unsub=null; this._subbed=false; if(typeof u==="function") try{u()}catch(e){} }
+  disconnectedCallback(){ this._closePin(); clearTimeout(this._pt); clearTimeout(this._lt); this._gen=(this._gen||0)+1; this._fbBusy=false; const u=this._unsub; this._unsub=null; this._subbed=false; if(typeof u==="function") try{u()}catch(e){} }
   /* Load order: live subscription (todo/item/subscribe) → one-shot todo/item/list → todo.get_items service.
      None of these need admin. If nothing arrives within 6 s we fall back, and any final failure is shown in the card. */
   async _sub(){
@@ -1854,11 +1870,28 @@ class NordpolNice extends HTMLElement {
       .dlg.on{display:flex}
       .dlg>div{max-width:min(86vw,520px);padding:18px;border-radius:16px;background:#1a2550;border:2px solid #ffd878;text-align:center;font-size:16px;line-height:1.45;box-shadow:0 10px 30px rgba(0,0,0,.6)}
       .dlg p{margin:0 0 14px} .dlg button{margin:4px}.dlg .yes{background:#b3121f}.dlg .no{background:#38446e}
+      .pindlg>div{width:min(86vw,300px);padding:18px 16px;box-sizing:border-box}
+      .pint{font-family:${FONT_X};font-size:22px;font-weight:700;color:#ffd878;margin-bottom:10px}
+      .pindots{display:flex;justify-content:center;gap:10px;min-height:18px;margin:4px 0 6px;flex-wrap:wrap}
+      .pindots span{width:13px;height:13px;border-radius:50%;border:2px solid rgba(255,214,120,.65);background:transparent;transition:background .15s,transform .15s}
+      .pindots span.on{background:#ffd878;transform:scale(1.1)}
+      .pindots.bad span{border-color:#ff5a64;background:#ff5a64}
+      @keyframes pinshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+      .pindots.bad{animation:pinshake .28s ease-in-out}
+      .pinerr{min-height:18px;font-size:13px;color:#ffb3b8;margin-bottom:8px}
+      .pinpad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+      .pinpad button{background:rgba(255,255,255,.11);border:1px solid rgba(255,214,120,.38);border-radius:12px;font-size:20px;font-weight:700;padding:12px 6px;min-height:48px;min-width:0;color:#fff8e7;margin:0}
+      .pinpad button:active{background:rgba(255,214,120,.28)}
+      .pinpad .pinc{font-size:13px;background:#38446e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .pinpad .pinb{font-size:18px;background:#38446e}
+      .pintxt{display:none;gap:10px;flex-direction:column}.pintxt input{width:100%;text-align:center}.pinact{display:flex;justify-content:center;gap:8px}
+      .pindlg.alpha .pindots,.pindlg.alpha .pinpad{display:none}.pindlg.alpha .pintxt{display:flex}
       :host(.tab) .hd{font-size:clamp(19px,2vw,26px);padding:14px 16px 4px;gap:8px} :host(.tab) .hd small{font-size:clamp(11px,1.05vw,14px);text-align:right;line-height:1.2}
       :host(.tab) .nm{font-size:clamp(17px,1.8vw,21px)} :host(.tab) .nm span{font-size:clamp(13px,1.35vw,16px)}
       :host(.tab) .av{width:56px;height:56px;font-size:32px} :host(.tab) .kid{grid-template-columns:56px 1fr;gap:12px;padding:11px 0}
       :host(.tab) .bar{height:22px} :host(.tab) .star{font-size:21px;top:-2px}
       :host(.tab) button{font-size:18px;min-height:52px;min-width:56px;padding:10px 14px;border-radius:14px}
+      :host(.tab) .pinpad button{min-width:0;font-size:20px;padding:10px 4px} :host(.tab) .pinpad .pinc{font-size:13px}
       :host(.tab) input{font-size:18px;padding:12px;min-height:52px} :host(.tab) .er .em{font-size:26px}
       :host(.tab) .er{grid-template-columns:70px 1fr 76px auto auto} :host(.tab) .er.new{grid-template-columns:70px 1fr 76px auto} :host(.tab) .eh{grid-template-columns:70px 1fr 76px 118px;font-size:13px}
       :host(.tab) .dlg>div{font-size:20px} :host(.tab) .log{font-size:clamp(13px,1.3vw,15.5px);line-height:1.5} :host(.tab) .log b{font-size:clamp(18px,1.7vw,22px)} :host(.tab) .err{font-size:14px} :host(.tab) .err button{font-size:14px;min-height:0;padding:6px 12px}
@@ -1872,8 +1905,23 @@ class NordpolNice extends HTMLElement {
         <div id="kids"></div>
         <div class="err" id="err"></div>
         <button class="addk" id="addk">${t.add_kid}</button>
-        <div class="log"><b>${t.log_title}</b><div id="log"></div></div><div class="hint" id="holdpill">${t.hold}</div></div>
-        <div class="dlg" id="dlg"><div><p id="dq"></p><button class="yes" id="yes"></button><button class="no" id="no">${t.cancel}</button></div></div></ha-card>`;
+        <div class="log"><b>${t.log_title}</b><div id="log"></div></div><div class="hint" id="holdpill">${this._pin()?t.hold_pin:t.hold}</div></div>
+        <div class="dlg" id="dlg"><div><p id="dq"></p><button class="yes" id="yes"></button><button class="no" id="no">${t.cancel}</button></div></div>
+        <div class="dlg pindlg" id="pindlg" role="dialog" aria-modal="true" aria-labelledby="pint" tabindex="-1"><div>
+          <div class="pint" id="pint">${t.pin_title}</div>
+          <div class="pindots" id="pindots" aria-hidden="true"></div>
+          <div class="pinerr" id="pinerr" role="alert"></div>
+          <div class="pinpad" id="pinpad">
+            <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button>
+            <button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button>
+            <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button>
+            <button type="button" class="pinc" data-k="c">${t.cancel}</button><button type="button" data-k="0">0</button><button type="button" class="pinb" data-k="b" aria-label="Backspace">⌫</button>
+          </div>
+          <div class="pintxt" id="pintxt">
+            <input id="pinI" type="password" autocomplete="off" placeholder="${t.pin_ph}">
+            <div class="pinact"><button type="button" class="sv" id="pinok">${t.pin_unlock}</button><button type="button" class="no" id="pinx">${t.cancel}</button></div>
+          </div>
+        </div></div></ha-card>`;
       const $=id=>r.getElementById(id);
       const pLbl=String(t.parent||"").replace(/<[^>]*>/g,"");
       longPress($("hd"), 900, ()=>this._toggleParent()); keyAct($("hd"), pLbl, ()=>this._toggleParent());
@@ -1887,6 +1935,12 @@ class NordpolNice extends HTMLElement {
         for(const k of this._kids()) await this._setScore(k,k.start); this._log(this._tr.new_start, true); }); });
       $("no").addEventListener("click",()=>$("dlg").classList.remove("on"));
       $("yes").addEventListener("click",()=>{ $("dlg").classList.remove("on"); const f=this._onYes; this._onYes=null; f&&f(); this._armTimer(); });
+      $("pindlg").addEventListener("click",e=>{ if(e.target===$("pindlg")) this._closePin(); });
+      $("pinpad").addEventListener("click",e=>{ const b=e.target.closest("button[data-k]"); if(!b) return; const k=b.dataset.k;
+        if(k==="c") this._closePin(); else if(k==="b") this._pinBack(); else this._pinPush(k); });
+      $("pinok").addEventListener("click",()=>this._pinCheck($("pinI").value));
+      $("pinx").addEventListener("click",()=>this._closePin());
+      $("pinI").addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); this._pinCheck($("pinI").value); } });
       $("edit").addEventListener("click",e=>this._editClick(e));
       $("addk").addEventListener("click",()=>this._openEdit());
       $("err").addEventListener("click",e=>{ if(e.target.closest("button")) this._retry(); });
@@ -1906,9 +1960,46 @@ class NordpolNice extends HTMLElement {
       </div></div>`; }).join("");
     this._renderEdit(!!this._pendingEdit); this._pendingEdit=false; this._renderLog();
   }
-  _openEdit(){ const r=this.shadowRoot; if(!this._parent) this._toggleParent(); this._edit=true;
+  _pin(){ const v=this._c&&this._c.pin; return v==null||v===false?"":String(v).trim(); }
+  _pinDots(){ const d=this.shadowRoot&&this.shadowRoot.getElementById("pindots"); if(!d) return;
+    [...d.children].forEach((el,i)=>el.classList.toggle("on", i<(this._pinBuf||"").length)); }
+  _pinPush(k){ const p=this._pin(); if(this._pinBusy || !p || (this._pinBuf||"").length>=p.length) return;
+    this._pinBuf=(this._pinBuf||"")+k; const er=this.shadowRoot&&this.shadowRoot.getElementById("pinerr"); if(er) er.textContent="";
+    this._pinDots(); if(this._pinBuf.length===p.length) this._pinCheck(this._pinBuf); }
+  _pinBack(){ if(this._pinBusy || !(this._pinBuf&&this._pinBuf.length)) return;
+    this._pinBuf=this._pinBuf.slice(0,-1); const er=this.shadowRoot&&this.shadowRoot.getElementById("pinerr"); if(er) er.textContent="";
+    this._pinDots(); }
+  _pinCheck(val){ const r=this.shadowRoot; if(String(val)===this._pin()){ const fn=this._afterPin;
+      this._closePin(); this._unlockParent(); fn&&fn();
+      this.dispatchEvent(new CustomEvent("nordpol-sfx",{detail:{type:"toggle"},bubbles:true,composed:true})); return; }
+    const er=r&&r.getElementById("pinerr"); if(er) er.textContent=this._tr.pin_wrong;
+    if(navigator.vibrate) navigator.vibrate([30,40,30]);
+    const dlg=r&&r.getElementById("pindlg"); if(dlg && !dlg.classList.contains("alpha")){
+      const dots=r.getElementById("pindots"); dots&&dots.classList.add("bad"); this._pinBusy=true;
+      clearTimeout(this._pinErrT); this._pinErrT=setTimeout(()=>{ this._pinBuf=""; this._pinBusy=false; dots&&dots.classList.remove("bad"); this._pinDots(); },550);
+    }else{ const inp=r&&r.getElementById("pinI"); if(inp) try{ inp.focus(); inp.select(); }catch(e){} } }
+  _askPin(afterUnlock){ this._closePin(); const r=this.shadowRoot, p=this._pin();
+    const dlg=r&&r.getElementById("pindlg"); if(!p || !dlg){ this._unlockParent(); afterUnlock&&afterUnlock(); return; }
+    this._afterPin=afterUnlock||null; const dots=r.getElementById("pindots"), er=r.getElementById("pinerr"), inp=r.getElementById("pinI");
+    const isNum=/^\d+$/.test(p); dlg.classList.toggle("alpha", !isNum); if(er) er.textContent="";
+    if(isNum){ dots.innerHTML=Array.from({length:p.length},()=>"<span></span>").join(""); }
+    else{ dots.innerHTML=""; inp.value=""; }
+    this._pinKey=e=>{ if(e.ctrlKey||e.metaKey||e.altKey) return;
+      if(e.key==="Escape"){ e.preventDefault(); this._closePin(); return; }
+      if(isNum){ if(/^\d$/.test(e.key)){ e.preventDefault(); this._pinPush(e.key); }
+        else if(e.key==="Backspace"){ e.preventDefault(); this._pinBack(); } } };
+    window.addEventListener("keydown", this._pinKey);
+    dlg.classList.add("on");
+    try{ if(isNum) dlg.focus(); else inp.focus(); }catch(e){} }
+  _closePin(){ clearTimeout(this._pinErrT); this._pinErrT=null; this._pinBusy=false; this._pinBuf=""; this._afterPin=null;
+    if(this._pinKey){ window.removeEventListener("keydown", this._pinKey); this._pinKey=null; }
+    const r=this.shadowRoot; if(!r) return;
+    const dlg=r.getElementById("pindlg"), dots=r.getElementById("pindots");
+    dlg&&dlg.classList.remove("on"); dots&&dots.classList.remove("bad"); }
+  _enterEdit(){ const r=this.shadowRoot; this._edit=true;
     r.getElementById("edit").classList.add("on"); r.getElementById("bd").classList.add("editing"); r.getElementById("ed").textContent=this._tr.edit_done; this._renderEdit(true); this._armTimer();
     const n=r.querySelector(".er.new .nmI"); if(n) try{ n.focus(); }catch(e){} }
+  _openEdit(){ if(!this._parent){ if(this._pin()){ this._askPin(()=>this._enterEdit()); return; } this._unlockParent(); } this._enterEdit(); }
   _renderLog(){ const el=this.shadowRoot&&this.shadowRoot.getElementById("log"); if(!el) return; const L=this._logLines().slice(0,this._c.log_lines);
     el.innerHTML=(L.length?L:[this._tr.no_log]).map(l=>`✏️ ${esc(l)}`).join("<br>"); }
   _renderEdit(force){ const el=this.shadowRoot.getElementById("edit"); if(!el||!this._edit) return;
@@ -1929,10 +2020,11 @@ class NordpolNice extends HTMLElement {
     if(b.classList.contains("dl")) this._confirm(`<b>${F(t.del_q,{name:esc(k.name)})}</b><br>${F(t.del_txt,{name:esc(k.name)})}`, this._tr.yes_del, ()=>this._svc("remove_item",{item:[k.uid]}).then(()=>setTimeout(()=>this._renderEdit(true),300)));
   }
   _confirm(html, yes, fn){ const r=this.shadowRoot; r.getElementById("dq").innerHTML=html; r.getElementById("yes").textContent=yes; this._onYes=fn; r.getElementById("dlg").classList.add("on"); this._armTimer(); }
-  _closeParent(){ const r=this.shadowRoot; this._parent=false; this._edit=false; r.getElementById("bd").classList.remove("parent"); r.getElementById("dlg").classList.remove("on");
+  _closeParent(){ this._closePin(); const r=this.shadowRoot; this._parent=false; this._edit=false; r.getElementById("bd").classList.remove("parent"); r.getElementById("dlg").classList.remove("on");
     r.getElementById("edit").classList.remove("on"); r.getElementById("bd").classList.remove("editing"); r.getElementById("ed").textContent=this._tr.edit; }
   _armTimer(){ clearTimeout(this._pt); this._pt=setTimeout(()=>this._closeParent(),120000); }
-  _toggleParent(){ if(this._parent){ this._closeParent(); return; } this._parent=true; this.shadowRoot.getElementById("bd").classList.add("parent"); this._armTimer(); if(navigator.vibrate) navigator.vibrate(40); }
+  _unlockParent(){ this._parent=true; this.shadowRoot.getElementById("bd").classList.add("parent"); this._armTimer(); if(navigator.vibrate) navigator.vibrate(40); }
+  _toggleParent(){ if(this._parent){ this._closeParent(); return; } if(this._pin()){ this._askPin(); return; } this._unlockParent(); }
 }
 
 /* ---------- ELF OF THE DAY ---------- */
@@ -2314,6 +2406,7 @@ class NordpolBoardEditor extends HTMLElement {
       target: (c.hero&&c.hero.target)||c.target||"",
       eta: (c.sleigh&&c.sleigh.eta)||"",
       store: (c.nice&&c.nice.store)||"",
+      pin: (c.nice&&c.nice.pin!=null&&c.nice.pin!==false)?String(c.nice.pin):"",
       view: (c.cams&&c.cams.view==="cycle")?"cycle":"grid",
       overlay: ov,
       cctv_style: (c.cams&&c.cams.cctv_style)||"color",
@@ -2331,6 +2424,7 @@ class NordpolBoardEditor extends HTMLElement {
     const tgt=s("target"); if(tgt) n.hero=Object.assign({},n.hero,{target:tgt}); else { if(n.hero) delete n.hero.target; delete n.target; }
     const eta=s("eta"); if(eta) n.sleigh=Object.assign({},n.sleigh,{eta}); else if(n.sleigh) delete n.sleigh.eta;
     const st=s("store"); if(st) n.nice=Object.assign({},n.nice,{store:st}); else if(n.nice) delete n.nice.store;
+    const pn=s("pin"); if(pn) n.nice=Object.assign({},n.nice,{pin:pn}); else if(n.nice) delete n.nice.pin;
     const vw=v.view; if(vw==="cycle") n.cams=Object.assign({},n.cams,{view:"cycle"}); else if(n.cams) delete n.cams.view;
     const ov=v.overlay; n.cams=Object.assign({},n.cams,{overlay:ov==="off"||ov===false?false:ov==="cctv"||ov===true?true:"minimal"});
     const cs=v.cctv_style; if(cs&&cs!=="color") n.cams=Object.assign({},n.cams,{cctv_style:cs}); else if(n.cams) delete n.cams.cctv_style;
@@ -2360,7 +2454,10 @@ class NordpolBoardEditor extends HTMLElement {
             {name:"eta", default:"23:59", selector:{text:{}}},
             {name:"store", selector:{entity:{filter:{domain:"todo"}}}}
           ]},
-          {name:"view", default:"grid", selector:{select:{mode:"dropdown", options:viewOpts(c)}}},
+          {type:"grid", schema:[
+            {name:"pin", selector:{text:{type:"password"}}},
+            {name:"view", default:"grid", selector:{select:{mode:"dropdown", options:viewOpts(c)}}}
+          ]},
           {type:"grid", schema:[
             {name:"overlay", default:"minimal", selector:{select:{mode:"dropdown", options:ovOpts(c)}}},
             {name:"cctv_style", default:"color", selector:{select:{mode:"dropdown", options:cctvOpts(c)}}}
@@ -2389,7 +2486,7 @@ class NordpolBoardEditor extends HTMLElement {
     }
     this._form=null; this._schema=null; this._schemaKey=null;
     const todos=this._hass?Object.keys(this._hass.states).filter(k=>k.startsWith("todo.")).sort():[];
-    const niceStore=(c.nice&&c.nice.store)||""; const camOv=(c.cams&&c.cams.overlay);
+    const niceStore=(c.nice&&c.nice.store)||""; const nicePin=(c.nice&&c.nice.pin!=null&&c.nice.pin!==false)?String(c.nice.pin):""; const camOv=(c.cams&&c.cams.overlay);
     const viewVal=(c.cams&&c.cams.view==="cycle")?"cycle":"grid";
     const ovVal=(camOv===false||camOv==="false"||camOv==="off")?"off":(camOv===true||camOv==="true"||camOv==="cctv")?"cctv":"minimal";
     const cctvVal=(c.cams&&c.cams.cctv_style)||"color";
@@ -2431,9 +2528,14 @@ class NordpolBoardEditor extends HTMLElement {
           `<input id="store" placeholder="todo.nordpol_nice_list" value="${esc(niceStore)}">`}
         </label>
       </div>
-      <label>${esc(ed.view)}
-        <select id="view">${viewOpts(c).map(o=>`<option value="${esc(o.value)}" ${viewVal===o.value?"selected":""}>${esc(o.label)}</option>`).join("")}</select>
-      </label>
+      <div class="row">
+        <label>${esc(ed.pin)}
+          <input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="1234" value="${esc(nicePin)}">
+        </label>
+        <label>${esc(ed.view)}
+          <select id="view">${viewOpts(c).map(o=>`<option value="${esc(o.value)}" ${viewVal===o.value?"selected":""}>${esc(o.label)}</option>`).join("")}</select>
+        </label>
+      </div>
       <div class="row">
         <label>${esc(ed.ov)}
           <select id="ov">${ovOpts(c).map(o=>`<option value="${esc(o.value)}" ${ovVal===o.value?"selected":""}>${esc(o.label)}</option>`).join("")}</select>
@@ -2461,6 +2563,7 @@ class NordpolBoardEditor extends HTMLElement {
     $("target").addEventListener("change",e=>upd(n=>{ const v=e.target.value.trim(); if(v) n.hero=Object.assign({},n.hero,{target:v}); else { if(n.hero) delete n.hero.target; delete n.target; } }));
     $("eta").addEventListener("change",e=>upd(n=>{ const v=e.target.value.trim(); if(v) n.sleigh=Object.assign({},n.sleigh,{eta:v}); else if(n.sleigh) delete n.sleigh.eta; }));
     $("store").addEventListener("change",e=>upd(n=>{ const v=e.target.value.trim(); if(v) n.nice=Object.assign({},n.nice,{store:v}); else if(n.nice) delete n.nice.store; }));
+    $("pin").addEventListener("change",e=>upd(n=>{ const v=e.target.value.trim(); if(v) n.nice=Object.assign({},n.nice,{pin:v}); else if(n.nice) delete n.nice.pin; }));
     $("view").addEventListener("change",e=>upd(n=>{ const v=e.target.value; if(v==="cycle") n.cams=Object.assign({},n.cams,{view:"cycle"}); else if(n.cams) delete n.cams.view; }));
     $("ov").addEventListener("change",e=>upd(n=>{ const v=e.target.value; n.cams=Object.assign({},n.cams,{overlay:v==="off"?false:v==="cctv"?true:"minimal"}); }));
     $("cctv").addEventListener("change",e=>upd(n=>{ const v=e.target.value; if(v&&v!=="color") n.cams=Object.assign({},n.cams,{cctv_style:v}); else if(n.cams) delete n.cams.cctv_style; }));
