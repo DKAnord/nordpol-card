@@ -49,7 +49,7 @@ All 25 North Pole cam videos (`12` 4-grid cams + `12` 25s 1-view cycle clips + `
 
 > [!TIP]
 > **Quick & parent controls:**
-> * **Nice list:** Press and hold the **Nice list** title (or the bottom **Parent Mode** pill) for **1 second** to unlock **Parent Mode** (add/edit children, award ⭐/+5/−5 points, or reset; on Web, also read Santa’s Mailroom wishes and print certificates).
+> * **Nice list:** Press and hold the **Nice list** title (or the bottom **Parent Mode** pill) for **1 second** to unlock **Parent Mode** (add/edit children, award ⭐/+5/−5 points, or reset; on Web, also read Santa’s Mailroom wishes and print certificates). Set an optional **Parent PIN** (`nice.pin` in YAML, the card's visual editor, or Web Settings) to require a PIN after holding — keeping clever readers from deducting siblings' points!
 > * **North Pole cams:** Click **1-View / 4-View** (`#viewbtn`) to switch between the 4-cam grid and the 25s 1-view scene cycle, or click **✉️** (`#ltrbtn`) to send a wish/letter to Santa's Mailroom live spotlight.
 > * **Sleigh tracker:** Click **✈️ Test flight** (or press and hold the **Sleigh tracker** title for **1 second**) to launch a **test flight** any day of the year.
 > * **Elf of the day:** In December, browse previous Advent elves and completed tasks with **◀ / ▶** (future days stay locked).
@@ -128,11 +128,11 @@ Use `prefer_files: true` instead if you want local clips first with the hosted c
 
 | Card | Type | Visual editor options |
 |---|---|---|
-| Tablet board | `custom:nordpol-board-card` | `language`, `default_tab`, `date`, `hero.target`, `sleigh.eta`, `nice.store`, `cams.view`, `cams.overlay`, `cams.cctv_style`, `home_button.path`, `time_zone`, `hero.snow` |
+| Tablet board | `custom:nordpol-board-card` | `language`, `default_tab`, `date`, `hero.target`, `sleigh.eta`, `nice.store`, `nice.pin`, `cams.view`, `cams.overlay`, `cams.cctv_style`, `home_button.path`, `time_zone`, `hero.snow` |
 | Countdown hero | `custom:nordpol-hero-card` | `language`, `date`, `title`, `subtitle`, `target`, `until`, `time_zone`, `snow` |
 | North Pole cams | `custom:nordpol-cam-card` | `language`, `title`, `view`, `overlay`, `cctv_style`, `date_format`, `time_zone`, `footer`, `glitch` |
 | Sleigh tracker | `custom:nordpol-sleigh-card` | `language`, `title`, `eta`, `date`, `time_zone` |
-| Nice list | `custom:nordpol-nice-card` | `language`, `title`, `store`, `log_entity`, `default_start`, `log_lines` |
+| Nice list | `custom:nordpol-nice-card` | `language`, `title`, `store`, `log_entity`, `default_start`, `log_lines`, `pin` |
 | Elf of the day | `custom:nordpol-elf-card` | `language`, `title`, `date`, `time_zone`, `entity` |
 
 ## Configuration Reference (Board Card)
@@ -163,6 +163,7 @@ Use `prefer_files: true` instead if you want local clips first with the hosted c
 | `sleigh.home` | HA location + time zone | `{name, lat, lon, tz}` override |
 | `sleigh.extra_stops` / `sleigh.skip_stops` | – | add `{name, lat, lon, utc_offset, local}` or hide named stops |
 | `nice.store` / `nice.log_entity` / `nice.default_start` / `nice.log_lines` | `todo.nordpol_nice_list` (if present) / – / `75` / `4` | dedicated to-do list backing the nice list (set explicitly in YAML or the visual editor, or name the list `Nordpol nice list`; `log_lines` sets how many log entries show; the Emoji field also accepts image URLs like `/local/kids/emma.jpg`) |
+| `nice.pin` | – | optional Parent Mode PIN (`"1234"` or text); numeric PINs show a masked touch keypad after the 1-second hold, while empty leaves 1-second hold only |
 | `nice.log_entity` | – | where the Elf Log lives. Omitted: a completed to-do item called `📜 log` in the same list (up to 30 lines, no extra helper needed). Set to an `input_text` (e.g. `input_text.nordpol_elf_log` from the helper package) to keep the log there instead, as `line • line • …` up to the helper's `max` length (255) |
 | `elf.elves` | 30 built-in | your own list: `[{name, joke, task}, …]`. Day 1…30 of the advent calendar picks entry 1…30 (Dec 1 = entry 1). Jokes are written as `question? answer` |
 | `elf.entity` | built-in | optional sensor whose state (`name\|joke\|task`) overrides the elf of the day |

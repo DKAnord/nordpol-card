@@ -367,6 +367,78 @@ test("nice", "reset puts every child back to its start and starts one fresh log"
   eq(logItems(ha).length, 1, "one log item");
   eq(logItems(ha)[0].description, "Fresh start – the elves are watching! 👀", "fresh-start line only");
 });
+test("nice", "optional parent PIN protects parent mode (numeric keypad, keyboard, leading zeros, empty add, alpha)", async ({ eq, ok }) => {
+  /* 1. Numeric PIN passed as YAML number (2412) */
+  const ha = mkHA({ lists: { "todo.nordpol_nice_list": [kid("a", "Anna", 80)] } });
+  const el = mount("nordpol-nice-card", { language: "en", store: "todo.nordpol_nice_list", pin: 2412 }, { ha });
+  await sleep(120);
+  const sr = el.shadowRoot;
+  const bd = sr.getElementById("bd");
+  const dlg = sr.getElementById("pindlg");
+  ok(sr.getElementById("holdpill").textContent.includes("PIN"), "holdpill advertises PIN mode");
+  sr.getElementById("hd").dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+  ok(dlg.classList.contains("on") && !dlg.classList.contains("alpha"), "numeric PIN opens keypad dialog");
+  ok(!bd.classList.contains("parent"), "parent mode stays locked until PIN entered");
+
+  /* wrong PIN shows error and clears after shake */
+  for (const d of ["9", "9", "9", "9"]) sr.querySelector(`#pinpad button[data-k="${d}"]`).click();
+  ok(!bd.classList.contains("parent"), "wrong PIN does not unlock");
+  ok(sr.getElementById("pinerr").textContent.includes("Wrong PIN"), "wrong PIN error shown");
+  await sleep(620);
+  eq(sr.querySelectorAll("#pindots span.on").length, 0, "wrong PIN dots cleared after shake");
+
+  /* Escape closes dialog cleanly */
+  window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+  ok(!dlg.classList.contains("on"), "Escape closes PIN dialog");
+
+  /* keypad + backspace unlocks parent mode, and Enter locks back without PIN */
+  sr.getElementById("holdpill").dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+  for (const d of ["2", "4", "b", "4", "1", "2"]) sr.querySelector(`#pinpad button[data-k="${d}"]`).click();
+  ok(!dlg.classList.contains("on") && bd.classList.contains("parent"), "keypad with backspace unlocks parent mode");
+  sr.getElementById("hd").dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+  ok(!bd.classList.contains("parent"), "closing parent mode requires no PIN");
+
+  /* keyboard digits unlock */
+  sr.getElementById("hd").dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+  for (const d of ["2", "4", "1", "2"]) window.dispatchEvent(new KeyboardEvent("keydown", { key: d, bubbles: true }));
+  ok(bd.classList.contains("parent") && !dlg.classList.contains("on"), "keyboard digits unlock parent mode");
+  cleanup();
+
+  /* 2. Leading-zero string PIN ("0420") */
+  const ha0 = mkHA({ lists: { "todo.nordpol_nice_list": [kid("a", "Anna", 80)] } });
+  const el0 = mount("nordpol-nice-card", { language: "en", store: "todo.nordpol_nice_list", pin: "0420" }, { ha: ha0 });
+  await sleep(120);
+  el0._toggleParent();
+  for (const d of ["0", "4", "2", "0"]) el0.shadowRoot.querySelector(`#pinpad button[data-k="${d}"]`).click();
+  ok(el0.shadowRoot.getElementById("bd").classList.contains("parent"), "leading-zero PIN 0420 unlocks");
+  cleanup();
+
+  /* 3. Empty list Add Child button is also PIN-gated */
+  const haEmpty = mkHA({ lists: { "todo.nordpol_nice_list": [] } });
+  const elEmpty = mount("nordpol-nice-card", { language: "en", store: "todo.nordpol_nice_list", pin: "1234" }, { ha: haEmpty });
+  await sleep(120);
+  elEmpty.shadowRoot.getElementById("addk").click();
+  ok(elEmpty.shadowRoot.getElementById("pindlg").classList.contains("on") && !elEmpty.shadowRoot.getElementById("bd").classList.contains("parent"), "Add Child requires PIN when locked");
+  for (const d of ["1", "2", "3", "4"]) elEmpty.shadowRoot.querySelector(`#pinpad button[data-k="${d}"]`).click();
+  ok(elEmpty.shadowRoot.getElementById("bd").classList.contains("parent") && elEmpty.shadowRoot.getElementById("bd").classList.contains("editing"), "Add Child opens editor after PIN");
+  cleanup();
+
+  /* 4. Alphanumeric PIN */
+  const haAlpha = mkHA({ lists: { "todo.nordpol_nice_list": [kid("a", "Anna", 80)] } });
+  const elAlpha = mount("nordpol-nice-card", { language: "en", store: "todo.nordpol_nice_list", pin: "santa" }, { ha: haAlpha });
+  await sleep(120);
+  elAlpha._toggleParent();
+  const asr = elAlpha.shadowRoot;
+  ok(asr.getElementById("pindlg").classList.contains("alpha"), "alphanumeric PIN switches to text input mode");
+  const pinI = asr.getElementById("pinI");
+  pinI.value = "grinch";
+  asr.getElementById("pinok").click();
+  ok(!asr.getElementById("bd").classList.contains("parent") && asr.getElementById("pinerr").textContent.includes("Wrong PIN"), "wrong alpha PIN rejected");
+  pinI.value = "santa";
+  pinI.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+  ok(asr.getElementById("bd").classList.contains("parent") && !asr.getElementById("pindlg").classList.contains("on"), "correct alpha PIN unlocks on Enter");
+  cleanup();
+});
 
 /* ===================================================================== */
 /* B3: cam probes */
@@ -622,6 +694,19 @@ test("width", "hu: long Hungarian words stay inside every card at 320 px", async
     }
     cleanup();
   }
+  const haPin = mkHA({ lists: { "todo.nordpol_nice_list": kids } });
+  const pinCard = mount("nordpol-nice-card", { language: "hu", store: "todo.nordpol_nice_list", pin: "2412" }, { width: cw, ha: haPin });
+  pinCard.classList.add("tab");
+  await sleep(120);
+  pinCard._toggleParent();
+  await sleep(30);
+  const box = pinCard.shadowRoot.querySelector("#pindlg > div").getBoundingClientRect();
+  ok(box.left >= 0 && box.right <= vw + 1, `hu PIN modal @320px fits viewport [${Math.round(box.left)}–${Math.round(box.right)}]`);
+  for (const btn of pinCard.shadowRoot.querySelectorAll("#pinpad button")) {
+    const br = btn.getBoundingClientRect();
+    ok(br.left >= box.left - 1 && br.right <= box.right + 1, `hu PIN button "${btn.textContent}" fits inside modal`);
+  }
+  cleanup();
 });
 test("width", "hu: board tabs and hero fit a 320 px phone", async ({ ok }) => {
   __setNow(RealDate.parse("2026-12-10T10:00:00Z"));

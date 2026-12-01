@@ -586,6 +586,26 @@ window.__runWebTests = async () => {
     && !shareUrl.includes("Astrid") && !shareUrl.includes("wooden"),
     "Share link strictly excludes children's names, Nice list data, and wishes");
 
+  // Parent PIN in Web Settings: protects Parent Mode and stays excluded from share links
+  const pinInput = doc.getElementById("np-parent-pin");
+  pinInput.value = "2412";
+  pinInput.dispatchEvent(new Event("change"));
+  await sleep(40);
+  assert(api.getSettings().parent_pin === "2412", "Parent PIN persisted in web settings");
+  doc.getElementById("np-copy-link").click();
+  await sleep(30);
+  const pinShareUrl = copiedTexts[copiedTexts.length - 1];
+  assert(!pinShareUrl.includes("2412") && !pinShareUrl.includes("parent_pin"),
+    "Share link strictly excludes Parent PIN");
+  doc.getElementById("np-parent-mode").click();
+  await sleep(50);
+  const pinNiceSr = api.board.shadowRoot.querySelector("nordpol-nice-card").shadowRoot;
+  assert(pinNiceSr.getElementById("pindlg").classList.contains("on") && !pinNiceSr.getElementById("bd").classList.contains("parent"),
+    "Web Quick Action Parent Mode prompts for PIN when Parent PIN is configured");
+  for (const d of ["2", "4", "1", "2"]) pinNiceSr.querySelector(`#pinpad button[data-k="${d}"]`).click();
+  await sleep(30);
+  assert(pinNiceSr.getElementById("bd").classList.contains("parent"), "Correct Parent PIN unlocks Parent Mode on web");
+
   // Apply shared hash on fresh mount
   const hashOnly = new URL(shareUrl).hash;
   localStorage.removeItem("nordpol.web.settings.v1");
@@ -627,7 +647,8 @@ window.__runWebTests = async () => {
   await sleep(20);
   doc.getElementById("np-confirm-yes").click();
   await sleep(50);
-  assert(api.getSettings().eta === "23:59" && api.getSettings().date === "", "Reset all restores default settings");
+  assert(api.getSettings().eta === "23:59" && api.getSettings().date === "" && api.getSettings().parent_pin === "",
+    "Reset all restores default settings including clearing parent_pin");
   assert(errors.length === 0, "Zero errors across entire test run");
 
   localStorage.clear();

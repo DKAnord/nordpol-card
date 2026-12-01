@@ -2,6 +2,11 @@
 
 All notable changes to Nordpol Card are documented here. Dates are in Europe/Copenhagen.
 
+## 2.6.2 – 2026-12-01
+
+- **Optional Nice List Parent PIN (`nice.pin` / `pin`):** Added optional PIN protection before unlocking Nice List Parent Mode (or adding the first child on an empty list), preventing reading-age siblings from deducting each other's points. Leave blank to keep the existing 1-second hold; numeric PINs present a touch-friendly masked keypad with keyboard digit/backspace/Esc support and shake feedback on mistakes, while alphanumeric codes show a masked text prompt.
+- **Visual Editor, Web App & 14 Languages:** Added the optional `Parent PIN` field across the board and standalone Nice List visual editors (`<ha-form>` + HTML fallback), Web App Settings (`parent_pin`, strictly excluded from shared `#hash` setup links), and full translations across all 14 languages; bumped the Web PWA shell cache to `nordpol-shell-v10`.
+
 ## 2.6.1 – 2026-11-28
 
 - **Mailroom Letter Clip Upgrade (`mailroom_letter.mp4`):** Replaced the `v2.6.0` Mailroom letter arrival video with a cleaner `Veo 3.1 - Quality` (`x2` candidate-selected, `-crf 20`) 24-second production featuring grounded tabletop props (pneumatic chute & wicker tray on the left oak table, clear workspace + brass stamp, crimson velvet Santa mailbag on the right) and visible sepia cursive scripture on the opened physical parchment before the wish overlay rises in (`letter_cue` calibrated to `9.0s–17.0s`, `stampAt: 14.8`, `x: 52`, `y: 83`, `w: 36`, `rot: -0.4`, `tilt: 19`).
