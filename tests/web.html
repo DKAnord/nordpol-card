@@ -576,12 +576,26 @@ window.__runWebTests = async () => {
   assert(pulseStatsEl.hidden === true && !api.board.shadowRoot.querySelector("nordpol-cam-card").shadowRoot.getElementById("np-pulse-badge"),
     "Pulse opt-out hides badge and clears live stats");
 
+  const showPctChk = doc.getElementById("np-show-percent");
+  const lockAfterIn = doc.getElementById("np-lock-after");
+  showPctChk.checked = true;
+  showPctChk.dispatchEvent(new Event("change"));
+  lockAfterIn.value = "60";
+  lockAfterIn.dispatchEvent(new Event("change"));
+  await sleep(40);
+  assert(api.getSettings().show_percent === true && api.getSettings().lock_after === 60,
+    "Settings drawer updates show_percent and lock_after");
+  const niceSr3 = api.board.shadowRoot.querySelector("nordpol-nice-card").shadowRoot;
+  assert(niceSr3.querySelector(".kid .bar .pct")?.textContent === "90%" && niceSr3.querySelector(".pm").textContent.includes("1 min"),
+    "Nice card reflects show_percent and lock_after from Web Settings");
+
   doc.getElementById("np-copy-link").click();
   await sleep(40);
   assert(copiedTexts.length >= 1, "Copy setup link wrote to clipboard");
   const shareUrl = copiedTexts[copiedTexts.length - 1];
   assert(shareUrl.includes("eta=20%3A15"), "Share hash includes configured ETA");
   assert(shareUrl.includes("cv=cycle"), "Share hash includes cv=cycle when cycle layout is active");
+  assert(shareUrl.includes("sp=1") && shareUrl.includes("la=60"), "Share hash includes show_percent and lock_after");
   assert(!shareUrl.includes("SecretKidName") && !shareUrl.includes("Ella") && !shareUrl.includes("nice_items")
     && !shareUrl.includes("Astrid") && !shareUrl.includes("wooden"),
     "Share link strictly excludes children's names, Nice list data, and wishes");
@@ -616,6 +630,7 @@ window.__runWebTests = async () => {
   assert(api.getSettings().eta === "20:15", "Shared hash restored ETA on fresh load");
   assert(api.getSettings().date === "12-25", "Shared hash restored celebration date");
   assert(api.getSettings().cam_view === "cycle", "Shared hash restored cam_view=cycle");
+  assert(api.getSettings().show_percent === true && api.getSettings().lock_after === 60, "Shared hash restored show_percent and lock_after");
 
   // 8. Backup JSON export/import & security validation + reset
   const { exportBackup, importBackup } = w.NordpolWebStorage;
@@ -647,8 +662,9 @@ window.__runWebTests = async () => {
   await sleep(20);
   doc.getElementById("np-confirm-yes").click();
   await sleep(50);
-  assert(api.getSettings().eta === "23:59" && api.getSettings().date === "" && api.getSettings().parent_pin === "",
-    "Reset all restores default settings including clearing parent_pin");
+  assert(api.getSettings().eta === "23:59" && api.getSettings().date === "" && api.getSettings().parent_pin === ""
+    && api.getSettings().show_percent === false && api.getSettings().lock_after === 120,
+    "Reset all restores default settings including clearing parent_pin, show_percent, and lock_after");
   assert(errors.length === 0, "Zero errors across entire test run");
 
   localStorage.clear();

@@ -49,9 +49,12 @@ window.__runTests = async () => {
       cam_title: "Santa's Cams & Feed",
       cam_lost_label: "CAM 01 – Santa's Office & Desk",
       cam_foot: "Santa's kids & elves \"only\"",
+      cam_letter_item: "Santa's letter from {name} ({time})",
+      cam_letter_item_anon: "Santa's anonymous letter ({time})",
       periods: { morning: "Santa's morning & dawn", day: "Santa's day & sun", evening: "Santa's eve & moon" },
       nice_title: "Santa's Nice & Good List",
       nice_sub: "Santa's \"notebook\"",
+      parent: "Santa's parent mode ({t})",
       why: "Santa's reason & note",
       hold_pin: "Santa's hold & PIN",
       pin_title: "Santa's PIN & Lock",
@@ -155,18 +158,34 @@ window.__runTests = async () => {
     assert("suiteA", "nice load_err + no_entity", errTxt.includes("Can't load todo.missing: isn't in HA's state") && !hasEntity(errTxt), errTxt);
 
     const pinNice = document.createElement("nordpol-nice-card");
-    pinNice.setConfig({ language: "en", store: "todo.santa_list", pin: "santa", strings: strA });
+    pinNice.setConfig({ language: "en", store: "todo.santa_list", pin: "santa", lock_after: 60, show_percent: true, strings: strA });
     document.body.appendChild(pinNice);
     pinNice.hass = hassA;
     await sleep(30);
     const pinSr = pinNice.shadowRoot;
     assert("suiteA", "nice hold_pin textContent", pinSr.getElementById("holdpill").textContent === strA.hold_pin && !hasEntity(pinSr.getElementById("holdpill").textContent), pinSr.getElementById("holdpill").textContent);
+    assert("suiteA", "nice parent lock_after textContent", pinSr.querySelector(".pm").textContent === "Santa's parent mode (1 min)" && !hasEntity(pinSr.querySelector(".pm").textContent), pinSr.querySelector(".pm").textContent);
     pinNice._toggleParent();
     pinSr.getElementById("pinok").click();
     assert("suiteA", "nice pin_title textContent", pinSr.getElementById("pint").textContent === strA.pin_title && !hasEntity(pinSr.getElementById("pint").textContent), pinSr.getElementById("pint").textContent);
     assert("suiteA", "nice pin_ph placeholder", pinSr.getElementById("pinI").placeholder === strA.pin_ph && !hasEntity(pinSr.getElementById("pinI").placeholder), pinSr.getElementById("pinI").placeholder);
     assert("suiteA", "nice pin_wrong textContent", pinSr.getElementById("pinerr").textContent === strA.pin_wrong && !hasEntity(pinSr.getElementById("pinerr").textContent), pinSr.getElementById("pinerr").textContent);
     pinNice.remove();
+
+    const letterCam = document.createElement("nordpol-cam-card");
+    letterCam.setConfig({ language: "en", time_zone: "Europe/London", remote: false, prefer_files: false, letter_store: "todo.santa_list", strings: strA });
+    document.body.appendChild(letterCam);
+    letterCam.hass = hassA;
+    await sleep(30);
+    letterCam.shadowRoot.getElementById("ltrbtn").click();
+    const ltrDlg = document.querySelector("body > div[role=dialog]");
+    ltrDlg.querySelector("#npl-name").value = "O'Connor & Co";
+    ltrDlg.querySelector("#npl-msg").value = "A train & <sled>";
+    ltrDlg.querySelector("#npl-send").click();
+    await sleep(40);
+    const ltrCall = capturedServices.find(c => c.service === "add_item" && c.target && c.target.entity_id === "todo.santa_list" && c.data && String(c.data.item).includes("O'Connor & Co"));
+    assert("suiteA", "cam letter_store raw item & description", ltrCall && ltrCall.data.item.startsWith("Santa's letter from O'Connor & Co (") && ltrCall.data.description === "A train & <sled>" && !hasEntity(ltrCall.data.item) && !hasEntity(ltrCall.data.description), JSON.stringify(ltrCall));
+    letterCam.remove();
 
     // 6. Sleigh
     const slSr = board.shadowRoot.querySelector("nordpol-sleigh-card").shadowRoot;
@@ -199,8 +218,9 @@ window.__runTests = async () => {
       hero_title: xss, hero_sub: xss, until: xss, n_many: xss, n_one: xss, n_zero: xss, n_title: xss,
       party: xss, party_sub: xss, cam_title: xss, cam_live: xss, cam_tap: xss, cam_lost: xss,
       cam_restore: xss, cam_lost_label: xss, cam_foot: xss, cam_close: xss,
+      cam_letter_item: xss + "{name}{time}", cam_letter_item_anon: xss + "{time}",
       periods: { morning: xss, day: xss, evening: xss },
-      nice_title: xss, nice_sub: xss, parent: xss, why: xss, log_title: xss, no_log: xss, hold: xss,
+      nice_title: xss, nice_sub: xss, parent: xss + "{t}", why: xss, log_title: xss, no_log: xss, hold: xss,
       hold_pin: xss, pin_title: xss, pin_wrong: xss, pin_ph: xss, pin_unlock: xss,
       lv: [xss, xss, xss, xss, xss], reset: xss, reset_q: xss, reset_txt: xss, yes_reset: xss,
       cancel: xss, new_start: xss, edit: xss, edit_done: xss, e_emoji: xss, e_name: xss, e_start: xss,
@@ -235,7 +255,7 @@ window.__runTests = async () => {
       hero: { title: xss, subtitle: xss, until: xss },
       cams: { title: xss, footer: xss, lost_label: xss, remote: false, prefer_files: false, cams: [{ label: xss }, { label: xss }, { label: xss }] },
       sleigh: { title: xss, home: { name: xss, lat: 51.5, lon: -0.1, utc_offset: 0 } },
-      nice: { title: xss, store: "todo.xss", pin: "1234" },
+      nice: { title: xss, store: "todo.xss", pin: "1234", show_percent: true, lock_after: 60 },
       elf: { title: xss, elves: [{ name: xss, joke: xss + "? " + xss, task: xss }] },
       home_button: { label: xss, icon: xss, path: "/lovelace/0" }
     });

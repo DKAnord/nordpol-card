@@ -2,6 +2,17 @@
 
 All notable changes to Nordpol Card are documented here. Dates are in Europe/Copenhagen.
 
+## 2.7.0 – 2026-12-09
+
+Thanks to `@Naumsede` for the detailed family setup feedback and suggestions ([#2](https://github.com/DKAnord/nordpol-card/issues/2))!
+
+- **Board Countdown Centering (`NordpolHero`):** Centered `.u` countdown digit boxes and `:host(.compact) #body` inside the compact tablet board hero so digits and unit labels no longer inherit left alignment.
+- **Pane-Scoped Parent PIN Keypad (`NordpolNice`):** Scoped `.pindlg` over the Nice List `<ha-card>` (`position: absolute; inset: 0`) so the PIN keypad opens directly above the Nice List pane where you held/tapped instead of full-screen center, with `min-height: 400px` expansion (`.pin-open`) and `scrollIntoView` on short cards.
+- **Save Mailroom Letters to Home Assistant (`cams.letter_store`):** Added optional `cams.letter_store` (`todo.*` entity) to persist letters submitted via the in-card Mailroom composer (`todo.add_item` with localized unescaped item titles like `Letter from {name} ({time})` / `Letter to Santa ({time})` and the wish text as description) across all 14 languages, while keeping `nordpol-letter-sent` and the Mailroom animation intact.
+- **Nice List Percent Label & Configurable Auto-Lock (`nice.show_percent`, `nice.lock_after`):** Added optional `show_percent` (`true`/`false`) to show a centered percentage badge inside each child's Nice score bar, and `lock_after` (seconds, default `120`, range `1–3600`, formatted dynamically in all 14 languages) to customize Parent Mode auto-lock timing.
+- **`elf.entity` Advent Navigation Fallback (`NordpolElf`):** Preserved the December Advent `◀ / ▶ / Today` history bar whenever `elf.entity` is empty, `unknown`, or `unavailable`, only hiding it while the sensor actively supplies an elf (and keeping the selected past day across unrelated HA state updates).
+- **Visual Editors & Web App (`dist/nordpol-card.js`, `web/`):** Exposed `letter_store`, `show_percent`, and `lock_after` in the Home Assistant visual editors (`<ha-form>` + HTML fallback) across all 14 languages, added `show_percent` (`sp=1`) and `lock_after` (`la`) to the Web App Settings drawer & shareable `#hash` links, and bumped the PWA shell cache to `nordpol-shell-v11`.
+
 ## 2.6.2 – 2026-12-01
 
 - **Optional Nice List Parent PIN (`nice.pin` / `pin`):** Added optional PIN protection before unlocking Nice List Parent Mode (or adding the first child on an empty list), preventing reading-age siblings from deducting each other's points. Leave blank to keep the existing 1-second hold; numeric PINs present a touch-friendly masked keypad with keyboard digit/backspace/Esc support and shake feedback on mistakes, while alphanumeric codes show a masked text prompt.

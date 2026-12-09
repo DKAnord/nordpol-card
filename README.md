@@ -49,8 +49,8 @@ All 25 North Pole cam videos (`12` 4-grid cams + `12` 25s 1-view cycle clips + `
 
 > [!TIP]
 > **Quick & parent controls:**
-> * **Nice list:** Press and hold the **Nice list** title (or the bottom **Parent Mode** pill) for **1 second** to unlock **Parent Mode** (add/edit children, award ⭐/+5/−5 points, or reset; on Web, also read Santa’s Mailroom wishes and print certificates). Set an optional **Parent PIN** (`nice.pin` in YAML, the card's visual editor, or Web Settings) to require a PIN after holding — keeping clever readers from deducting siblings' points!
-> * **North Pole cams:** Click **1-View / 4-View** (`#viewbtn`) to switch between the 4-cam grid and the 25s 1-view scene cycle, or click **✉️** (`#ltrbtn`) to send a wish/letter to Santa's Mailroom live spotlight.
+> * **Nice list:** Press and hold the **Nice list** title (or the bottom **Parent Mode** pill) for **1 second** to unlock **Parent Mode** (add/edit children, award ⭐/+5/−5 points, or reset; on Web, also read Santa’s Mailroom wishes and print certificates). Set an optional **Parent PIN** (`nice.pin` in YAML, the card's visual editor, or Web Settings) to open a pane-scoped keypad after holding — keeping clever readers from deducting siblings' points!
+> * **North Pole cams:** Click **1-View / 4-View** (`#viewbtn`) to switch between the 4-cam grid and the 25s 1-view scene cycle, or click **✉️** (`#ltrbtn`) to send a wish/letter to Santa's Mailroom live spotlight (and optionally save letters to a To-do list via `cams.letter_store`).
 > * **Sleigh tracker:** Click **✈️ Test flight** (or press and hold the **Sleigh tracker** title for **1 second**) to launch a **test flight** any day of the year.
 > * **Elf of the day:** In December, browse previous Advent elves and completed tasks with **◀ / ▶** (future days stay locked).
 
@@ -128,11 +128,11 @@ Use `prefer_files: true` instead if you want local clips first with the hosted c
 
 | Card | Type | Visual editor options |
 |---|---|---|
-| Tablet board | `custom:nordpol-board-card` | `language`, `default_tab`, `date`, `hero.target`, `sleigh.eta`, `nice.store`, `nice.pin`, `cams.view`, `cams.overlay`, `cams.cctv_style`, `home_button.path`, `time_zone`, `hero.snow` |
+| Tablet board | `custom:nordpol-board-card` | `language`, `default_tab`, `date`, `hero.target`, `sleigh.eta`, `nice.store`, `nice.pin`, `nice.lock_after`, `nice.show_percent`, `cams.letter_store`, `cams.view`, `cams.overlay`, `cams.cctv_style`, `home_button.path`, `time_zone`, `hero.snow` |
 | Countdown hero | `custom:nordpol-hero-card` | `language`, `date`, `title`, `subtitle`, `target`, `until`, `time_zone`, `snow` |
-| North Pole cams | `custom:nordpol-cam-card` | `language`, `title`, `view`, `overlay`, `cctv_style`, `date_format`, `time_zone`, `footer`, `glitch` |
+| North Pole cams | `custom:nordpol-cam-card` | `language`, `title`, `view`, `letter_store`, `overlay`, `cctv_style`, `date_format`, `time_zone`, `footer`, `glitch` |
 | Sleigh tracker | `custom:nordpol-sleigh-card` | `language`, `title`, `eta`, `date`, `time_zone` |
-| Nice list | `custom:nordpol-nice-card` | `language`, `title`, `store`, `log_entity`, `default_start`, `log_lines`, `pin` |
+| Nice list | `custom:nordpol-nice-card` | `language`, `title`, `store`, `log_entity`, `default_start`, `log_lines`, `pin`, `lock_after`, `show_percent` |
 | Elf of the day | `custom:nordpol-elf-card` | `language`, `title`, `date`, `time_zone`, `entity` |
 
 ## Configuration Reference (Board Card)
@@ -151,6 +151,7 @@ Use `prefer_files: true` instead if you want local clips first with the hosted c
 | `cams.cams[]` | 4 built-in | `label`, optional `file`, optional fallback `src` |
 | `cams.file_dir` / `cams.periods` | `/local/nordpol` / morning, day, evening | see [docs/VIDEOS.md](docs/VIDEOS.md). Setting `file_dir` also turns on local clips |
 | `cams.view` / `cams.letter_cue` | `grid` / calibrated defaults | `grid` (4-view CCTV wall) or `cycle` (1-view 25s scene rotation); `letter_cue` tunes parchment overlay `{start, end, stampAt, x, y, w, rot, tilt}` on `mailroom_letter.mp4` |
+| `cams.letter_store` | – | optional dedicated `todo.*` entity (separate from the Nice list) where letters submitted in the Mailroom composer are saved via `todo.add_item` |
 | `cams.remote` | `true` | `false` = never stream the hosted clips from github.io (see *Privacy*); only local files are played |
 | `cams.remote_dir` | `https://dkanord.github.io/nordpol-card/media` | where hosted clips are streamed from (`cam1..4_*`, `cycle1..4_*`, and `mailroom_letter.mp4`) |
 | `cams.prefer_files` | off | `true` = look for your own clips in `file_dir` first (one quick check per clip, rechecked every 10 minutes), hosted clips are the fallback. Off by default, so a normal install makes no requests to `/local/nordpol`. `false` = never look for local files |
@@ -163,10 +164,10 @@ Use `prefer_files: true` instead if you want local clips first with the hosted c
 | `sleigh.home` | HA location + time zone | `{name, lat, lon, tz}` override |
 | `sleigh.extra_stops` / `sleigh.skip_stops` | – | add `{name, lat, lon, utc_offset, local}` or hide named stops |
 | `nice.store` / `nice.log_entity` / `nice.default_start` / `nice.log_lines` | `todo.nordpol_nice_list` (if present) / – / `75` / `4` | dedicated to-do list backing the nice list (set explicitly in YAML or the visual editor, or name the list `Nordpol nice list`; `log_lines` sets how many log entries show; the Emoji field also accepts image URLs like `/local/kids/emma.jpg`) |
-| `nice.pin` | – | optional Parent Mode PIN (`"1234"` or text); numeric PINs show a masked touch keypad after the 1-second hold, while empty leaves 1-second hold only |
+| `nice.pin` / `nice.lock_after` / `nice.show_percent` | – / `120` / `false` | optional Parent Mode PIN (`"1234"` or text; numeric PINs show a pane-scoped masked touch keypad after the 1-second hold); `lock_after` sets Parent Mode auto-lock timeout in seconds; `show_percent: true` displays the percentage inside each score bar |
 | `nice.log_entity` | – | where the Elf Log lives. Omitted: a completed to-do item called `📜 log` in the same list (up to 30 lines, no extra helper needed). Set to an `input_text` (e.g. `input_text.nordpol_elf_log` from the helper package) to keep the log there instead, as `line • line • …` up to the helper's `max` length (255) |
 | `elf.elves` | 30 built-in | your own list: `[{name, joke, task}, …]`. Day 1…30 of the advent calendar picks entry 1…30 (Dec 1 = entry 1). Jokes are written as `question? answer` |
-| `elf.entity` | built-in | optional sensor whose state (`name\|joke\|task`) overrides the elf of the day |
+| `elf.entity` | built-in | optional sensor whose state (`name\|joke\|task`) overrides the elf of the day while non-empty; when empty, `unknown`, or `unavailable`, the card falls back to `elves`/built-in elves with December `◀ / ▶` Advent browsing preserved |
 | `home_button` | none | `{label, icon, path}` extra tab that navigates to another dashboard |
 | `min_version` | – | board only: if the browser has loaded an older card than this (e.g. `2.5.0`), show a banner and reload (at most twice), so wall tablets pick up an update |
 

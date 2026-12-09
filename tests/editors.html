@@ -40,8 +40,8 @@
       // 2. getConfigForm() on all 5 standalone cards
       const standalone = [
         ["nordpol-hero-card", ["language", "date", "title", "subtitle", "target", "until", "time_zone", "snow"]],
-        ["nordpol-cam-card", ["language", "title", "view", "overlay", "cctv_style", "date_format", "time_zone", "footer", "glitch"]],
-        ["nordpol-nice-card", ["language", "title", "store", "log_entity", "default_start", "log_lines", "pin"]],
+        ["nordpol-cam-card", ["language", "title", "view", "letter_store", "overlay", "cctv_style", "date_format", "time_zone", "footer", "glitch"]],
+        ["nordpol-nice-card", ["language", "title", "store", "log_entity", "default_start", "log_lines", "pin", "lock_after", "show_percent"]],
         ["nordpol-elf-card", ["language", "title", "date", "time_zone", "entity"]],
         ["nordpol-sleigh-card", ["language", "title", "eta", "date", "time_zone"]]
       ];
@@ -74,7 +74,7 @@
             const lbl = form.computeLabel(f, () => {});
             assert(typeof lbl === "string" && lbl.length > 0 && lbl !== f.name, `${tag}.${f.name} label translated in ${lg}: ${lbl}`);
             const hlp = form.computeHelper(f, () => {});
-            if (["date","target","eta","time_zone","date_format","store","log_entity","pin","entity"].includes(f.name)) {
+            if (["date","target","eta","time_zone","date_format","store","log_entity","pin","lock_after","letter_store","entity"].includes(f.name)) {
               assert(typeof hlp === "string" && hlp.length > 0, `${tag}.${f.name} helper translated in ${lg}`);
             } else {
               assert(hlp === "", `${tag}.${f.name} helper empty in ${lg}`);
@@ -94,7 +94,11 @@
       eq(niceFields.find(f => f.name === "store").selector, { entity: { filter: { domain: "todo" } } }, "nice store domain filter");
       eq(niceFields.find(f => f.name === "log_entity").selector, { entity: { filter: { domain: "input_text" } } }, "nice log_entity domain filter");
       eq(niceFields.find(f => f.name === "pin").selector, { text: { type: "password" } }, "nice pin uses password text selector");
+      eq(niceFields.find(f => f.name === "lock_after").selector, { number: { min: 5, max: 3600, step: 5, mode: "box" } }, "nice lock_after uses number box selector");
+      eq(niceFields.find(f => f.name === "show_percent").selector, { boolean: {} }, "nice show_percent uses boolean selector");
       const camsForm = customElements.get("nordpol-cam-card").getConfigForm();
+      const camsFields = flattenFields(camsForm.schema);
+      eq(camsFields.find(f => f.name === "letter_store").selector, { entity: { filter: { domain: "todo" } } }, "cams letter_store todo domain filter");
       let camsBad = false;
       try { camsForm.assertConfig({ cams: "not-a-list" }); } catch (e) { camsBad = true; }
       assert(camsBad, "cams assertConfig throws if cams is not array");
@@ -180,16 +184,25 @@
       eq(ed.shadowRoot.getElementById("cctv").value, "mono", "fallback #cctv reads mono");
       eq(ed.shadowRoot.getElementById("tz").value, "Europe/Copenhagen", "fallback #tz reads time_zone");
 
-      // Edit fallback #view, #tz, #pin and #ov and verify nested emit + advanced key preservation
+      // Edit fallback #view, #tz, #pin, #lock_after, #letter_store, #show_percent and #ov and verify nested emit + advanced key preservation
       ed.shadowRoot.getElementById("view").value = "cycle";
       ed.shadowRoot.getElementById("view").dispatchEvent(new Event("change"));
       ed.shadowRoot.getElementById("pin").value = "2412";
       ed.shadowRoot.getElementById("pin").dispatchEvent(new Event("change"));
+      ed.shadowRoot.getElementById("lock_after").value = "60";
+      ed.shadowRoot.getElementById("lock_after").dispatchEvent(new Event("change"));
+      ed.shadowRoot.getElementById("letter_store").value = "todo.other";
+      ed.shadowRoot.getElementById("letter_store").dispatchEvent(new Event("change"));
+      ed.shadowRoot.getElementById("show_percent").checked = true;
+      ed.shadowRoot.getElementById("show_percent").dispatchEvent(new Event("change"));
       ed.shadowRoot.getElementById("ov").value = "off";
       ed.shadowRoot.getElementById("ov").dispatchEvent(new Event("change"));
       let last = changes[changes.length - 1];
       eq(last.cams.view, "cycle", "fallback #view=cycle maps to cams.view=cycle");
+      eq(last.cams.letter_store, "todo.other", "fallback #letter_store maps to cams.letter_store");
       eq(last.nice.pin, "2412", "fallback #pin maps to nice.pin");
+      eq(last.nice.lock_after, 60, "fallback #lock_after maps to nice.lock_after");
+      eq(last.nice.show_percent, true, "fallback #show_percent maps to nice.show_percent");
       eq(last.nice.store, "todo.nordpol_nice_list", "fallback #pin preserves nice.store");
       eq(last.nice.default_start, 80, "fallback #pin preserves nice.default_start");
       eq(last.cams.overlay, false, "fallback #ov=off maps to cams.overlay=false");
@@ -215,12 +228,15 @@
         eta: "22:30",
         store: "todo.nordpol_nice_list",
         pin: "2412",
+        lock_after: 60,
+        letter_store: "todo.other",
         view: "cycle",
         overlay: "off",
         cctv_style: "mono",
         home_button_path: "/lovelace/home",
         time_zone: "Europe/Copenhagen",
-        snow: false
+        snow: false,
+        show_percent: true
       }, "<ha-form> receives flattened data");
 
       const schemaEn = haForm.schema;
@@ -253,15 +269,18 @@
       assert(haForm.schema !== schemaEn, "<ha-form>.schema rebuilds when language changes");
       eq(haForm.computeLabel({ name: "snow" }, haForm.data), "Schneefall im Kopfbereich", "<ha-form> computeLabel updates to de");
 
-      // Switch to French and omit language -> cleans language, preserves custom tab string & switches tip
+      // Switch to French and omit language / reset defaults -> cleans defaults, preserves custom tab string & switches tip
       haForm.dispatchEvent(new CustomEvent("value-changed", {
-        detail: { value: Object.assign({}, haForm.data, { language: "", home_button_path: "", pin: "" }) },
+        detail: { value: Object.assign({}, haForm.data, { language: "", home_button_path: "", pin: "", lock_after: 120, letter_store: "", show_percent: false }) },
         bubbles: true, composed: true
       }));
       last = changes[changes.length - 1];
       assert(!("language" in last), "empty language deletes language key");
       assert(!("home_button" in last), "empty home_button_path deletes home_button key");
       assert(!("pin" in last.nice), "empty pin deletes nice.pin key");
+      assert(!("lock_after" in last.nice), "default lock_after=120 deletes nice.lock_after key");
+      assert(!("show_percent" in last.nice), "false show_percent deletes nice.show_percent key");
+      assert(!("letter_store" in last.cams), "empty letter_store deletes cams.letter_store key");
       eq(last.strings, { tab_sleigh: "Santa's Sled & Co" }, "strings preserved across ha-form edits");
 
 

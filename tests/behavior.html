@@ -209,7 +209,7 @@ test("width", "cam, nice, elf and sleigh cards stay inside the card", async ({ o
     }
   }
 });
-test("width", "tablet board fits the viewport (stacked on phones)", async ({ ok }) => {
+test("width", "tablet board fits the viewport (stacked on phones)", async ({ ok, eq }) => {
   __setNow(RealDate.parse("2026-12-10T10:00:00Z"));
   const vw = document.documentElement.clientWidth;
   for (const lg of ["en", "da", "nl", "hu"]) {
@@ -219,6 +219,7 @@ test("width", "tablet board fits the viewport (stacked on phones)", async ({ ok 
     const hero = b.shadowRoot.querySelector("nordpol-hero-card");
     const bad = outside(hero, ".u,.v,.k,.sl,.lbl,.t,.st");
     ok(!bad.length, `board hero ${lg} @${vw}px inside card ${bad.join("; ")}`);
+    for (const u of hero.shadowRoot.querySelectorAll(".u")) eq(getComputedStyle(u).textAlign, "center", `board hero ${lg} .u centered`);
     const br = b.getBoundingClientRect(); ok(br.right <= vw + 1, `board ${lg} @${vw}px within viewport`);
     cleanup();
   }
@@ -439,6 +440,72 @@ test("nice", "optional parent PIN protects parent mode (numeric keypad, keyboard
   ok(asr.getElementById("bd").classList.contains("parent") && !asr.getElementById("pindlg").classList.contains("on"), "correct alpha PIN unlocks on Enter");
   cleanup();
 });
+test("nice", "PIN keypad scopes inside Nice card/pane, short cards expand cleanly", async ({ eq, ok }) => {
+  __setNow(instant("Europe/Copenhagen", 2026, 11, 10, 12, 0));
+  const ha = mkHA({ lists: { "todo.nordpol_nice_list": [kid("a", "Anna", 80)] } });
+  const board = mount("nordpol-board-card", {
+    language: "en", default_tab: "nice", hero: { snow: false },
+    cams: { remote: false, prefer_files: false },
+    nice: { store: "todo.nordpol_nice_list", pin: "2412" }
+  }, { width: 1200, ha });
+  await sleep(140);
+  const nice = board.shadowRoot.querySelector("nordpol-nice-card");
+  nice._toggleParent();
+  await sleep(30);
+  const card = nice.shadowRoot.querySelector("ha-card");
+  const dlg = nice.shadowRoot.getElementById("pindlg");
+  const box = dlg.firstElementChild;
+  eq(getComputedStyle(dlg).position, "absolute", "#pindlg uses position:absolute inside Nice card");
+  const cr = card.getBoundingClientRect();
+  const dr = dlg.getBoundingClientRect();
+  const br = box.getBoundingClientRect();
+  ok(dr.left >= cr.left - 1 && dr.right <= cr.right + 1 && dr.top >= cr.top - 1 && dr.bottom <= cr.bottom + 1, "PIN overlay stays inside Nice pane");
+  ok(br.left >= cr.left - 1 && br.right <= cr.right + 1 && br.top >= cr.top - 1 && br.bottom <= cr.bottom + 1, "PIN keypad box fits inside Nice pane");
+  ok(br.left > 600, "PIN keypad sits over right-hand Nice pane rather than viewport center");
+  cleanup();
+
+  const haEmpty = mkHA({ lists: { "todo.nordpol_nice_list": [] } });
+  const emptyNice = mount("nordpol-nice-card", { language: "en", store: "todo.nordpol_nice_list", pin: "2412" }, { width: 320, ha: haEmpty });
+  await sleep(120);
+  emptyNice._toggleParent();
+  await sleep(30);
+  const eCard = emptyNice.shadowRoot.querySelector("ha-card");
+  const eDlg = emptyNice.shadowRoot.getElementById("pindlg");
+  ok(eCard.classList.contains("pin-open"), "short/empty card adds .pin-open while PIN open");
+  ok(eCard.getBoundingClientRect().height >= 399, "short/empty card expands to fit PIN keypad (>=400px)");
+  const ecr = eCard.getBoundingClientRect();
+  for (const btn of emptyNice.shadowRoot.querySelectorAll("#pinpad button")) {
+    const b = btn.getBoundingClientRect();
+    ok(b.top >= ecr.top - 1 && b.bottom <= ecr.bottom + 1 && b.left >= ecr.left - 1 && b.right <= ecr.right + 1, `keypad button "${btn.textContent}" fits inside short card`);
+  }
+  eDlg.click();
+  ok(!eCard.classList.contains("pin-open"), "closing PIN dialog removes .pin-open");
+});
+test("nice", "show_percent renders inside bar and lock_after configures auto-lock label and timer", async ({ eq, ok }) => {
+  const ha = mkHA({ lists: { "todo.nordpol_nice_list": [kid("a", "Anna", 80)] } });
+  const elOff = await niceCard(ha, {});
+  eq(elOff.shadowRoot.querySelectorAll(".pct").length, 0, "show_percent defaults to off");
+  ok(elOff.shadowRoot.querySelector(".pm").textContent.includes("2 min"), "default auto-lock banner displays 2 min");
+  cleanup();
+
+  const el60 = await niceCard(ha, { show_percent: true, lock_after: 60 });
+  const pct = el60.shadowRoot.querySelector('.kid[data-uid="a"] .bar .pct');
+  ok(!!pct && pct.textContent === "80%", "show_percent renders 80% inside bar");
+  ok(el60.shadowRoot.querySelector(".pm").textContent.includes("1 min"), "lock_after: 60 banner displays 1 min");
+  tap(el60, "a", 5);
+  await sleep(30);
+  eq(el60.shadowRoot.querySelector('.kid[data-uid="a"] .bar .pct').textContent, "85%", "percent label updates immediately on tap");
+  cleanup();
+
+  const el45 = await niceCard(ha, { lock_after: 45 });
+  ok(el45.shadowRoot.querySelector(".pm").textContent.includes("45 sec"), "lock_after: 45 banner displays 45 sec");
+  cleanup();
+
+  const el1 = await niceCard(ha, { lock_after: 1 });
+  ok(el1.shadowRoot.getElementById("bd").classList.contains("parent"), "parent mode initially open for 1s auto-lock test");
+  await sleep(1150);
+  ok(!el1.shadowRoot.getElementById("bd").classList.contains("parent"), "parent mode auto-locks after configured lock_after seconds");
+});
 
 /* ===================================================================== */
 /* B3: cam probes */
@@ -567,6 +634,48 @@ test("cycle", "triggerLetter highlights mailroom, renders XSS-safe parchment ove
   ok(!c.shadowRoot.querySelector(".letter-stage"), "#ltrback exits spotlight early");
   ok(c.shadowRoot.querySelector(".cycstage").dataset.i === "3", "cycle mode advances past Mailroom to CAM 04 on return");
 });
+test("cycle", "cams.letter_store saves named and anonymous letters via todo.add_item and handles failures", async ({ eq, ok }) => {
+  __setNow(instant("Europe/Copenhagen", 2026, 11, 10, 12, 5));
+  const ha = mkHA({ lists: { "todo.santa_letters": [] } });
+  const c = mount("nordpol-cam-card", camCfg({ remote_dir: "/remote", letter_store: "todo.santa_letters", letter_cue: { fallback_ms: 300 } }), { ha });
+  await sleep(80);
+
+  c.shadowRoot.getElementById("ltrbtn").click();
+  let dlg = document.querySelector("body > div[role=dialog]");
+  dlg.querySelector("#npl-name").value = "Ella";
+  dlg.querySelector("#npl-msg").value = "Wooden sled";
+  dlg.querySelector("#npl-send").click();
+  await sleep(100);
+  const addCalls = () => ha.log.calls.filter(x => x[0] === "todo" && x[1] === "add_item");
+  eq(addCalls().length, 1, "named letter calls todo.add_item once");
+  eq(addCalls()[0][2], { item: "Letter from Ella (2026-12-10 12:05)", description: "Wooden sled" }, "named letter item & description");
+  eq(addCalls()[0][3], { entity_id: "todo.santa_letters" }, "targets configured letter_store");
+
+  c.shadowRoot.getElementById("ltrbtn").click();
+  dlg = document.querySelector("body > div[role=dialog]");
+  dlg.querySelector("#npl-name").value = "";
+  dlg.querySelector("#npl-msg").value = "Peace on Earth";
+  dlg.querySelector("#npl-send").click();
+  await sleep(100);
+  eq(addCalls().length, 2, "anonymous letter calls todo.add_item");
+  eq(addCalls()[1][2], { item: "Letter to Santa (2026-12-10 12:05)", description: "Peace on Earth" }, "anonymous letter item & description");
+  eq(ha.lists["todo.santa_letters"].length, 2, "fake HA list persisted both letters");
+  cleanup();
+
+  const errs = []; const onErr = e => errs.push(String(e.reason)); window.addEventListener("unhandledrejection", onErr);
+  const haFail = mkHA({ lists: { "todo.santa_letters": [] }, failServices: true });
+  const cf = mount("nordpol-cam-card", camCfg({ remote_dir: "/remote", letter_store: "todo.santa_letters", letter_cue: { fallback_ms: 300 } }), { ha: haFail });
+  await sleep(60);
+  cf.shadowRoot.getElementById("ltrbtn").click();
+  dlg = document.querySelector("body > div[role=dialog]");
+  dlg.querySelector("#npl-name").value = "Leo";
+  dlg.querySelector("#npl-msg").value = "Snow globe";
+  dlg.querySelector("#npl-send").click();
+  await sleep(100);
+  window.removeEventListener("unhandledrejection", onErr);
+  eq(errs, [], "failed todo.add_item does not produce unhandled rejection");
+  ok(!!(cf.shadowRoot.querySelector(".tile.mail-hi") || cf.shadowRoot.querySelector(".letter-stage")), "spotlight still plays if letter_store fails");
+});
 
 /* ===================================================================== */
 /* B5: live config changes */
@@ -643,6 +752,45 @@ test("elf", "elf date label keeps the elf_date format from 1 to 30 December", as
     ok(new Set(shape).size === 1, `${lg} same date format: ${labels.join(" | ")}`);
   }
 });
+test("elf", "elf.entity preserves Advent navigation while sensor is empty and hides it when active", async ({ eq, ok }) => {
+  __setNow(instant("Europe/Copenhagen", 2026, 11, 10, 12, 0));
+  const customElves = Array.from({ length: 30 }, (_, i) => ({ name: `Custom Elf ${i + 1}`, joke: `Q${i + 1}? A${i + 1}!`, task: `Task ${i + 1}` }));
+  const ha = mkHA({ states: { "sensor.special_elf": { state: "", attributes: {} } } });
+  const el = mount("nordpol-elf-card", { language: "en", entity: "sensor.special_elf", elves: customElves }, { ha });
+  await sleep(40);
+  ok(cardText(el).includes("Custom Elf 10"), "empty sensor falls back to custom elves (Dec 10)");
+  ok(!!el.shadowRoot.querySelector(".advbar"), "Advent bar stays visible when elf.entity state is empty");
+
+  el.shadowRoot.getElementById("advPrev").click();
+  await sleep(20);
+  ok(cardText(el).includes("Custom Elf 9"), "Advent Prev button navigates to Dec 9 while sensor empty");
+
+  // Unrelated HA state update must not reset _selAdv back to Dec 10
+  ha.states["sensor.unrelated"] = { state: "42", attributes: {} };
+  el.hass = ha.makeHass();
+  await sleep(20);
+  ok(cardText(el).includes("Custom Elf 9"), "unrelated hass update preserves selected Advent day (Dec 9)");
+
+  // Unavailable/unknown also keep Advent navigation visible
+  ha.states["sensor.special_elf"] = { state: "unavailable", attributes: {} };
+  el.hass = ha.makeHass();
+  await sleep(20);
+  ok(!!el.shadowRoot.querySelector(".advbar"), "unavailable sensor keeps Advent bar visible");
+
+  // Sensor emits special elf -> overrides card and hides Advent navigation
+  ha.states["sensor.special_elf"] = { state: "Training Elf|Ready? Go!|Pack gym bag", attributes: {} };
+  el.hass = ha.makeHass();
+  await sleep(20);
+  ok(cardText(el).includes("Training Elf"), "active sensor overrides regular elf");
+  eq(el.shadowRoot.querySelectorAll(".advbar").length, 0, "Advent bar hidden while sensor provides an elf");
+
+  // Sensor clears again -> regular elf and Advent navigation return
+  ha.states["sensor.special_elf"] = { state: "", attributes: {} };
+  el.hass = ha.makeHass();
+  await sleep(20);
+  ok(cardText(el).includes("Custom Elf 10"), "clearing sensor returns to Dec 10 elf");
+  ok(!!el.shadowRoot.querySelector(".advbar"), "Advent bar returns after sensor clears");
+});
 
 /* ===================================================================== */
 /* Hungarian (hu): hu-HU dates/numbers, 12-24 18:00 default, long words at 320 px */
@@ -682,7 +830,7 @@ test("width", "hu: long Hungarian words stay inside every card at 320 px", async
   for (const iso of ["2026-12-08T10:00:00Z", "2026-12-24T08:00:00Z", "2026-12-24T12:00:00Z", "2026-12-24T16:00:00Z", "2026-12-24T20:30:00Z", "2026-12-24T21:30:00Z", "2026-12-24T22:50:00Z", "2026-12-25T10:00:00Z", "2026-12-26T10:00:00Z"]) {
     __setNow(RealDate.parse(iso));
     const ha = mkHA({ lists: { "todo.nordpol_nice_list": kids } });
-    const els = ["hero", "cam", "nice", "elf", "sleigh"].map(t => mount(`nordpol-${t}-card`, { language: "hu", snow: false, store: "todo.nordpol_nice_list", remote_dir: "/remote" }, { width: cw, ha }));
+    const els = ["hero", "cam", "nice", "elf", "sleigh"].map(t => mount(`nordpol-${t}-card`, { language: "hu", snow: false, store: "todo.nordpol_nice_list", show_percent: true, remote_dir: "/remote" }, { width: cw, ha }));
     els.push(mount("nordpol-cam-card", { language: "hu", view: "cycle", remote_dir: "/remote" }, { width: cw, ha }));
     await sleep(120);
     const nice = els[2]; nice._toggleParent && nice._toggleParent(); await sleep(30);

@@ -122,6 +122,8 @@
         elf: {}
       };
       if (settings.parent_pin) cfg.nice.pin = settings.parent_pin;
+      if (settings.show_percent) cfg.nice.show_percent = true;
+      if (settings.lock_after && settings.lock_after !== 120) cfg.nice.lock_after = settings.lock_after;
       if (settings.language) cfg.language = settings.language;
       if (settings.date) cfg.date = settings.date;
       if (settings.target) cfg.hero.target = settings.target;
@@ -863,11 +865,21 @@
 
           <section class="np-sec">
             <h3 class="np-sec-title">${escapeHtml(L.sec_kiosk)}</h3>
-            <div class="np-field">
-              <label for="np-parent-pin">${escapeHtml(L.lbl_parent_pin)}</label>
-              <input class="np-input" id="np-parent-pin" type="password" inputmode="numeric" maxlength="16" autocomplete="off" placeholder="${escapeHtml(L.ph_parent_pin)}" value="${escapeHtml(settings.parent_pin)}">
-              <p class="np-hint">${escapeHtml(L.hint_parent_pin)}</p>
+            <div class="np-grid2">
+              <div class="np-field">
+                <label for="np-parent-pin">${escapeHtml(L.lbl_parent_pin)}</label>
+                <input class="np-input" id="np-parent-pin" type="password" inputmode="numeric" maxlength="16" autocomplete="off" placeholder="${escapeHtml(L.ph_parent_pin)}" value="${escapeHtml(settings.parent_pin)}">
+              </div>
+              <div class="np-field">
+                <label for="np-lock-after">${escapeHtml(L.lbl_lock_after)}</label>
+                <input class="np-input" id="np-lock-after" type="number" min="5" max="3600" step="5" placeholder="120" value="${escapeHtml(String(settings.lock_after || 120))}">
+              </div>
             </div>
+            <p class="np-hint">${escapeHtml(L.hint_parent_pin)}</p>
+            <label class="np-check">
+              <input type="checkbox" id="np-show-percent" ${settings.show_percent ? "checked" : ""}>
+              <span>${escapeHtml(L.lbl_show_percent)}</span>
+            </label>
             <label class="np-check">
               <input type="checkbox" id="np-kid-lock" ${settings.kid_lock ? "checked" : ""}>
               <span>${escapeHtml(L.lbl_kid_lock)}</span>
@@ -1000,6 +1012,13 @@
         updateSettings({ parent_pin: raw });
         e.target.value = settings.parent_pin;
       });
+      $("np-lock-after").addEventListener("change", e => {
+        const raw = e.target.value.trim();
+        const v = Number(raw);
+        updateSettings({ lock_after: raw && Number.isFinite(v) ? v : 120 });
+        e.target.value = String(settings.lock_after || 120);
+      });
+      $("np-show-percent").addEventListener("change", e => updateSettings({ show_percent: e.target.checked }));
       $("np-kid-lock").addEventListener("change", e => updateSettings({ kid_lock: e.target.checked }));
       $("np-wake-lock").addEventListener("change", e => {
         const on = e.target.checked;
