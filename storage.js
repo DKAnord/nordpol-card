@@ -29,6 +29,8 @@
     snow: true,
     kid_lock: false,
     parent_pin: "",
+    lock_after: 120,
+    show_percent: false,
     wake_lock: false,
     sound_enabled: false,
     pulse_opt_out: false,
@@ -117,6 +119,9 @@
     if (typeof raw.kid_lock === "boolean") out.kid_lock = raw.kid_lock;
     const pin = String(raw.parent_pin != null && raw.parent_pin !== false ? raw.parent_pin : "").trim().slice(0, 16);
     if (pin) out.parent_pin = pin;
+    const la = Number(raw.lock_after);
+    if (Number.isFinite(la) && la >= 5 && la <= 3600) out.lock_after = Math.round(la);
+    if (typeof raw.show_percent === "boolean") out.show_percent = raw.show_percent;
     if (typeof raw.wake_lock === "boolean") out.wake_lock = raw.wake_lock;
     if (typeof raw.sound_enabled === "boolean") out.sound_enabled = raw.sound_enabled;
     if (typeof raw.pulse_opt_out === "boolean") out.pulse_opt_out = raw.pulse_opt_out;
@@ -409,6 +414,8 @@
     if (s.cctv_style && s.cctv_style !== "color") p.set("cs", s.cctv_style);
     if (s.snow === false) p.set("snow", "0");
     if (s.kid_lock === true) p.set("kl", "1");
+    if (s.show_percent === true) p.set("sp", "1");
+    if (s.lock_after && s.lock_after !== 120) p.set("la", String(s.lock_after));
     const str = p.toString();
     return str ? "#" + str : "#v=1";
   }
@@ -417,7 +424,7 @@
     const raw = String(hash || "").replace(/^#\??/, "").trim();
     if (!raw) return null;
     const p = new URLSearchParams(raw);
-    const recognized = ["v", "lang", "tab", "date", "target", "eta", "tz", "hn", "hl", "ho", "ht", "ov", "cv", "cs", "snow", "kl"];
+    const recognized = ["v", "lang", "tab", "date", "target", "eta", "tz", "hn", "hl", "ho", "ht", "ov", "cv", "cs", "snow", "kl", "sp", "la"];
     if (!recognized.some(k => p.has(k))) return null;
 
     const patch = {};
@@ -441,6 +448,8 @@
     if (p.has("cs")) patch.cctv_style = p.get("cs");
     if (p.has("snow")) patch.snow = p.get("snow") !== "0";
     if (p.has("kl")) patch.kid_lock = p.get("kl") === "1";
+    if (p.has("sp")) patch.show_percent = p.get("sp") === "1";
+    if (p.has("la")) patch.lock_after = Number(p.get("la"));
 
     return sanitizeSettings(Object.assign({}, DEFAULT_SETTINGS, patch));
   }
