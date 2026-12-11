@@ -2,6 +2,14 @@
 
 All notable changes to Nordpol Card are documented here. Dates are in Europe/Copenhagen.
 
+## 2.8.0 – 2026-12-11
+
+- **Mischievous Elf ("Drillenisse") Prank Engine (`mischief`, `mischief_trigger`):** Today's elf occasionally peeks out from the board edge to pull one of 6 harmless, tap-to-catch visual pranks across all 14 languages: Snowball Splat on a cam (tap 3× to wipe), Upside-Down Cam flip, Countdown `999` sabotage, visual-only Fake Nice List entry (never modifies `todo.*`), Sticker Bomb + tilted cams, and CCTV Lens Peek (plays optional `cam_elf_peek.mp4` or falls back to an animated SVG elf + breath-fog lens). Includes `off`/`rare`/`normal`/`cheeky` scheduling, 1s long-press on the Elf tab, `input_button.nordpol_elf_prank` in `helpers/nordpol_package.yaml`, and a daily caught counter.
+- **Date-Aware North Pole Status Ticker (`hero.show_ticker`):** Rotating workshop & pre-flight status pill in the Hero header that evolves through December (`ticker_early`, `ticker_mid`, `ticker_late`, `ticker_final` with `{home}` weather check, `ticker_eve`, `ticker_off`).
+- **Progressive December Atmosphere & Snow Flurry (`hero.atmosphere`):** Snow intensity, fairy-light twinkle speed, and a subtle northern-lights aurora shimmer ramp up as Christmas Eve approaches; tapping the Hero title/countdown pill (or shaking a phone on the Web App) triggers a 3.5s snow flurry (`Snow.flurry()`).
+- **Christmas Eve Readiness Checklist (`sleigh.eve_checklist`):** Localized 4-item checklist on the Sleigh tab (`auto` on Dec 22–24 or during test flight, `on`, `off`) with cultural touches (porridge for the elf in `da`/`sv`/`nb`/`fi`, cookies & milk elsewhere) persisted in `localStorage`.
+- **Visual Editors & Web App (`dist/nordpol-card.js`, `web/`):** Exposed `mischief`, `mischief_trigger`, `eve_checklist`, `show_ticker`, and `atmosphere` in the visual editors (`<ha-form>` + HTML fallback), added Web App Settings + Quick Actions (`Trigger Elf Prank`, `Snow Flurry!`), Web Audio `prank`/`poof`/`flurry` chimes, shareable `#hash` flags (`ms`, `tk`, `at`, `ec`), and bumped `sw.js` to `nordpol-shell-v12`.
+
 ## 2.7.0 – 2026-12-09
 
 Thanks to `@Naumsede` for the detailed family setup feedback and suggestions ([#2](https://github.com/DKAnord/nordpol-card/issues/2))!

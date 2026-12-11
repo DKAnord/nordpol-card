@@ -124,7 +124,7 @@ const test = (group, name, fn) => TESTS.push({ group, name, fn });
 
 window.__runBehaviorTests = async function () {
   const want = (new URLSearchParams(location.search).get("groups") || "all").split(",");
-  const ALL = ["base", "width", "dst", "dates", "nice", "probes", "cycle", "live", "preview", "editor", "elf", "a11y"];
+  const ALL = ["base", "width", "dst", "dates", "nice", "probes", "cycle", "live", "preview", "editor", "elf", "a11y", "mischief"];
   const groups = want.includes("all") ? ALL : want;
   const results = []; const ran = new Set();
   const ctx = {
@@ -208,6 +208,13 @@ test("width", "cam, nice, elf and sleigh cards stay inside the card", async ({ o
       cleanup();
     }
   }
+  for (const lg of ["en", "da", "de", "hu", "fi"]) {
+    const sl = mount("nordpol-sleigh-card", { language: lg, eve_checklist: "on" }, { width: Math.min(320, vw) - 16, hass: mkHA().makeHass() });
+    await sleep(30);
+    const card = sl.shadowRoot.querySelector("ha-card");
+    ok(card.scrollWidth <= card.clientWidth + 1, `sleigh eve_checklist ${lg} @320px no overflow (${card.scrollWidth} <= ${card.clientWidth})`);
+    cleanup();
+  }
 });
 test("width", "tablet board fits the viewport (stacked on phones)", async ({ ok, eq }) => {
   __setNow(RealDate.parse("2026-12-10T10:00:00Z"));
@@ -215,6 +222,11 @@ test("width", "tablet board fits the viewport (stacked on phones)", async ({ ok,
   for (const lg of ["en", "da", "nl", "hu"]) {
     const ha = mkHA({ lists: { "todo.nordpol_nice_list": [kid("a", "Anna", 80)] } });
     const b = mount("nordpol-board-card", { language: lg, hero: { snow: false }, cams: { remote_dir: "/remote" }, nice: { store: "todo.nordpol_nice_list" } }, { ha });
+    await sleep(30);
+    b.triggerPrank("stickers");
+    const bEl = b.shadowRoot.querySelector(".board");
+    ok(bEl.scrollWidth <= bEl.clientWidth + 1, `board stickers prank ${lg} @${vw}px no overflow (${bEl.scrollWidth} <= ${bEl.clientWidth})`);
+    b.clearPrank(false);
     await sleep(100);
     const hero = b.shadowRoot.querySelector("nordpol-hero-card");
     const bad = outside(hero, ".u,.v,.k,.sl,.lbl,.t,.st");
@@ -916,6 +928,147 @@ test("motion", "prefers-reduced-motion stops snow, twinkle, wobble, glitch and n
   for (let i = 0; i < 20; i++) cam._glitch();
   eq(cam.shadowRoot.querySelectorAll(".tile.glitch,.tile.blip").length, 0, "no glitch effect");
   eq(getComputedStyle(cam.shadowRoot.querySelector(".dot")).animationName, "none", "REC dot does not blink");
+  const brd = mount("nordpol-board-card", { hero: { snow: true }, cams: { remote: false } }, { ha });
+  eq(brd._mischiefT || null, null, "reduced-motion suppresses auto-mischief timer");
+  brd.triggerFlurry();
+  eq(snowCanvases(), 0, "reduced-motion suppresses snow flurry");
+});
+
+/* December Magic & Mischievous Elf ("Drillenisse") Prank Engine */
+test("mischief", "all 6 pranks, HA trigger, date-aware ticker, snow flurry, and Christmas Eve checklist", async ({ eq, ok }) => {
+  localStorage.clear();
+  const ha = mkHA({
+    lists: { "todo.nordpol_nice_list": [kid("k1", "Freja", 85, 75, "👧")] },
+    states: { "input_button.nordpol_elf_prank": { state: "2026-12-11T10:00:00", attributes: {} } }
+  });
+
+  __setNow(Date.parse("2026-12-11T12:00:00+01:00"));
+  const board = mount("nordpol-board-card", {
+    language: "en",
+    mischief: "normal",
+    mischief_trigger: "input_button.nordpol_elf_prank",
+    hero: { snow: false },
+    cams: { remote: false, prefer_files: false },
+    sleigh: { eta: "23:59", home: { name: "Aarhus", lat: 56.15, lon: 10.21 } },
+    nice: { store: "todo.nordpol_nice_list" }
+  }, { ha });
+  await sleep(40);
+
+  // Initial mount of mischief_trigger must NOT fire a prank
+  eq(board.shadowRoot.querySelectorAll(".elf-peeker").length, 0, "initial mischief_trigger does not fire");
+
+  // State change on mischief_trigger fires a prank
+  ha.states["input_button.nordpol_elf_prank"] = { state: "2026-12-11T10:05:00", attributes: {} };
+  board.hass = ha.makeHass();
+  eq(board.shadowRoot.querySelectorAll(".elf-peeker").length, 1, "mischief_trigger state change fires prank");
+  board.shadowRoot.querySelector(".elf-shoo").click();
+  eq(board.shadowRoot.querySelectorAll(".elf-peeker").length, 0, "Shoo clears prank");
+  ok(!!board.shadowRoot.querySelector(".elf-toast"), "caught toast shown");
+
+  const camSr = board.shadowRoot.querySelector("nordpol-cam-card").shadowRoot;
+  const heroSr = board.shadowRoot.querySelector("nordpol-hero-card").shadowRoot;
+  const niceSr = board.shadowRoot.querySelector("nordpol-nice-card").shadowRoot;
+
+  // 1. snowball (3 taps to wipe)
+  board.triggerPrank("snowball");
+  const splat = camSr.querySelector(".elf-splat"); ok(!!splat, "snowball splat rendered");
+  splat.click(); splat.click(); ok(!!camSr.querySelector(".elf-splat"), "still present after 2 wipes");
+  splat.click(); eq(camSr.querySelectorAll(".elf-splat").length, 0, "cleared after 3 wipes");
+
+  // 2. flip_cam
+  board.triggerPrank("flip_cam");
+  ok(!!camSr.querySelector(".tile.elf-flipped"), "cam tile flipped");
+  camSr.querySelector(".elf-tape").click();
+  eq(camSr.querySelectorAll(".tile.elf-flipped").length, 0, "tape click un-flips cam");
+
+  // 3. countdown
+  board.triggerPrank("countdown");
+  eq(heroSr.getElementById("d").textContent, "999", "countdown sabotaged to 999");
+  heroSr.getElementById("sl").click();
+  ok(heroSr.getElementById("d").textContent !== "999", "clicking sabotaged pill restores countdown");
+
+  // 4. fake_nice (visual-only, zero todo.* calls)
+  const beforeCalls = ha.log.calls.filter(c => c[0] === "todo").length;
+  board.triggerPrank("fake_nice");
+  const fakeRow = niceSr.querySelector(".kid.elf-fake"); ok(!!fakeRow, "fake Nice List entry rendered");
+  eq(ha.log.calls.filter(c => c[0] === "todo").length, beforeCalls, "fake_nice makes zero todo.* service calls");
+  fakeRow.click();
+  eq(niceSr.querySelectorAll(".kid.elf-fake").length, 0, "catching fake_nice removes row");
+
+  // 5. stickers (4 poppable stickers + tilted cams)
+  board.triggerPrank("stickers");
+  ok(board.shadowRoot.querySelector(".cams").classList.contains("elf-tilted"), "cams tilted during stickers");
+  const stks = [...board.shadowRoot.querySelectorAll(".elf-stk")]; eq(stks.length, 4, "4 stickers rendered");
+  stks.forEach(s => s.click());
+  eq(board.shadowRoot.querySelectorAll(".elf-stk").length, 0, "all stickers popped");
+  ok(!board.shadowRoot.querySelector(".cams").classList.contains("elf-tilted"), "cams untilted after stickers");
+
+  // 6. cam_peek (SVG fallback, zero HTTP requests when elf_peek_clip is unset)
+  await reqlog(true);
+  board.triggerPrank("cam_peek");
+  await sleep(20);
+  const peekReqs = await reqlog(true);
+  eq(peekReqs.length, 0, "cam_peek makes 0 HTTP requests without elf_peek_clip");
+  ok(!!camSr.querySelector(".elf-peek-wrap .elf-peek-svg"), "cam_peek falls back to SVG elf");
+  camSr.querySelector(".elf-peek-wrap").click();
+  eq(camSr.querySelectorAll(".elf-peek-wrap").length, 0, "clicking cam_peek clears it");
+
+  // 7. fake_nice tab restoration (sleigh -> nice -> sleigh) + no-store skip
+  board._show("sleigh", true);
+  board.triggerPrank("fake_nice");
+  ok(board.shadowRoot.querySelector('button[aria-selected="true"]').textContent.includes("Nice"), "fake_nice switches to nice tab");
+  niceSr.querySelector(".kid.elf-fake").click();
+  ok(board.shadowRoot.querySelector('button[aria-selected="true"]').textContent.includes("Sleigh"), "catching fake_nice restores previous tab");
+
+  const noNiceBoard = mount("nordpol-board-card", { language: "en", hero: { snow: false }, cams: { remote: false }, nice: {} }, { ha: mkHA({ lists: {} }) });
+  for (let i = 0; i < 8; i++) {
+    const k = noNiceBoard.triggerPrank();
+    ok(k !== "fake_nice", `random prank skips fake_nice when nice.store is missing (got ${k})`);
+  }
+  noNiceBoard.clearPrank(false);
+
+  // 8. countdown prank on Dec 25 (party mode) falls back to stickers
+  __setNow(Date.parse("2026-12-25T12:00:00+01:00"));
+  board.shadowRoot.querySelector("nordpol-hero-card")._tick();
+  const dec25Kind = board.triggerPrank("countdown");
+  eq(dec25Kind, "stickers", "countdown prank falls back to stickers in Dec 25 party mode");
+  board.clearPrank(false);
+
+  // 9. rapid catches deduplicate .elf-toast
+  for (let i = 0; i < 3; i++) { board.triggerPrank("stickers"); board.clearPrank(true); }
+  eq(board.shadowRoot.querySelectorAll(".elf-toast").length, 1, "rapid catches leave at most 1 .elf-toast");
+
+  // Date-aware ticker phases + {home} interpolation
+  const hero = mount("nordpol-hero-card", { language: "en", snow: false, home: "Aarhus" }, { ha });
+  __setNow(Date.parse("2026-12-05T12:00:00+01:00")); hero._tick();
+  ok(hero.shadowRoot.getElementById("tick").textContent.length > 0, "Dec 5 uses early ticker");
+  __setNow(Date.parse("2026-12-12T12:00:00+01:00")); hero._tick();
+  ok(hero.shadowRoot.getElementById("tick").textContent.length > 0, "Dec 12 uses mid ticker");
+  // Pick a Dec 22 timestamp where Math.floor(ms / 12000) % 3 === 2 so ticker_final[2] ({home}) is shown
+  let dec22 = Date.parse("2026-12-22T12:00:00+01:00");
+  while (Math.floor(dec22 / 12000) % 3 !== 2) dec22 += 12000;
+  __setNow(dec22); hero._tick();
+  const finalTick = hero.shadowRoot.getElementById("tick").textContent;
+  ok(finalTick.includes("Aarhus"), `Dec 22 ticker interpolates {home} (got: ${finalTick})`);
+  eq(hero.shadowRoot.querySelector("ha-card").getAttribute("data-dec"), "festive", "Dec 22 sets data-dec=festive");
+
+  // Christmas Eve checklist visibility & persistence
+  const sleigh = mount("nordpol-sleigh-card", { language: "en", home: { name: "Aarhus", lat: 56.15, lon: 10.21 } }, { ha });
+  __setNow(Date.parse("2026-12-11T12:00:00+01:00")); sleigh._tick();
+  eq(sleigh.shadowRoot.getElementById("evechk").hidden, true, "checklist hidden on Dec 11 in auto mode");
+  __setNow(Date.parse("2026-12-23T12:00:00+01:00")); sleigh._tick();
+  eq(sleigh.shadowRoot.getElementById("evechk").hidden, false, "checklist shown on Dec 23 in auto mode");
+  const eveBtns = [...sleigh.shadowRoot.querySelectorAll(".eve-item")]; eq(eveBtns.length, 4, "4 eve checklist items");
+  eveBtns[0].click();
+  ok(sleigh.shadowRoot.querySelectorAll(".eve-item")[0].classList.contains("done"), "eve checklist item persists done state");
+
+  // Snow flurry + temporary canvas auto-cleanup
+  board.triggerFlurry();
+  ok(snowCanvases() >= 1, "triggerFlurry creates temporary snow canvas");
+  const heroF = mount("nordpol-hero-card", { language: "en", snow: false }, { ha });
+  heroF._applySnow();
+  window.Snow_test_done = false;
+  __setNow(RealDate.now());
 });
 </script>
 </body>

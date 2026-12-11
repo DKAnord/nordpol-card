@@ -54,6 +54,12 @@
           tone(c, 880.0, 0.07, 0.26, 0.065, "sine");
         } else if (kind === "toggle") {
           tone(c, 783.99, 0, 0.11, 0.055, "sine");
+        } else if (kind === "prank") {
+          [523.25, 659.25, 587.33, 783.99, 987.77].forEach((f, i) => tone(c, f, i * 0.045, 0.12, 0.055, "triangle"));
+        } else if (kind === "poof") {
+          [659.25, 880.0, 1174.66, 1567.98].forEach((f, i) => tone(c, f, i * 0.04, 0.18, 0.05, "sine"));
+        } else if (kind === "flurry") {
+          [1046.5, 1318.5, 1567.98, 2093.0].forEach((f, i) => tone(c, f, i * 0.05, 0.25, 0.04, "sine"));
         } else {
           tone(c, 587.33, 0, 0.09, 0.045, "sine");
         }

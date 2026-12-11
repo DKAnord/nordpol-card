@@ -79,7 +79,13 @@ window.__runTests = async () => {
       sl_np: "Santa's Pole",
       sl_status: "Santa's workshop",
       sl_demo_mode: "Santa's test",
-      sl_live: "Santa's LIVE {date}"
+      sl_live: "Santa's LIVE {date}",
+      prank_snowball: "Santa's & Elf's snowball on {cam}",
+      prank_countdown: "Santa's & Elf's countdown",
+      prank_caught: "Caught {elf}'s & Santa's helper ({n})",
+      ticker_final: ["Santa's & Elf's bags", "Santa's & Elf's route", "Santa's & Elf's weather over {home}"],
+      eve_title: "Santa's & Elf's Eve List",
+      eve_items: ["Santa's & Elf's cookies", "Rudolph's & Dasher's carrots", "Santa's & Elf's stockings", "Santa's & Elf's wish"]
     };
 
     const board = document.createElement("nordpol-board-card");
@@ -194,6 +200,29 @@ window.__runTests = async () => {
     assert("suiteA", "sleigh mode live", slSr.getElementById("mode").textContent.startsWith("Santa's LIVE ") && !hasEntity(slSr.getElementById("mode").textContent), slSr.getElementById("mode").textContent);
     assert("suiteA", "sleigh eta home", slSr.querySelector(".eta").textContent.includes(strA.sl_home) && !hasEntity(slSr.querySelector(".eta").textContent), slSr.querySelector(".eta").textContent);
 
+    // 7. v2.8.0 Pranks, Ticker & Eve Checklist escaping
+    board.triggerPrank("countdown");
+    const bubTxt = board.shadowRoot.querySelector(".elf-bubble span").textContent;
+    assert("suiteA", "prank_countdown bubble unescaped", bubTxt === "Santa's & Elf's countdown" && !hasEntity(bubTxt), bubTxt);
+    board.shadowRoot.querySelector(".elf-shoo").click();
+    const toastTxt = board.shadowRoot.querySelector(".elf-toast").textContent;
+    assert("suiteA", "prank_caught toast unescaped", toastTxt.includes("'s & Santa's helper") && !hasEntity(toastTxt), toastTxt);
+    let dec22 = Date.parse("2026-12-22T12:00:00Z");
+    while (Math.floor(dec22 / 12000) % 3 !== 2) dec22 += 12000;
+    const dec22Hero = document.createElement("nordpol-hero-card");
+    dec22Hero.setConfig({ language: "en", snow: false, home: "O'Connor & Co", strings: strA });
+    const RealD = Date;
+    window.Date = class extends RealD { constructor(...a){ super(...(a.length?a:[dec22])); } static now(){ return dec22; } };
+    dec22Hero._tick();
+    const tickTxt = dec22Hero.shadowRoot.getElementById("tick").textContent;
+    assert("suiteA", "hero ticker_final unescaped", tickTxt === "Santa's & Elf's weather over O'Connor & Co" && !hasEntity(tickTxt), tickTxt);
+    window.Date = RealD;
+    const eveSl = document.createElement("nordpol-sleigh-card");
+    eveSl.setConfig({ language: "en", eve_checklist: "on", strings: strA });
+    eveSl.hass = hassA;
+    const eveTxt = eveSl.shadowRoot.getElementById("evechk").textContent;
+    assert("suiteA", "sleigh eve_checklist unescaped", eveTxt.includes("Santa's & Elf's Eve List") && eveTxt.includes("Santa's & Elf's cookies") && !hasEntity(eveTxt), eveTxt);
+
     const dec5 = Date.parse("2026-12-05T12:00:00Z");
     class MockDate5 extends RealDate {
       constructor(...a) { super(...(a.length ? a : [dec5])); }
@@ -236,6 +265,13 @@ window.__runTests = async () => {
       sl_been: xss, sl_gifts: xss, sl_speed: xss, sl_rudolf: xss, sl_eta: xss + "{home}",
       sl_hint: xss, sl_np: xss, sl_home: xss, sl_news: [xss],
       sl_btn_demo: xss, sl_btn_stop: xss, cam_conn: xss, elf_prog: xss, elf_today: xss,
+      prank_snowball: xss + "{elf}{cam}", prank_flip: xss + "{elf}{cam}", prank_countdown: xss + "{elf}",
+      prank_nice: xss + "{elf}", prank_nice_lvl: xss, prank_nice_tap: xss,
+      prank_stickers: xss + "{elf}", prank_peek: xss + "{elf}{cam}", prank_shoo: xss,
+      prank_caught: xss + "{elf}{n}", prank_tag: xss,
+      ticker_early: [xss, xss, xss], ticker_mid: [xss, xss, xss], ticker_late: [xss, xss, xss],
+      ticker_final: [xss, xss, xss + "{home}"], ticker_eve: [xss, xss, xss], ticker_off: [xss, xss],
+      eve_title: xss, eve_ready: xss, eve_items: [xss, xss, xss, xss], flurry_tip: xss,
       tab_sleigh: xss, tab_nice: xss, tab_elf: xss
     };
 
@@ -268,6 +304,11 @@ window.__runTests = async () => {
     xNiceSr.querySelector(".er .dl").click();
     xBoard.shadowRoot.querySelector("nordpol-nice-card")._toggleParent();
     for (const d of ["0", "0", "0", "0"]) xNiceSr.querySelector(`#pinpad button[data-k="${d}"]`).click();
+
+    for (const k of ["snowball", "flip_cam", "countdown", "fake_nice", "stickers", "cam_peek"]) {
+      xBoard.triggerPrank(k);
+    }
+    xBoard.clearPrank(true);
 
     const noStoreNice = document.createElement("nordpol-nice-card");
     noStoreNice.setConfig({ language: "en", strings: xssStr });

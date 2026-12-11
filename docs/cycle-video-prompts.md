@@ -167,3 +167,11 @@ done
 ```
 
 Publish ONLY to the orphan `gh-pages` branch under `media/` (never commit `.mp4` files onto `main`!). Pushing `gh-pages` or re-running `.github/workflows/pages.yml` keeps both GitHub Pages and `https://nordpol.pages.dev/media/` in sync.
+
+---
+
+## 9. Optional CCTV Elf-Peek Cameo (`cam_elf_peek.mp4`)
+
+Used by the `cam_peek` naughty-elf prank (`NordpolCams.applyCamPrank("cam_peek", ...)`). If `cam_elf_peek.mp4` is not present (or fails to load), the card automatically falls back to a built-in animated SVG elf + breath-fog lens overlay.
+
+- **Prompt (Veo 3.1 / Omni Flash, 8–10s):** Locked security-camera angle in a cozy timber North Pole workshop. A mischievous smiling elf in a red pointed hat and green sweater tiptoes right up to the camera lens, waves playfully, breathes a brief puff of warm fog onto the glass, giggles, and darts back out of frame. No text, no captions, no handwriting, no printed letters, no timestamp, no camera label, no watermark, no on-screen UI or HUD anywhere in the frame.

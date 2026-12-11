@@ -3,7 +3,7 @@
    Cam clips stream from CAM_REMOTE_DIR (GitHub Pages) by default. Your own /local/nordpol clips are used with
    cams.prefer_files: true (local first) or cams.remote: false (local only, never contacts github.io). */
 (() => {
-const VER = "2.7.0";
+const VER = "2.8.0";
 const REPO_URL = "https://github.com/DKAnord/nordpol-card";
 /* === Camera periods (override in card config: periods / file_dir). Each period starts at "from" (local time). === */
 const CAM_PERIODS = [
@@ -103,6 +103,27 @@ const I18N = {
    "Julemanden prøver sin nye røde dragt 🎅","Rensdyrene får ekstra havre 🌾","Nisse-radaren kalibreres 📡","Slæde-GPS opdateres med nye veje 🗺️"],
   sl_btn_demo:"✈️ Prøvetur", sl_btn_stop:"⏹ Stop prøvetur", cam_conn:"Forbinder…", elf_prog:"⭐ {done}/24", elf_today:"I dag",
   tab_sleigh:"Kanen", tab_nice:"Artig", tab_elf:"Nissen", cam_view_grid:"4-delt gitter", cam_view_cycle:"1-delt cyklus", cam_letter_btn:"Send et brev til julemanden", cam_letter_title:"📮 Brev til julemanden", cam_letter_name:"Dit navn", cam_letter_name_ph:"Valgfrit (fx Freja)", cam_letter_msg:"Kære julemand…", cam_letter_msg_ph:"Skriv dit juleønske…", cam_letter_send:"Send til postrummet", cam_letter_item:"Brev fra {name} ({time})", cam_letter_item_anon:"Brev til julemanden ({time})", cam_letter_incoming:"📮 NYT BREV · POSTRUMMET", cam_letter_reading:"✨ Nisserne læser dit brev…", cam_letter_dear:"Kære julemand,", cam_letter_from:"— {name}", cam_letter_approved:"★ MODTAGET · NORDPOLEN ★", cam_letter_back:"Tilbage",
+  prank_snowball:"❄️ {elf} kastede en snebold på {cam}! Tryk 3× for at tørre den væk!",
+  prank_flip:"🙃 Hov! {elf} vendte {cam} på hovedet!",
+  prank_countdown:"😜 {elf} pillede ved nedtællingen… bare rolig!",
+  prank_nice:"🤭 {elf} sneg sig på Artig-listen! Tryk for at fange!",
+  prank_nice_lvl:"1000% EKSTRA ARTIG! ✨",
+  prank_nice_tap:"Tryk for at fange!",
+  prank_stickers:"🎨 {elf} klistrede tavlen til med klistermærker! Prik dem alle!",
+  prank_peek:"👀 Pst! {elf} kigger ind i {cam}!",
+  prank_shoo:"Væk med dig! 🧹",
+  prank_caught:"🎉 Fangede {elf}! ({n} fanget i dag)",
+  prank_tag:"NISSEN VAR HER",
+  ticker_early:["📜 Nisserne sorterer ønskesedler i postrummet", "🧹 Nissevagten fejer sne væk fra kanens rampe", "🦌 Rensdyrene varmer op med lette løbeture"],
+  ticker_mid:["🎁 Gavepapir-status: 2.400 km pakket ind", "🦌 Rensdyrene løber intervalløb i sneen", "🍪 Pebernødde-ovnene kører på fuldt tryk"],
+  ticker_late:["🛷 Kanen bliver vokset og poleret til højglans", "🔴 Rudolfs næse kalibreret til 100% lysstyrke", "🎒 Nisserne dobbelttjekker de store gavesække"],
+  ticker_final:["🛷 Alle gavesække læsses på kanen nu", "🗺️ Sidste rutetjek på nisse-radaren", "🌦️ Tjekker tagvejr over {home}!"],
+  ticker_eve:["✅ Sidste tjekliste før afgang gennemgås", "🔔 Bjælderne på kanen er stemt og klar", "🛷 Afgang fra Nordpolen lige om lidt!"],
+  ticker_off:["📐 Værkstedet tegner næste års legetøj", "☕ Nisserne slapper af med varm kakao"],
+  eve_title:"🎄 Juleaftens-tjekliste",
+  eve_ready:"✨ Alt klar til julemanden!",
+  eve_items:["🥣 Risengrød sat frem til nissen", "🥕 Gulerødder klar til Rudolf", "🧦 Strømper eller plads under træet klar", "📮 Ønskeseddel sendt til Nordpolen"],
+  flurry_tip:"Tryk for et snevejr ❄️",
   locale:"da-DK"
  },
  sv: {
@@ -171,6 +192,27 @@ const I18N = {
    "Tomten provar sin nya röda dräkt 🎅","Renarna får extra havre 🌾","Nisseradarn kalibreras 📡","Slädens GPS får nya kartor 🗺️"],
   sl_btn_demo:"✈️ Provtur", sl_btn_stop:"⏹ Stoppa provtur", cam_conn:"Ansluter…", elf_prog:"⭐ {done}/24", elf_today:"I dag",
   tab_sleigh:"Släden", tab_nice:"Snäll", tab_elf:"Nissen", cam_view_grid:"4-rutnätsvy", cam_view_cycle:"1-vycykel", cam_letter_btn:"Skicka ett brev till tomten", cam_letter_title:"📮 Brev till tomten", cam_letter_name:"Ditt namn", cam_letter_name_ph:"Valfritt (t.ex. Maja)", cam_letter_msg:"Kära tomte…", cam_letter_msg_ph:"Skriv din julönskan…", cam_letter_send:"Skicka till postrummet", cam_letter_item:"Brev från {name} ({time})", cam_letter_item_anon:"Brev till tomten ({time})", cam_letter_incoming:"📮 INKOMMANDE BREV · POSTRUMMET", cam_letter_reading:"✨ Nissarna läser ditt brev…", cam_letter_dear:"Kära tomte,", cam_letter_from:"— {name}", cam_letter_approved:"★ MOTTAGET · NORDPOLEN ★", cam_letter_back:"Tillbaka",
+  prank_snowball:"❄️ {elf} kastade en snöboll på {cam}! Tryck 3× för att torka bort!",
+  prank_flip:"🙃 Hoppsan! {elf} vände {cam} upp och ner!",
+  prank_countdown:"😜 {elf} busade med nedräkningen… skojar bara!",
+  prank_nice:"🤭 {elf} smög sig in på Snällistan! Tryck för att fånga!",
+  prank_nice_lvl:"1000% EXTRA SNÄLL! ✨",
+  prank_nice_tap:"Tryck för att fånga!",
+  prank_stickers:"🎨 {elf} satte klistermärken överallt! Peta bort alla!",
+  prank_peek:"👀 Psst! {elf} kikar in i {cam}!",
+  prank_shoo:"Schas! 🧹",
+  prank_caught:"🎉 Fångade {elf}! ({n} fångade idag)",
+  prank_tag:"NISSEN VAR HÄR",
+  ticker_early:["📜 Nissarna sorterar önskelistor i postrummet", "🧹 Vaktmästarnissen sopar snö från slädrampen", "🦌 Renarna värmer upp med lätta språng"],
+  ticker_mid:["🎁 Presentpapper: 2 400 km inslaget", "🦌 Renarna kör konditionsträning i snön", "🍪 Pepparkaksugnarna går på högvarv"],
+  ticker_late:["🛷 Släden vallas och poleras till spegelglans", "🔴 Rudolfs mule kalibrerad till 100% ljusstyrka", "🎒 Nissarna dubbelkollar de stora klappsäckarna"],
+  ticker_final:["🛷 Alla julklappssäckar lastas på släden nu", "🗺️ Sista ruttkollen på tomteradarn", "🌦️ Kollar takvädret över {home}!"],
+  ticker_eve:["✅ Sista checklistan före avfärd gås igenom", "🔔 Slädens bjällror är stämda och klara", "🛷 Avfärd från Nordpolen alldeles strax!"],
+  ticker_off:["📐 Verkstaden ritar nästa års leksaker", "☕ Nissarna vilar ut med varm choklad"],
+  eve_title:"🎄 Julaftons checklista",
+  eve_ready:"✨ Allt klart för tomten!",
+  eve_items:["🥣 Risgrynsgröt framställd till tomten", "🥕 Morötter klara till Rudolf", "🧦 Julstrumpor eller plats under granen klar", "📮 Önskelista skickad till Nordpolen"],
+  flurry_tip:"Tryck för en snöby ❄️",
   locale:"sv-SE"
  },
  en: {
@@ -239,6 +281,27 @@ const I18N = {
    "Santa is trying on his new red suit 🎅","The reindeer get extra oats 🌾","The elf radar is being calibrated 📡","Sleigh GPS is getting new maps 🗺️"],
   sl_btn_demo:"✈️ Test flight", sl_btn_stop:"⏹ Stop test flight", cam_conn:"Connecting…", elf_prog:"⭐ {done}/24", elf_today:"Today",
   tab_sleigh:"Sleigh", tab_nice:"Nice list", tab_elf:"Elf", cam_view_grid:"4-view grid", cam_view_cycle:"1-view cycle", cam_letter_btn:"Send a letter to Santa", cam_letter_title:"📮 Letter to Santa", cam_letter_name:"Your name", cam_letter_name_ph:"Optional (e.g. Ella)", cam_letter_msg:"Dear Santa…", cam_letter_msg_ph:"Write your Christmas wish…", cam_letter_send:"Send to Mailroom", cam_letter_item:"Letter from {name} ({time})", cam_letter_item_anon:"Letter to Santa ({time})", cam_letter_incoming:"📮 INCOMING LETTER · MAILROOM", cam_letter_reading:"✨ Elves are reading your letter…", cam_letter_dear:"Dear Santa,", cam_letter_from:"— {name}", cam_letter_approved:"★ RECEIVED · NORTH POLE ★", cam_letter_back:"Back",
+  prank_snowball:"❄️ {elf} threw a snowball at {cam}! Tap 3× to wipe it off!",
+  prank_flip:"🙃 Oops! {elf} flipped {cam} upside down!",
+  prank_countdown:"😜 {elf} messed with the countdown… just kidding!",
+  prank_nice:"🤭 {elf} snuck onto the Nice List! Tap to catch!",
+  prank_nice_lvl:"1000% EXTRA NICE! ✨",
+  prank_nice_tap:"Tap to catch!",
+  prank_stickers:"🎨 {elf} bombed the board with stickers! Pop them all!",
+  prank_peek:"👀 Psst! {elf} is peeking into {cam}!",
+  prank_shoo:"Shoo! 🧹",
+  prank_caught:"🎉 Caught {elf}! ({n} caught today)",
+  prank_tag:"ELF WAS HERE",
+  ticker_early:["📜 Elves are sorting wish lists in the Mailroom", "🧹 Duty elves sweeping snow off the sleigh ramp", "🦌 Reindeer warming up with brisk morning laps"],
+  ticker_mid:["🎁 Wrapping paper report: 2,400 km rolled out", "🦌 Reindeer doing cardio sprints in the snow", "🍪 Gingerbread ovens running at full warmth"],
+  ticker_late:["🛷 Sleigh runners waxed and polished to a mirror shine", "🔴 Rudolph’s nose calibrated to 100% brightness", "🎒 Elves double-checking every giant gift sack"],
+  ticker_final:["🛷 Loading final gift sacks onto the sleigh", "🗺️ Final route check on the North Pole radar", "🌦️ Checking rooftop weather over {home}!"],
+  ticker_eve:["✅ Running the final pre-flight checklist", "🔔 Sleigh bells tuned and harness buckled", "🛷 Departure from the North Pole is imminent!"],
+  ticker_off:["📐 Workshop sketching blueprints for next year’s toys", "☕ Elves resting by the fire with hot cocoa"],
+  eve_title:"🎄 Christmas Eve Checklist",
+  eve_ready:"✨ All set for Santa!",
+  eve_items:["🍪 Cookies & milk set out for Santa", "🥕 Carrots ready for Rudolph", "🧦 Stockings & tree spot ready", "📮 Wish list sent to the North Pole"],
+  flurry_tip:"Tap for a snow flurry ❄️",
   locale:"en-GB"
  },
  fr: {
@@ -307,6 +370,27 @@ const I18N = {
    "Le Père Noël essaie son nouveau costume rouge 🎅","Les rennes ont droit à une ration extra d’avoine 🌾","Le radar des lutins est en cours de calibrage 📡","Le GPS du traîneau met ses cartes à jour 🗺️"],
   sl_btn_demo:"✈️ Vol d’essai", sl_btn_stop:"⏹ Arrêter le vol", cam_conn:"Connexion…", elf_prog:"⭐ {done}/24", elf_today:"Aujourd’hui",
   tab_sleigh:"Traîneau", tab_nice:"Sages", tab_elf:"Lutin", cam_view_grid:"Grille 4 vues", cam_view_cycle:"Cycle 1 vue", cam_letter_btn:"Envoyer une lettre au Père Noël", cam_letter_title:"📮 Lettre au Père Noël", cam_letter_name:"Ton prénom", cam_letter_name_ph:"Optionnel (ex. Léa)", cam_letter_msg:"Cher Père Noël…", cam_letter_msg_ph:"Écris ton vœu de Noël…", cam_letter_send:"Envoyer au tri postal", cam_letter_item:"Lettre de {name} ({time})", cam_letter_item_anon:"Lettre au Père Noël ({time})", cam_letter_incoming:"📮 LETTRE REÇUE · TRI POSTAL", cam_letter_reading:"✨ Les lutins lisent ta lettre…", cam_letter_dear:"Cher Père Noël,", cam_letter_from:"— {name}", cam_letter_approved:"★ REÇU · PÔLE NORD ★", cam_letter_back:"Retour",
+  prank_snowball:"❄️ {elf} a lancé une boule de neige sur {cam} ! Touchez 3× pour essuyer !",
+  prank_flip:"🙃 Oups ! {elf} a retourné {cam} à l’envers !",
+  prank_countdown:"😜 {elf} a trafiqué le compte à rebours… poisson de Noël !",
+  prank_nice:"🤭 {elf} s’est glissé dans la liste des sages ! Touchez pour l’attraper !",
+  prank_nice_lvl:"1000% ULTRA SAGE ! ✨",
+  prank_nice_tap:"Touchez pour attraper !",
+  prank_stickers:"🎨 {elf} a collé des autocollants partout ! Éclatez-les tous !",
+  prank_peek:"👀 Chut ! {elf} espionne par {cam} !",
+  prank_shoo:"Ouste ! 🧹",
+  prank_caught:"🎉 {elf} attrapé ! ({n} attrapé(s) aujourd’hui)",
+  prank_tag:"LE LUTIN ÉTAIT LÀ",
+  ticker_early:["📜 Les lutins trient les lettres au bureau de poste", "🧹 L’équipe de garde déneige la rampe du traîneau", "🦌 Les rennes s’échauffent sur la piste enneigée"],
+  ticker_mid:["🎁 Papier cadeau : 2 400 km déjà déroulés", "🦌 Entraînement cardio pour tous les rennes", "🍪 Les fours à pain d’épices tournent à plein régime"],
+  ticker_late:["🛷 Les patins du traîneau sont cirés et lustrés", "🔴 Le nez de Rodolphe est calibré à 100 %", "🎒 Vérification finale des grands sacs de cadeaux"],
+  ticker_final:["🛷 Chargement des derniers sacs sur le traîneau", "🗺️ Dernier contrôle d’itinéraire sur le radar", "🌦️ Vérification météo des toits sur {home} !"],
+  ticker_eve:["✅ Vérification de la liste avant décollage", "🔔 Clochettes du traîneau accordées et prêtes", "🛷 Départ imminent du Pôle Nord !"],
+  ticker_off:["📐 L’atelier dessine les jouets de l’an prochain", "☕ Les lutins se reposent avec un chocolat chaud"],
+  eve_title:"🎄 Liste du Réveillon",
+  eve_ready:"✨ Tout est prêt pour le Père Noël !",
+  eve_items:["🍪 Biscuits et lait prêts pour le Père Noël", "🥕 Carottes prêtes pour Rodolphe", "🧦 Chaussettes ou souliers sous le sapin", "📮 Lettre envoyée au Pôle Nord"],
+  flurry_tip:"Touchez pour une bourrasque de neige ❄️",
   locale:"fr-FR"
  },
  de: {
@@ -375,6 +459,27 @@ const I18N = {
    "Der Weihnachtsmann probiert seinen neuen roten Mantel 🎅","Die Rentiere bekommen extra Hafer 🌾","Das Wichtel-Radar wird kalibriert 📡","Das Schlitten-Navi lädt neue Karten 🗺️"],
   sl_btn_demo:"✈️ Testflug", sl_btn_stop:"⏹ Testflug stoppen", cam_conn:"Verbinde…", elf_prog:"⭐ {done}/24", elf_today:"Heute",
   tab_sleigh:"Schlitten", tab_nice:"Artig", tab_elf:"Wichtel", cam_view_grid:"4-fach-Gitter", cam_view_cycle:"1-Ansicht-Zyklus", cam_letter_btn:"Brief an den Weihnachtsmann senden", cam_letter_title:"📮 Brief an den Weihnachtsmann", cam_letter_name:"Dein Name", cam_letter_name_ph:"Optional (z. B. Mia)", cam_letter_msg:"Lieber Weihnachtsmann…", cam_letter_msg_ph:"Schreib deinen Weihnachtswunsch…", cam_letter_send:"An die Poststelle senden", cam_letter_item:"Brief von {name} ({time})", cam_letter_item_anon:"Brief an den Weihnachtsmann ({time})", cam_letter_incoming:"📮 NEUER BRIEF · POSTSTELLE", cam_letter_reading:"✨ Die Wichtel lesen deinen Brief…", cam_letter_dear:"Lieber Weihnachtsmann,", cam_letter_from:"— {name}", cam_letter_approved:"★ ERHALTEN · NORDPOL ★", cam_letter_back:"Zurück",
+  prank_snowball:"❄️ {elf} hat einen Schneeball auf {cam} geworfen! 3× tippen zum Abwischen!",
+  prank_flip:"🙃 Ups! {elf} hat {cam} auf den Kopf gestellt!",
+  prank_countdown:"😜 {elf} hat am Countdown gedreht… reingelegt!",
+  prank_nice:"🤭 {elf} hat sich auf die Artig-Liste geschummelt! Tippen zum Fangen!",
+  prank_nice_lvl:"1000% EXTRA ARTIG! ✨",
+  prank_nice_tap:"Tippen zum Fangen!",
+  prank_stickers:"🎨 {elf} hat alles mit Stickern beklebt! Alle wegpoppen!",
+  prank_peek:"👀 Psst! {elf} schaut in {cam}!",
+  prank_shoo:"Husch! 🧹",
+  prank_caught:"🎉 {elf} erwischt! ({n} heute gefangen)",
+  prank_tag:"WICHTEL WAR HIER",
+  ticker_early:["📜 Wichtel sortieren Wunschzettel in der Poststelle", "🧹 Schnee wird von der Schlittenrampe gefegt", "🦌 Rentiere wärmen sich auf der Piste auf"],
+  ticker_mid:["🎁 Geschenkpapier-Stand: 2.400 km verbraucht", "🦌 Rentiere machen Ausdauertraining im Schnee", "🍪 Lebkuchenöfen laufen auf Hochtouren"],
+  ticker_late:["🛷 Schlittenkufen frisch gewachst und poliert", "🔴 Rudolfs Nase auf 100 % Leuchtkraft kalibriert", "🎒 Letzte Kontrolle der großen Geschenksäcke"],
+  ticker_final:["🛷 Alle Geschenksäcke werden jetzt verladen", "🗺️ Letzter Routencheck auf dem Wichtelradar", "🌦️ Dachwetter-Check über {home}!"],
+  ticker_eve:["✅ Letzte Checkliste vor dem Abflug läuft", "🔔 Schlittenglöckchen gestimmt und bereit", "🛷 Abflug vom Nordpol steht kurz bevor!"],
+  ticker_off:["📐 Werkstatt entwirft neue Spielzeuge", "☕ Wichtel ruhen sich bei heißem Kakao aus"],
+  eve_title:"🎄 Heiligabend-Checkliste",
+  eve_ready:"✨ Alles bereit für den Weihnachtsmann!",
+  eve_items:["🍪 Plätzchen & Milch bereitgestellt", "🥕 Möhren für Rudolf bereitgelegt", "🧦 Strümpfe oder Platz unterm Baum bereit", "📮 Wunschzettel an den Nordpol geschickt"],
+  flurry_tip:"Tippen für ein Schneegestöber ❄️",
   locale:"de-DE"
  },
  es: {
@@ -443,6 +548,27 @@ const I18N = {
    "Papá Noel se prueba su traje rojo nuevo 🎅","Los renos reciben avena extra 🌾","Calibrando el radar de los elfos 📡","El GPS del trineo descarga nuevos mapas 🗺️"],
   sl_btn_demo:"✈️ Vuelo de prueba", sl_btn_stop:"⏹ Detener vuelo", cam_conn:"Conectando…", elf_prog:"⭐ {done}/24", elf_today:"Hoy",
   tab_sleigh:"Trineo", tab_nice:"Lista", tab_elf:"Elfo", cam_view_grid:"Cuadrícula 4 vistas", cam_view_cycle:"Ciclo 1 vista", cam_letter_btn:"Enviar una carta a Papá Noel", cam_letter_title:"📮 Carta a Papá Noel", cam_letter_name:"Tu nombre", cam_letter_name_ph:"Opcional (p. ej. Lucía)", cam_letter_msg:"Querido Papá Noel…", cam_letter_msg_ph:"Escribe tu deseo de Navidad…", cam_letter_send:"Enviar a la sala postal", cam_letter_item:"Carta de {name} ({time})", cam_letter_item_anon:"Carta a Papá Noel ({time})", cam_letter_incoming:"📮 CARTA ENTRANTE · CORREO", cam_letter_reading:"✨ Los elfos leen tu carta…", cam_letter_dear:"Querido Papá Noel,", cam_letter_from:"— {name}", cam_letter_approved:"★ RECIBIDA · POLO NORTE ★", cam_letter_back:"Volver",
+  prank_snowball:"❄️ ¡{elf} lanzó una bola de nieve a {cam}! ¡Toca 3× para limpiarla!",
+  prank_flip:"🙃 ¡Ups! ¡{elf} puso {cam} boca abajo!",
+  prank_countdown:"😜 ¡{elf} tocó la cuenta atrás… es broma!",
+  prank_nice:"🤭 ¡{elf} se coló en la lista de buenos! ¡Toca para atraparlo!",
+  prank_nice_lvl:"¡1000% EXTRA BUENO! ✨",
+  prank_nice_tap:"¡Toca para atraparlo!",
+  prank_stickers:"🎨 ¡{elf} llenó el tablero de pegatinas! ¡Explótalas todas!",
+  prank_peek:"👀 ¡Psst! ¡{elf} se asoma por {cam}!",
+  prank_shoo:"¡Fuera! 🧹",
+  prank_caught:"🎉 ¡Atrapaste a {elf}! ({n} hoy)",
+  prank_tag:"EL ELFO ESTUVO AQUÍ",
+  ticker_early:["📜 Los elfos ordenan cartas en la oficina postal", "🧹 El turno de guardia limpia nieve de la rampa", "🦌 Los renos calientan con carreras suaves"],
+  ticker_mid:["🎁 Papel de regalo: 2.400 km desenrollados", "🦌 Los renos hacen entrenamiento cardiovascular", "🍪 Los hornos de galletas están a máxima potencia"],
+  ticker_late:["🛷 Trineo encerado y pulido como un espejo", "🔴 Nariz de Rodolfo calibrada al 100 %", "🎒 Revisión final de los sacos de regalos"],
+  ticker_final:["🛷 Cargando los últimos sacos en el trineo", "🗺️ Última revisión de ruta en el radar", "🌦️ ¡Comprobando el clima sobre {home}!"],
+  ticker_eve:["✅ Repasando la lista final antes de despegar", "🔔 Cascabeles del trineo afinados y listos", "🛷 ¡Salida inminente desde el Polo Norte!"],
+  ticker_off:["📐 El taller diseña los juguetes del próximo año", "☕ Los elfos descansan con chocolate caliente"],
+  eve_title:"🎄 Lista de Nochebuena",
+  eve_ready:"✨ ¡Todo listo para Papá Noel!",
+  eve_items:["🍪 Galletas y leche para Papá Noel", "🥕 Zanahorias listas para Rodolfo", "🧦 Calcetines o sitio bajo el árbol listo", "📮 Carta enviada al Polo Norte"],
+  flurry_tip:"Toca para una ráfaga de nieve ❄️",
   locale:"es-ES"
  },
  nb: {
@@ -484,6 +610,27 @@ const I18N = {
   sl_news:["Nissene lakker de siste gyngehestene 🐴","Rudolf øver på taklandinger 🏠","Mor Julenisse tester nye pepperkaker 🍪","Fjøsnissen får en skål risengrøt – mandelen er gjemt 🍚","Nissene sorterer ønskelister 📜","Gavepapir: 4 812 km rullet ut 🎁","Julenissen prøver den nye røde drakten 🎅","Reinen får ekstra havre 🌾","Noen øver på å gå julebukk med sang og masker 🐐","Slede-GPS-en får nye kart 🗺️"],
   sl_btn_demo:"✈️ Prøvetur", sl_btn_stop:"⏹ Stopp prøvetur", cam_conn:"Kobler til…", elf_prog:"⭐ {done}/24", elf_today:"I dag",
   tab_sleigh:"Slede", tab_nice:"Snill", tab_elf:"Nissen", cam_view_grid:"4-rutenett", cam_view_cycle:"1-visningssyklus", cam_letter_btn:"Send et brev til julenissen", cam_letter_title:"📮 Brev til julenissen", cam_letter_name:"Ditt navn", cam_letter_name_ph:"Valgfritt (f.eks. Nora)", cam_letter_msg:"Kjære julenisse…", cam_letter_msg_ph:"Skriv juleønsket ditt…", cam_letter_send:"Send til postrommet", cam_letter_item:"Brev fra {name} ({time})", cam_letter_item_anon:"Brev til julenissen ({time})", cam_letter_incoming:"📮 NYTT BREV · POSTROMMET", cam_letter_reading:"✨ Nissene leser brevet ditt…", cam_letter_dear:"Kjære julenisse,", cam_letter_from:"— {name}", cam_letter_approved:"★ MOTTATT · NORDPOLEN ★", cam_letter_back:"Tilbake",
+  prank_snowball:"❄️ {elf} kastet en snøball på {cam}! Trykk 3× for å tørke den bort!",
+  prank_flip:"🙃 Oisann! {elf} snudde {cam} opp ned!",
+  prank_countdown:"😜 {elf} tullet med nedtellingen… bare tuller!",
+  prank_nice:"🤭 {elf} snek seg inn på Snillelisten! Trykk for å fange!",
+  prank_nice_lvl:"1000% EKSTRA SNILL! ✨",
+  prank_nice_tap:"Trykk for å fange!",
+  prank_stickers:"🎨 {elf} klistret merker over hele tavlen! Spikk alle bort!",
+  prank_peek:"👀 Pst! {elf} titter inn i {cam}!",
+  prank_shoo:"Bort med deg! 🧹",
+  prank_caught:"🎉 Fanget {elf}! ({n} fanget i dag)",
+  prank_tag:"NISSEN VAR HER",
+  ticker_early:["📜 Nissene sorterer ønskelister i postrommet", "🧹 Vakt-nissen måker snø av slederampen", "🦌 Reinsdyrene varmer opp med lette runder"],
+  ticker_mid:["🎁 Gavepapir-status: 2 400 km pakket inn", "🦌 Reinsdyrene trener intervaller i snøen", "🍪 Pepperkakeovnene går for fullt"],
+  ticker_late:["🛷 Sleden vokses og poleres til speilglans", "🔴 Rudolfs nese kalibrert til 100 % lysstyrke", "🎒 Nissene dobbeltsjekker de store gavesekkene"],
+  ticker_final:["🛷 Alle gavesekkene lastes på sleden nå", "🗺️ Siste rutesjekk på nisseradaren", "🌦️ Sjekker takværet over {home}!"],
+  ticker_eve:["✅ Siste sjekkliste før avgang gjennomgås", "🔔 Sledebjellene er stemt og klare", "🛷 Avgang fra Nordpolen straks!"],
+  ticker_off:["📐 Verkstedet tegner neste års leker", "☕ Nissene slapper av med varm kakao"],
+  eve_title:"🎄 Julaftens sjekkliste",
+  eve_ready:"✨ Alt klart for julenissen!",
+  eve_items:["🥣 Risgrøt satt frem til nissen", "🥕 Gulrøtter klare til Rudolf", "🧦 Julestrømper eller plass under treet klar", "📮 Ønskeliste sendt til Nordpolen"],
+  flurry_tip:"Trykk for en snøbyge ❄️",
   locale:"nb-NO"
  },
  nl: {
@@ -525,6 +672,27 @@ const I18N = {
   sl_news:["De elfen lakken de laatste hobbelpaarden 🐴","Rudolf oefent landingen op daken 🏠","Mevrouw Kerstman proeft een plakje kerststol 🍞","Er komen nieuwe bellen aan de arrenslee 🔔","De elfen sorteren verlanglijstjes 📜","Inpakpapier: 4.812 km uitgerold 🎁","De Kerstman past zijn nieuwe rode pak 🎅","De rendieren krijgen extra haver 🌾","De oliebollenpan staat al klaar voor oud en nieuw 🍩","De GPS van de arrenslee krijgt nieuwe kaarten 🗺️"],
   sl_btn_demo:"✈️ Testvlucht", sl_btn_stop:"⏹ Stop testvlucht", cam_conn:"Verbinden…", elf_prog:"⭐ {done}/24", elf_today:"Vandaag",
   tab_sleigh:"Slee", tab_nice:"Lief", tab_elf:"Elf", cam_view_grid:"4-vaksraster", cam_view_cycle:"1-beeldcyclus", cam_letter_btn:"Stuur een brief naar de Kerstman", cam_letter_title:"📮 Brief aan de Kerstman", cam_letter_name:"Je naam", cam_letter_name_ph:"Optioneel (bijv. Emma)", cam_letter_msg:"Lieve Kerstman…", cam_letter_msg_ph:"Schrijf je kerstwens…", cam_letter_send:"Stuur naar de postkamer", cam_letter_item:"Brief van {name} ({time})", cam_letter_item_anon:"Brief aan de Kerstman ({time})", cam_letter_incoming:"📮 NIEUWE BRIEF · POSTKAMER", cam_letter_reading:"✨ De elfen lezen je brief…", cam_letter_dear:"Lieve Kerstman,", cam_letter_from:"— {name}", cam_letter_approved:"★ ONTVANGEN · NOORDPOOL ★", cam_letter_back:"Terug",
+  prank_snowball:"❄️ {elf} gooide een sneeuwbal op {cam}! Tik 3× om schoon te vegen!",
+  prank_flip:"🙃 Oeps! {elf} zette {cam} ondersteboven!",
+  prank_countdown:"😜 {elf} knoei­de met het aftellen… grapje!",
+  prank_nice:"🤭 {elf} sloop op de Lieve lijst! Tik om te vangen!",
+  prank_nice_lvl:"1000% EXTRA LIEF! ✨",
+  prank_nice_tap:"Tik om te vangen!",
+  prank_stickers:"🎨 {elf} plakte het bord vol stickers! Prik ze allemaal weg!",
+  prank_peek:"👀 Psst! {elf} gluurt in {cam}!",
+  prank_shoo:"Wegwezen! 🧹",
+  prank_caught:"🎉 {elf} gevangen! ({n} vandaag gevangen)",
+  prank_tag:"ELF WAS HIER",
+  ticker_early:["📜 Elfen sorteren verlanglijstjes in de postkamer", "🧹 Sneeuw wordt van de arrenslee-helling geveegd", "🦌 Rendieren warmen op met frisse rondjes"],
+  ticker_mid:["🎁 Cadeaupapier-stand: 2.400 km gebruikt", "🦌 Rendieren doen conditietraining in de sneeuw", "🍪 Peperkoekovens draaien op volle toeren"],
+  ticker_late:["🛷 Slee wordt gewaxt en opgepoetst tot spiegelglans", "🔴 Rudolfs neus gekalibreerd op 100% helderheid", "🎒 Elfen controleren alle grote cadeautaszakken"],
+  ticker_final:["🛷 Alle cadeautaszakken worden nu opgeladen", "🗺️ Laatste routecheck op de Noordpool-radar", "🌦️ Dakweer checken boven {home}!"],
+  ticker_eve:["✅ Laatste checklist voor vertrek wordt afgevinkt", "🔔 Sleebellen gestemd en tuigage vast", "🛷 Vertrek vanaf de Noordpool is aanstaande!"],
+  ticker_off:["📐 Werkplaats tekent plannen voor volgend jaar", "☕ Elfen rusten uit met warme chocolademelk"],
+  eve_title:"🎄 Kerstavond-checklist",
+  eve_ready:"✨ Helemaal klaar voor de Kerstman!",
+  eve_items:["🍪 Koekjes & melk klaargezet voor de Kerstman", "🥕 Wortels klaar voor Rudolf", "🧦 Sokken of plek onder de boom klaar", "📮 Verlanglijstje naar de Noordpool gestuurd"],
+  flurry_tip:"Tik voor een sneeuwbui ❄️",
   locale:"nl-NL"
  },
  fi: {
@@ -566,6 +734,27 @@ const I18N = {
   sl_news:["Tontut maalaavat viimeisiä keinuhevosia 🐴","Rudolf harjoittelee laskeutumista katoille 🏠","Joulumuori testailee uusia pipareita 🍪","Joulupukki tarkistaa reittinsä Korvatunturilla 🗺️","Tontut järjestävät toivelistoja 📜","Paketointipaperia: 4 812 km rullattuna 🎁","Joulupukki sovittaa uutta punaista nuttuaan 🎅","Joulupuuro porisee ja manteli on piilossa 🍚","Joulusauna lämpenee 🔥","Reen GPS saa uudet kartat 🗺️"],
   sl_btn_demo:"✈️ Koelento", sl_btn_stop:"⏹ Pysäytä koelento", cam_conn:"Yhdistetään…", elf_prog:"⭐ {done}/24", elf_today:"Tänään",
   tab_sleigh:"Reki", tab_nice:"Kiltti", tab_elf:"Tonttu", cam_view_grid:"4 ruudun ruudukko", cam_view_cycle:"1 kuvan kierto", cam_letter_btn:"Lähetä kirje joulupukille", cam_letter_title:"📮 Kirje joulupukille", cam_letter_name:"Nimesi", cam_letter_name_ph:"Valinnainen (esim. Aino)", cam_letter_msg:"Rakas joulupukki…", cam_letter_msg_ph:"Kirjoita joulutoiveesi…", cam_letter_send:"Lähetä postihuoneeseen", cam_letter_item:"Kirje lähettäjältä {name} ({time})", cam_letter_item_anon:"Kirje joulupukille ({time})", cam_letter_incoming:"📮 SAAPUVA KIRJE · POSTIHUONE", cam_letter_reading:"✨ Tontut lukevat kirjettäsi…", cam_letter_dear:"Rakas joulupukki,", cam_letter_from:"— {name}", cam_letter_approved:"★ VASTAANOTETTU · POHJOISNAPA ★", cam_letter_back:"Takaisin",
+  prank_snowball:"❄️ {elf} heitti lumipallon kameraan {cam}! Napauta 3× pyyhkiäksesi!",
+  prank_flip:"🙃 Hups! {elf} käänsi kameran {cam} ylösalaisin!",
+  prank_countdown:"😜 {elf} sotki laskurin… vitsi vain!",
+  prank_nice:"🤭 {elf} livahti Kilttilistalle! Napauta ja nappaa kiinni!",
+  prank_nice_lvl:"1000% EXTRA KILTTI! ✨",
+  prank_nice_tap:"Napauta ja nappaa!",
+  prank_stickers:"🎨 {elf} liimasi tarroja kaikkialle! Puhkaise kaikki!",
+  prank_peek:"👀 Psst! {elf} kurkistaa kameraan {cam}!",
+  prank_shoo:"Hus pois! 🧹",
+  prank_caught:"🎉 {elf} napattu! ({n} tänään)",
+  prank_tag:"TONTTU KÄVI TÄÄLLÄ",
+  ticker_early:["📜 Tontut lajittelevat toivelistoja postihuoneessa", "🧹 Päivystävä tonttu lakaisee lunta rekiluiskalta", "🦌 Porot verryttelevät kevyillä kierroksilla"],
+  ticker_mid:["🎁 Lahjapaperitilanne: 2 400 km kääritty", "🦌 Porot juoksevat kuntotreenejä lumessa", "🍪 Piparkakku-uunit käyvät täysillä"],
+  ticker_late:["🛷 Reen jalakset vahattu ja kiillotettu", "🔴 Petteri Punakuonon nenä kalibroitu 100 %:iin", "🎒 Tontut tarkistavat suuret lahjasäkit"],
+  ticker_final:["🛷 Viimeisiä lahjasäkkejä lastataan rekeen", "🗺️ Viimeinen reittitarkistus tonttututkassa", "🌦️ Tarkistetaan kattosää kohteessa {home}!"],
+  ticker_eve:["✅ Lähtölistaa käydään läpi viimeistä kertaa", "🔔 Reen kulkuset viritetty ja valjaat kiinni", "🛷 Lähtö Korvatunturilta aivan pian!"],
+  ticker_off:["📐 Paja piirtää ensi vuoden leluja", "☕ Tontut lepäävät kaakaon ääressä"],
+  eve_title:"🎄 Jouluaaton muistilista",
+  eve_ready:"✨ Kaikki valmiina Joulupukille!",
+  eve_items:["🥣 Joulupuuro jätetty tontulle", "🥕 Porkkanat valmiina Petterille", "🧦 Sukat tai paikka kuusen alla valmiina", "📮 Toivelista lähetetty Korvatunturille"],
+  flurry_tip:"Napauta lumipyryyn ❄️",
   locale:"fi-FI"
  },
  pl: {
@@ -607,6 +796,27 @@ const I18N = {
   sl_news:["Elfy malują ostatnie koniki na biegunach 🐴","Rudolf ćwiczy lądowania na dachach 🏠","W kuchni pachnie pierogami na Wigilię 🥟","Elfy przygotowują opłatki do składania życzeń ✨","Elfy sortują listy z życzeniami 📜","Papier do pakowania: 4 812 km rozwinięte 🎁","Święty Mikołaj przymierza nowy czerwony strój 🎅","Renifery dostają dodatkowy owies 🌾","Wolne miejsce przy wigilijnym stole jest już nakryte 🍽️","GPS sań pobiera nowe mapy 🗺️"],
   sl_btn_demo:"✈️ Lot próbny", sl_btn_stop:"⏹ Zatrzymaj lot", cam_conn:"Łączenie…", elf_prog:"⭐ {done}/24", elf_today:"Dzisiaj",
   tab_sleigh:"Sanie", tab_nice:"Grzeczni", tab_elf:"Elf", cam_view_grid:"Siatka 4 widoków", cam_view_cycle:"Cykl 1 widoku", cam_letter_btn:"Wyślij list do Świętego Mikołaja", cam_letter_title:"📮 List do Świętego Mikołaja", cam_letter_name:"Twoje imię", cam_letter_name_ph:"Opcjonalnie (np. Zuzia)", cam_letter_msg:"Drogi Święty Mikołaju…", cam_letter_msg_ph:"Napisz swoje świąteczne życzenie…", cam_letter_send:"Wyślij na pocztę", cam_letter_item:"List od {name} ({time})", cam_letter_item_anon:"List do Świętego Mikołaja ({time})", cam_letter_incoming:"📮 NOWY LIST · POCZTA ELFÓW", cam_letter_reading:"✨ Elfy czytają Twój list…", cam_letter_dear:"Drogi Święty Mikołaju,", cam_letter_from:"— {name}", cam_letter_approved:"★ ODEBRANO · BIEGUN PÓŁNOCNY ★", cam_letter_back:"Wstecz",
+  prank_snowball:"❄️ {elf} rzucił śnieżką w {cam}! Stuknij 3×, żeby wytrzeć!",
+  prank_flip:"🙃 Ups! {elf} obrócił {cam} do góry nogami!",
+  prank_countdown:"😜 {elf} namieszał w odliczaniu… żarcik!",
+  prank_nice:"🤭 {elf} wkradł się na Listę grzecznych! Stuknij, żeby złapać!",
+  prank_nice_lvl:"1000% EKSTRA GRZECZNY! ✨",
+  prank_nice_tap:"Stuknij, żeby złapać!",
+  prank_stickers:"🎨 {elf} obkleił tablicę naklejkami! Zbij je wszystkie!",
+  prank_peek:"👀 Psst! {elf} zagląda do {cam}!",
+  prank_shoo:"A kysz! 🧹",
+  prank_caught:"🎉 Złapano {elf}! ({n} złapanych dziś)",
+  prank_tag:"TU BYŁ ELF",
+  ticker_early:["📜 Elfy sortują listy z życzeniami na poczcie", "🧹 Dyżurny elf odśnieża rampę startową sań", "🦌 Renifery rozgrzewają się na śnieżnym torze"],
+  ticker_mid:["🎁 Papier do pakowania: 2 400 km zużyte", "🦌 Renifery robią trening kondycyjny na śniegu", "🍪 Piece do pierników pracują pełną parą"],
+  ticker_late:["🛷 Płozy sań nawoskowane na wysoki połysk", "🔴 Nos Rudolfa skalibrowany na 100% jasności", "🎒 Elfy sprawdzają wielkie worki z prezentami"],
+  ticker_final:["🛷 Ostatnie worki z prezentami trafiają na sanie", "🗺️ Ostatni test trasy na radarze elfów", "🌦️ Sprawdzamy pogodę nad dachami w {home}!"],
+  ticker_eve:["✅ Ostatnia lista kontrolna przed odlotem", "🔔 Dzwoneczki sań nastrojone i gotowe", "🛷 Odlot z Bieguna Północnego już za chwilę!"],
+  ticker_off:["📐 Warsztat projektuje zabawki na przyszły rok", "☕ Elfy odpoczywają przy gorącym kakao"],
+  eve_title:"🎄 Lista przedwigilijna",
+  eve_ready:"✨ Wszystko gotowe dla Mikołaja!",
+  eve_items:["🍪 Ciasteczka i mleko dla Mikołaja", "🥕 Marchewki gotowe dla Rudolfa", "🧦 Skarpety lub miejsce pod choinką gotowe", "📮 List wysłany na Biegun Północny"],
+  flurry_tip:"Stuknij, by wywołać śnieżycę ❄️",
   locale:"pl-PL"
  },
  it: {
@@ -648,6 +858,27 @@ const I18N = {
   sl_news:["Gli elfi stanno dipingendo gli ultimi cavallini a dondolo 🐴","Rudolf si allena agli atterraggi sui tetti 🏠","Mamma Natale prova il panettone appena sfornato 🍞","Gli elfi stanno preparando il presepe 🏡","Gli elfi ordinano le liste dei desideri 📜","Carta da regalo: 4.812 km srotolati 🎁","Babbo Natale prova il suo nuovo vestito rosso 🎅","Le renne ricevono avena extra 🌾","La Befana controlla la scopa per l'Epifania 🧹","Il GPS della slitta scarica nuove mappe 🗺️"],
   sl_btn_demo:"✈️ Volo di prova", sl_btn_stop:"⏹ Ferma volo", cam_conn:"Connessione…", elf_prog:"⭐ {done}/24", elf_today:"Oggi",
   tab_sleigh:"Slitta", tab_nice:"Buoni", tab_elf:"Elfo", cam_view_grid:"Griglia 4 viste", cam_view_cycle:"Ciclo 1 vista", cam_letter_btn:"Invia una lettera a Babbo Natale", cam_letter_title:"📮 Lettera a Babbo Natale", cam_letter_name:"Il tuo nome", cam_letter_name_ph:"Facoltativo (es. Sofia)", cam_letter_msg:"Caro Babbo Natale…", cam_letter_msg_ph:"Scrivi il tuo desiderio di Natale…", cam_letter_send:"Invia all’ufficio postale", cam_letter_item:"Lettera da {name} ({time})", cam_letter_item_anon:"Lettera a Babbo Natale ({time})", cam_letter_incoming:"📮 NUOVA LETTERA · POSTA", cam_letter_reading:"✨ Gli elfi leggono la tua lettera…", cam_letter_dear:"Caro Babbo Natale,", cam_letter_from:"— {name}", cam_letter_approved:"★ RICEVUTA · POLO NORD ★", cam_letter_back:"Indietro",
+  prank_snowball:"❄️ {elf} ha lanciato una palla di neve su {cam}! Tocca 3× per pulire!",
+  prank_flip:"🙃 Ops! {elf} ha capovolto {cam}!",
+  prank_countdown:"😜 {elf} ha scherzato col conto alla rovescia… burla!",
+  prank_nice:"🤭 {elf} si è intrufolato nella Lista dei buoni! Tocca per prenderlo!",
+  prank_nice_lvl:"1000% EXTRA BUONO! ✨",
+  prank_nice_tap:"Tocca per prenderlo!",
+  prank_stickers:"🎨 {elf} ha riempito la bacheca di adesivi! Scoppiali tutti!",
+  prank_peek:"👀 Psst! {elf} sbircia dentro {cam}!",
+  prank_shoo:"Via di qui! 🧹",
+  prank_caught:"🎉 Preso {elf}! ({n} presi oggi)",
+  prank_tag:"L’ELFO È STATO QUI",
+  ticker_early:["📜 Gli elfi smistano le letterine all’ufficio postale", "🧹 L’elfo di turno spala la neve dalla rampa", "🦌 Le renne si scaldano con giri di pista"],
+  ticker_mid:["🎁 Carta regalo: 2.400 km già srotolati", "🦌 Le renne fanno allenamento cardio nella neve", "🍪 I forni per i biscotti vanno a pieno ritmo"],
+  ticker_late:["🛷 Pattini della slitta cerati e lucidati a specchio", "🔴 Naso di Rudolph calibrato al 100%", "🎒 Controllo finale dei grandi sacchi dei regali"],
+  ticker_final:["🛷 Caricamento degli ultimi sacchi sulla slitta", "🗺️ Ultimo controllo rotta sul radar polare", "🌦️ Controllo meteo sui tetti di {home}!"],
+  ticker_eve:["✅ Verifica finale della lista pre-volo", "🔔 Campanelli della slitta accordati e pronti", "🛷 Partenza dal Polo Nord imminente!"],
+  ticker_off:["📐 Il laboratorio progetta i giocattoli futuri", "☕ Gli elfi si riposano con cioccolata calda"],
+  eve_title:"🎄 Lista della Vigilia",
+  eve_ready:"✨ Tutto pronto per Babbo Natale!",
+  eve_items:["🍪 Biscotti e latte pronti per Babbo Natale", "🥕 Carote pronte per Rudolph", "🧦 Calze o spazio sotto l’albero pronti", "📮 Letterina inviata al Polo Nord"],
+  flurry_tip:"Tocca per una folata di neve ❄️",
   locale:"it-IT"
  },
  pt: {
@@ -689,6 +920,27 @@ const I18N = {
   sl_news:["Os elfos estão a pintar os últimos cavalos de baloiço 🐴","O Rudolf está a treinar aterragens nos telhados 🏠","A Senhora Natal prova o bolo-rei 👑","Os elfos estão a montar o presépio 🏡","Os elfos estão a ordenar as listas de desejos 📜","Papel de embrulho: 4 812 km desenrolados 🎁","O Pai Natal está a experimentar o fato vermelho novo 🎅","As renas recebem aveia extra 🌾","O bacalhau da Consoada já está a demolhar 🐟","O GPS do trenó está a receber mapas novos 🗺️"],
   sl_btn_demo:"✈️ Voo de teste", sl_btn_stop:"⏹ Parar voo", cam_conn:"A ligar…", elf_prog:"⭐ {done}/24", elf_today:"Hoje",
   tab_sleigh:"Trenó", tab_nice:"Bons", tab_elf:"Elfo", cam_view_grid:"Grelha de 4 vistas", cam_view_cycle:"Ciclo de 1 vista", cam_letter_btn:"Enviar uma carta ao Pai Natal", cam_letter_title:"📮 Carta ao Pai Natal", cam_letter_name:"O teu nome", cam_letter_name_ph:"Opcional (ex. Maria)", cam_letter_msg:"Querido Pai Natal…", cam_letter_msg_ph:"Escreve o teu desejo de Natal…", cam_letter_send:"Enviar para os correios", cam_letter_item:"Carta de {name} ({time})", cam_letter_item_anon:"Carta ao Pai Natal ({time})", cam_letter_incoming:"📮 CARTA RECEBIDA · CORREIOS", cam_letter_reading:"✨ Os elfos estão a ler a tua carta…", cam_letter_dear:"Querido Pai Natal,", cam_letter_from:"— {name}", cam_letter_approved:"★ RECEBIDA · POLO NORTE ★", cam_letter_back:"Voltar",
+  prank_snowball:"❄️ {elf} atirou uma bola de neve a {cam}! Toca 3× para limpar!",
+  prank_flip:"🙃 Ops! {elf} virou {cam} ao contrário!",
+  prank_countdown:"😜 {elf} mexeu na contagem… a brincar!",
+  prank_nice:"🤭 {elf} entrou às escondidas na lista! Toca para apanhar!",
+  prank_nice_lvl:"1000% EXTRA BEM-COMPORTADO! ✨",
+  prank_nice_tap:"Toca para apanhar!",
+  prank_stickers:"🎨 {elf} encheu o painel de autocolantes! Rebenta todos!",
+  prank_peek:"👀 Psiu! {elf} está a espreitar em {cam}!",
+  prank_shoo:"Xô! 🧹",
+  prank_caught:"🎉 Apanhaste {elf}! ({n} apanhado(s) hoje)",
+  prank_tag:"O ELFO ESTEVE AQUI",
+  ticker_early:["📜 Os elfos separam cartas na sala de correio", "🧹 Elfo de serviço limpa neve da rampa do trenó", "🦌 As renas aquecem com voltas na pista"],
+  ticker_mid:["🎁 Papel de embrulho: 2.400 km usados", "🦌 As renas treinam resistência na neve", "🍪 Os fornos de bolachas estão no máximo"],
+  ticker_late:["🛷 Patins do trenó encerados e polidos", "🔴 Nariz do Rodolfo calibrado a 100%", "🎒 Elfos conferem os grandes sacos de prendas"],
+  ticker_final:["🛷 A carregar os últimos sacos no trenó", "🗺️ Última verificação da rota no radar", "🌦️ A verificar o tempo nos telhados de {home}!"],
+  ticker_eve:["✅ A rever a lista final antes da descolagem", "🔔 Guizos do trenó afinados e prontos", "🛷 Partida do Polo Norte quase a acontecer!"],
+  ticker_off:["📐 A oficina desenha os brinquedos do próximo ano", "☕ Os elfos descansam com chocolate quente"],
+  eve_title:"🎄 Lista da Véspera",
+  eve_ready:"✨ Tudo pronto para o Pai Natal!",
+  eve_items:["🍪 Bolachas e leite para o Pai Natal", "🥕 Cenouras prontas para o Rodolfo", "🧦 Meias ou espaço debaixo da árvore pronto", "📮 Carta enviada para o Polo Norte"],
+  flurry_tip:"Toca para uma rajada de neve ❄️",
   locale:"pt-PT"
  },
  cs: {
@@ -730,6 +982,27 @@ const I18N = {
   sl_news:["Elfové natírají poslední houpací koníky 🐴","Rudolf cvičí přistání na střechy 🏠","Peče se poslední várka vánočního cukroví 🍪","Kapr už plave ve vaně 🐟","Elfové třídí seznamy přání 📜","Balicí papír: 4 812 km rozvinuto 🎁","Ježíšek chystá dárky pod stromeček 🎁","Sobi dostávají extra oves 🌾","Formičky na lití olova jsou nachystané ✨","GPS saní stahuje nové mapy 🗺️"],
   sl_btn_demo:"✈️ Zkušební let", sl_btn_stop:"⏹ Zastavit let", cam_conn:"Připojování…", elf_prog:"⭐ {done}/24", elf_today:"Dnes",
   tab_sleigh:"Saně", tab_nice:"Hodní", tab_elf:"Elf", cam_view_grid:"Mřížka 4 pohledů", cam_view_cycle:"Cyklus 1 pohledu", cam_letter_btn:"Poslat dopis Ježíškovi", cam_letter_title:"📮 Dopis Ježíškovi", cam_letter_name:"Tvé jméno", cam_letter_name_ph:"Volitelné (např. Eliška)", cam_letter_msg:"Milý Ježíšku…", cam_letter_msg_ph:"Napiš své vánoční přání…", cam_letter_send:"Poslat na poštu", cam_letter_item:"Dopis od {name} ({time})", cam_letter_item_anon:"Dopis Ježíškovi ({time})", cam_letter_incoming:"📮 PŘÍCHOZÍ DOPIS · POŠTA", cam_letter_reading:"✨ Elfové čtou tvůj dopis…", cam_letter_dear:"Milý Ježíšku,", cam_letter_from:"— {name}", cam_letter_approved:"★ PŘIJATO · SEVERNÍ PÓL ★", cam_letter_back:"Zpět",
+  prank_snowball:"❄️ {elf} hodil sněhovou kouli na {cam}! Klepni 3× a utři to!",
+  prank_flip:"🙃 Jejda! {elf} otočil {cam} vzhůru nohama!",
+  prank_countdown:"😜 {elf} si pohrál s odpočtem… jen žert!",
+  prank_nice:"🤭 {elf} se vplížil na Seznam hodných! Klepni a chyť ho!",
+  prank_nice_lvl:"1000% EXTRA HODNÝ! ✨",
+  prank_nice_tap:"Klepni a chyť ho!",
+  prank_stickers:"🎨 {elf} polepil tabuli samolepkami! Praskni všechny!",
+  prank_peek:"👀 Pst! {elf} vykukuje do {cam}!",
+  prank_shoo:"Kšá! 🧹",
+  prank_caught:"🎉 Chycen {elf}! ({n} dnes)",
+  prank_tag:"BYL TU ELF",
+  ticker_early:["📜 Elfové třídí dopisy v poštovně", "🧹 Služba odklízí sníh ze sáněvé rampy", "🦌 Sobi se rozcvičují lehkým klusem"],
+  ticker_mid:["🎁 Balicí papír: 2 400 km už rozmotáno", "🦌 Sobi trénují vytrvalost ve sněhu", "🍪 Pece na perníčky jedou naplno"],
+  ticker_late:["🛷 Skluznice saní navoskovány do zrcadlového lesku", "🔴 Rudolfův nos zkalibrován na 100 % jasu", "🎒 Elfové kontrolují velké pytle s dárky"],
+  ticker_final:["🛷 Nakládají se poslední pytle na saně", "🗺️ Poslední kontrola trasy na elfím radaru", "🌦️ Kontrolujeme počasí nad střechami v {home}!"],
+  ticker_eve:["✅ Probíhá závěrečná předletová kontrola", "🔔 Zvonečky na saních naladěny a připraveny", "🛷 Odlet ze severního pólu je na spadnutí!"],
+  ticker_off:["📐 Dílna kreslí plány hraček na příští rok", "☕ Elfové odpočívají u horkého kakaa"],
+  eve_title:"🎄 Štědrovečerní seznam",
+  eve_ready:"✨ Vše připraveno na Ježíška!",
+  eve_items:["🍪 Cukroví a mléko připraveno", "🥕 Mrkev nachystána pro soby", "🧦 Punčochy nebo místo pod stromečkem", "📮 Dopis odeslán na severní pól"],
+  flurry_tip:"Klepni pro sněhovou vánici ❄️",
   locale:"cs-CZ"
  },
  hu: {
@@ -771,6 +1044,27 @@ const I18N = {
   sl_news:["A manók festik az utolsó hintalovakat 🐴","Rudolf a háztetőkre szállást gyakorolja 🏠","Sül a bejgli – mákos és diós is 🥮","Szaloncukrot kötöznek a fenyőágakra 🍬","A manók válogatják a kívánságlistákat 📜","Csomagolópapír: 4 812 km legöngyölítve 🎁","Fő a halászlé a szentesti vacsorához 🐟","A rénszarvasok extra zabot kapnak 🌾","A manók kürtőskalácsot kóstolnak a budapesti adventi vásárban 🎪","A szán GPS-e új térképeket tölt le 🗺️"],
   sl_btn_demo:"✈️ Próbarepülés", sl_btn_stop:"⏹ Megállítás", cam_conn:"Csatlakozás…", elf_prog:"⭐ {done}/24", elf_today:"Ma",
   tab_sleigh:"Szán", tab_nice:"Jók", tab_elf:"Manó", cam_view_grid:"4 nézetes rács", cam_view_cycle:"1 nézetes váltás", cam_letter_btn:"Levél küldése a Mikulásnak", cam_letter_title:"📮 Levél a Mikulásnak", cam_letter_name:"A neved", cam_letter_name_ph:"Opcionális (pl. Hanna)", cam_letter_msg:"Kedves Mikulás…", cam_letter_msg_ph:"Írd meg a karácsonyi kívánságodat…", cam_letter_send:"Küldés a postázóba", cam_letter_item:"Levél: {name} ({time})", cam_letter_item_anon:"Levél a Mikulásnak ({time})", cam_letter_incoming:"📮 BEÉRKEZŐ LEVÉL · POSTÁZÓ", cam_letter_reading:"✨ A manók olvassák a leveled…", cam_letter_dear:"Kedves Mikulás,", cam_letter_from:"— {name}", cam_letter_approved:"★ ÁTVÉVE · ÉSZAKI-SARK ★", cam_letter_back:"Vissza",
+  prank_snowball:"❄️ {elf} hógolyót dobott erre: {cam}! Koppints 3× a letörléshez!",
+  prank_flip:"🙃 Hoppá! {elf} fejre állította ezt: {cam}!",
+  prank_countdown:"😜 {elf} átállította a visszaszámlálót… csak vicc!",
+  prank_nice:"🤭 {elf} felosont a Jók listájára! Koppints rá!",
+  prank_nice_lvl:"1000% EXTRA JÓ! ✨",
+  prank_nice_tap:"Koppints rá!",
+  prank_stickers:"🎨 {elf} teleragasztotta a táblát matricákkal! Pukkantsd ki mind!",
+  prank_peek:"👀 Pszt! {elf} bekukkant ide: {cam}!",
+  prank_shoo:"Hess! 🧹",
+  prank_caught:"🎉 {elf} elkapva! ({n} ma)",
+  prank_tag:"ITT JÁRT A MANÓ",
+  ticker_early:["📜 A manók a kívánságlistákat válogatják a postázóban", "🧹 Az ügyeletes manó lesöpri a havat a rámpáról", "🦌 A rénszarvasok könnyű futással melegítenek"],
+  ticker_mid:["🎁 Csomagolópapír: már 2 400 km elfogyott", "🦌 A rénszarvasok hóban edzenek", "🍪 A mézeskalács-sütők teljes gőzzel mennek"],
+  ticker_late:["🛷 A szán talpai tükörfényesre vannak waxolva", "🔴 Rudolf orra 100%-os fényerőre kalibrálva", "🎒 A manók átnézik a nagy ajándékzsákokat"],
+  ticker_final:["🛷 Az utolsó ajándékzsákok felkerülnek a szánra", "🗺️ Utolsó útvonal-ellenőrzés a manóradaron", "🌦️ Tetőidőjárás ellenőrzése itt: {home}!"],
+  ticker_eve:["✅ Indulás előtti végső ellenőrzőlista fut", "🔔 A szán csengői behangolva és készen", "🛷 Indulás az Északi-sarkról pillanatokon belül!"],
+  ticker_off:["📐 A műhely a jövő évi játékokat tervezi", "☕ A manók forró kakaóval pihennek"],
+  eve_title:"🎄 Szentesti teendőlista",
+  eve_ready:"✨ Minden készen áll az ünnepre!",
+  eve_items:["🍪 Süti és tej kikészítve", "🥕 Répa előkészítve Rudolfnak", "🧦 Kiscsizma vagy hely a fa alatt készen", "📮 Kívánságlista elküldve"],
+  flurry_tip:"Koppints egy hóförgeteghez ❄️",
   locale:"hu-HU"
  }
 };
@@ -848,53 +1142,91 @@ const VIEW_OPTS_L = {
  cs:[{value:"grid",label:"Mřížka 4 pohledů"},{value:"cycle",label:"Cyklus 1 pohledu (4 úhly)"}],
  hu:[{value:"grid",label:"4 nézetes rács"},{value:"cycle",label:"1 nézetes váltás (4 kameraállás)"}]
 };
+const MISCHIEF_OPTS_L = {
+ en:[{value:"off",label:"Off"},{value:"rare",label:"Rare (18–30 min)"},{value:"normal",label:"Normal (7–14 min)"},{value:"cheeky",label:"Cheeky (2–5 min)"}],
+ da:[{value:"off",label:"Fra"},{value:"rare",label:"Sjælden (18–30 min)"},{value:"normal",label:"Normal (7–14 min)"},{value:"cheeky",label:"Fræk (2–5 min)"}],
+ fr:[{value:"off",label:"Désactivé"},{value:"rare",label:"Rare (18–30 min)"},{value:"normal",label:"Normal (7–14 min)"},{value:"cheeky",label:"Coquin (2–5 min)"}],
+ de:[{value:"off",label:"Aus"},{value:"rare",label:"Selten (18–30 Min.)"},{value:"normal",label:"Normal (7–14 Min.)"},{value:"cheeky",label:"Frech (2–5 Min.)"}],
+ es:[{value:"off",label:"Apagado"},{value:"rare",label:"Raro (18–30 min)"},{value:"normal",label:"Normal (7–14 min)"},{value:"cheeky",label:"Travieso (2–5 min)"}],
+ sv:[{value:"off",label:"Av"},{value:"rare",label:"Sällan (18–30 min)"},{value:"normal",label:"Normal (7–14 min)"},{value:"cheeky",label:"Busig (2–5 min)"}],
+ nb:[{value:"off",label:"Av"},{value:"rare",label:"Sjelden (18–30 min)"},{value:"normal",label:"Normal (7–14 min)"},{value:"cheeky",label:"Rampete (2–5 min)"}],
+ nl:[{value:"off",label:"Uit"},{value:"rare",label:"Zelden (18–30 min)"},{value:"normal",label:"Normaal (7–14 min)"},{value:"cheeky",label:"Ondeugend (2–5 min)"}],
+ fi:[{value:"off",label:"Pois"},{value:"rare",label:"Harvoin (18–30 min)"},{value:"normal",label:"Normaali (7–14 min)"},{value:"cheeky",label:"Kepponen (2–5 min)"}],
+ pl:[{value:"off",label:"Wyłączony"},{value:"rare",label:"Rzadko (18–30 min)"},{value:"normal",label:"Normalnie (7–14 min)"},{value:"cheeky",label:"Psotny (2–5 min)"}],
+ it:[{value:"off",label:"Disattivo"},{value:"rare",label:"Raro (18–30 min)"},{value:"normal",label:"Normale (7–14 min)"},{value:"cheeky",label:"Birichino (2–5 min)"}],
+ pt:[{value:"off",label:"Desligado"},{value:"rare",label:"Raro (18–30 min)"},{value:"normal",label:"Normal (7–14 min)"},{value:"cheeky",label:"Maroto (2–5 min)"}],
+ cs:[{value:"off",label:"Vypnuto"},{value:"rare",label:"Vzácně (18–30 min)"},{value:"normal",label:"Normálně (7–14 min)"},{value:"cheeky",label:"Rošťák (2–5 min)"}],
+ hu:[{value:"off",label:"Ki"},{value:"rare",label:"Ritka (18–30 perc)"},{value:"normal",label:"Normál (7–14 perc)"},{value:"cheeky",label:"Csintalan (2–5 perc)"}]
+};
+const EVE_OPTS_L = {
+ en:[{value:"auto",label:"Auto (Dec 22–24)"},{value:"on",label:"Always show"},{value:"off",label:"Off"}],
+ da:[{value:"auto",label:"Auto (22.–24. dec.)"},{value:"on",label:"Vis altid"},{value:"off",label:"Fra"}],
+ fr:[{value:"auto",label:"Auto (22–24 déc.)"},{value:"on",label:"Toujours afficher"},{value:"off",label:"Désactivé"}],
+ de:[{value:"auto",label:"Auto (22.–24. Dez.)"},{value:"on",label:"Immer zeigen"},{value:"off",label:"Aus"}],
+ es:[{value:"auto",label:"Auto (22–24 dic.)"},{value:"on",label:"Mostrar siempre"},{value:"off",label:"Apagado"}],
+ sv:[{value:"auto",label:"Auto (22–24 dec.)"},{value:"on",label:"Visa alltid"},{value:"off",label:"Av"}],
+ nb:[{value:"auto",label:"Auto (22.–24. des.)"},{value:"on",label:"Vis alltid"},{value:"off",label:"Av"}],
+ nl:[{value:"auto",label:"Auto (22–24 dec.)"},{value:"on",label:"Altijd tonen"},{value:"off",label:"Uit"}],
+ fi:[{value:"auto",label:"Auto (22.–24.12.)"},{value:"on",label:"Näytä aina"},{value:"off",label:"Pois"}],
+ pl:[{value:"auto",label:"Auto (22–24 gru.)"},{value:"on",label:"Zawsze pokazuj"},{value:"off",label:"Wyłączony"}],
+ it:[{value:"auto",label:"Auto (22–24 dic.)"},{value:"on",label:"Mostra sempre"},{value:"off",label:"Disattivo"}],
+ pt:[{value:"auto",label:"Auto (22–24 dez.)"},{value:"on",label:"Mostrar sempre"},{value:"off",label:"Desligado"}],
+ cs:[{value:"auto",label:"Auto (22.–24. 12.)"},{value:"on",label:"Vždy zobrazit"},{value:"off",label:"Vypnuto"}],
+ hu:[{value:"auto",label:"Auto (dec. 22–24.)"},{value:"on",label:"Mindig látszik"},{value:"off",label:"Ki"}]
+};
 const ovOpts = c => OV_OPTS_L[langOf(c)] || OV_OPTS_L.en;
+const mischiefOpts = c => MISCHIEF_OPTS_L[langOf(c)] || MISCHIEF_OPTS_L.en;
+const eveOpts = c => EVE_OPTS_L[langOf(c)] || EVE_OPTS_L.en;
 const viewOpts = c => VIEW_OPTS_L[langOf(c)] || VIEW_OPTS_L.en;
 const cctvOpts = c => CCTV_OPTS_L[langOf(c)] || CCTV_OPTS_L.en;
 const OV_OPTS = OV_OPTS_L.en;
 const CCTV_OPTS = CCTV_OPTS_L.en;
 const VIEW_OPTS = VIEW_OPTS_L.en;
+const MISCHIEF_OPTS = MISCHIEF_OPTS_L.en;
+const EVE_OPTS = EVE_OPTS_L.en;
 const ED_T = {
- en: {view:"Camera layout",lang:"Language",tab:"Default tab",date:"Celebration date (MM-DD)",target:"Countdown target (MM-DD HH:MM)",until:"Countdown heading",eta:"Sleigh ETA (HH:MM)",store:"Nice list (Local To-do entity)",sel:"Select to-do list",log:"Elf log entity (optional)",dstart:"Default starting score",llines:"Visible log lines",pin:"Parent PIN (optional)",lock:"Parent mode auto-lock (seconds)",pct:"Show percent on Nice list bars",lstore:"Mailroom letter store (optional)",ov:"Camera overlay",cctv:"CCTV filter style",df:"Camera clock format",foot:"Camera footer text",gl:"Camera signal glitch effect",hb:"Home button path (optional)",snow:"Falling snow in hero",tz:"Time zone (optional)",title:"Card title",sub:"Subtitle",elf_ent:"Custom elf entity (optional)",tip:"Tip: Advanced options (custom cams, strings, extra sleigh stops) are preserved in YAML."},
- da: {view:"Kamera-visning",lang:"Sprog",tab:"Startfane",date:"Festdato (MM-DD)",target:"Nedtællingsmål (MM-DD TT:MM)",until:"Nedtællingstekst",eta:"Kane-ankomst (TT:MM)",store:"Artig-liste (Local To-do entitet)",sel:"Vælg to-do liste",log:"Nisse-log entitet (valgfri)",dstart:"Startpoint som standard",llines:"Synlige loglinjer",pin:"Forældre-PIN (valgfri)",lock:"Automatisk lås af forældre-tilstand (sek.)",pct:"Vis procent på Artig-listen",lstore:"Postrum brev-liste (valgfri)",ov:"Kamera-overlay",cctv:"CCTV-filterstil",df:"Kamera-ur format",foot:"Kamera-bundtekst",gl:"Kamera signal-glitch effekt",hb:"Hjem-knap sti (valgfri)",snow:"Snevejr i toppen",tz:"Tidszone (valgfri)",title:"Korttitel",sub:"Undertitel",elf_ent:"Brugerdefineret nisse-entitet (valgfri)",tip:"Tip: Avancerede felter (kameraer, tekster, ekstra stop) bevares i YAML."},
- fr: {view:"Disposition caméras",lang:"Langue",tab:"Onglet par défaut",date:"Date de fête (MM-JJ)",target:"Cible du compte à rebours (MM-JJ HH:MM)",until:"Titre du compte à rebours",eta:"Arrivée du traîneau (HH:MM)",store:"Liste des enfants sages (entité To-do)",sel:"Choisir une liste",log:"Entité journal des lutins (optionnel)",dstart:"Score de départ par défaut",llines:"Lignes de journal visibles",pin:"Code PIN parents (optionnel)",lock:"Verrouillage auto du mode parents (sec)",pct:"Afficher le pourcentage sur les barres",lstore:"Liste des lettres au Père Noël (optionnel)",ov:"Superposition caméra",cctv:"Style de filtre CCTV",df:"Format de l’horloge caméra",foot:"Texte pied de carte caméra",gl:"Effet de brouillage caméra",hb:"Chemin bouton Accueil (optionnel)",snow:"Neige qui tombe dans l’en-tête",tz:"Fuseau horaire (optionnel)",title:"Titre de la carte",sub:"Sous-titre",elf_ent:"Entité lutin personnalisée (optionnel)",tip:"Astuce : Les options avancées (caméras, textes, arrêts) sont conservées en YAML."},
- de: {view:"Kamera-Ansicht",lang:"Sprache",tab:"Start-Tab",date:"Festtag (MM-TT)",target:"Countdown-Ziel (MM-TT HH:MM)",until:"Countdown-Überschrift",eta:"Schlitten-Ankunft (HH:MM)",store:"Artig-Liste (Local-To-do-Entität)",sel:"To-do-Liste wählen",log:"Wichtel-Log-Entität (optional)",dstart:"Standard-Startpunktzahl",llines:"Sichtbare Log-Zeilen",pin:"Eltern-PIN (optional)",lock:"Elternmodus automatisch sperren (Sek.)",pct:"Prozentwert im Artig-Balken anzeigen",lstore:"Wunschzettel-Liste (optional)",ov:"Kamera-Overlay",cctv:"CCTV-Filterstil",df:"Kamera-Uhrformat",foot:"Kamera-Fußzeile",gl:"Kamera-Signalstörung (Glitch)",hb:"Home-Button-Pfad (optional)",snow:"Schneefall im Kopfbereich",tz:"Zeitzone (optional)",title:"Kartentitel",sub:"Untertitel",elf_ent:"Benutzerdefinierte Wichtel-Entität (optional)",tip:"Tipp: Erweiterte Optionen (Kameras, Texte, Extra-Stopps) bleiben in YAML erhalten."},
- es: {view:"Vista de cámaras",lang:"Idioma",tab:"Pestaña inicial",date:"Fecha de celebración (MM-DD)",target:"Objetivo cuenta atrás (MM-DD HH:MM)",until:"Título cuenta atrás",eta:"Llegada del trineo (HH:MM)",store:"Lista de niños buenos (entidad To-do)",sel:"Seleccionar lista",log:"Entidad de registro élfico (opcional)",dstart:"Puntuación inicial por defecto",llines:"Líneas de registro visibles",pin:"PIN de padres (opcional)",lock:"Bloqueo automático del modo padres (seg.)",pct:"Mostrar porcentaje en las barras",lstore:"Lista para cartas a Papá Noel (opcional)",ov:"Superposición de cámara",cctv:"Estilo de filtro CCTV",df:"Formato del reloj de cámara",foot:"Texto de pie de cámara",gl:"Efecto de interferencia en cámara",hb:"Ruta botón Inicio (opcional)",snow:"Nieve cayendo en la cabecera",tz:"Zona horaria (opcional)",title:"Título de la tarjeta",sub:"Subtítulo",elf_ent:"Entidad de elfo personalizada (opcional)",tip:"Consejo: Las opciones avanzadas (cámaras, textos, paradas) se conservan en YAML."},
- sv: {view:"Kameravy",lang:"Språk",tab:"Startflik",date:"Festdatum (MM-DD)",target:"Nedräkningsmål (MM-DD TT:MM)",until:"Nedräkningsrubrik",eta:"Slädens ankomst (TT:MM)",store:"Snällista (Local To-do-entitet)",sel:"Välj att göra-lista",log:"Nisselogg-entitet (valfri)",dstart:"Startpoäng som standard",llines:"Synliga loggrader",pin:"Föräldra-PIN (valfri)",lock:"Autolås föräldraläge (sekunder)",pct:"Visa procent på Snällistan",lstore:"Brevlista för postrummet (valfri)",ov:"Kameraöverlägg",cctv:"CCTV-filterstil",df:"Format för kameraklocka",foot:"Kamerans sidfot",gl:"Signalstörningseffekt för kamera",hb:"Sökväg för hemknapp (valfri)",snow:"Snöfall i toppen",tz:"Tidszon (valfri)",title:"Korttitel",sub:"Underrubrik",elf_ent:"Egen nisse-entitet (valfri)",tip:"Tips: Avancerade inställningar (kameror, texter, extra stopp) bevaras i YAML."},
- nb: {view:"Kameravisning",lang:"Språk",tab:"Startfane",date:"Festdato (MM-DD)",target:"Nedtellingsmål (MM-DD TT:MM)",until:"Nedtellingsoverskrift",eta:"Sledeankomst (TT:MM)",store:"Snilleliste (Local To-do-entitet)",sel:"Velg gjøremålsliste",log:"Nisselogg-entitet (valgfri)",dstart:"Standard startpoeng",llines:"Synlige logglinjer",pin:"Foreldre-PIN (valgfri)",lock:"Autolås foreldremodus (sekunder)",pct:"Vis prosent på Snillelisten",lstore:"Brevliste for postrommet (valgfri)",ov:"Kameraoverlegg",cctv:"CCTV-filterstil",df:"Format for kameraklokke",foot:"Kameratekst nederst",gl:"Glitch-effekt for kamerasignalet",hb:"Sti for hjem-knapp (valgfri)",snow:"Snøfall i toppen",tz:"Tidssone (valgfri)",title:"Korttittel",sub:"Undertittel",elf_ent:"Egendefinert nisse-entitet (valgfri)",tip:"Tips: Avanserte innstillinger (kameraer, tekster, ekstra stopp) beholdes i YAML."},
- nl: {view:"Camera-indeling",lang:"Taal",tab:"Standaardtabblad",date:"Feestdatum (MM-DD)",target:"Afteldoel (MM-DD UU:MM)",until:"Afteltitel",eta:"Aankomst arrenslee (UU:MM)",store:"Lieve lijst (Local To-do-entiteit)",sel:"Kies takenlijst",log:"Elfenlogboek-entiteit (optioneel)",dstart:"Standaard startscore",llines:"Zichtbare logregels",pin:"Ouder-PIN (optioneel)",lock:"Oudermodus automatisch vergrendelen (sec)",pct:"Toon percentage op Lieve lijst",lstore:"Brievenlijst voor de postkamer (optioneel)",ov:"Camera-overlay",cctv:"CCTV-filterstijl",df:"Formaat cameraklok",foot:"Cameratekst onderaan",gl:"Camerasignaal-glitcheffect",hb:"Pad van de startknop (optioneel)",snow:"Vallende sneeuw bovenaan",tz:"Tijdzone (optioneel)",title:"Kaarttitel",sub:"Ondertitel",elf_ent:"Aangepaste elf-entiteit (optioneel)",tip:"Tip: geavanceerde opties (camera's, teksten, extra stops) blijven bewaard in YAML."},
- fi: {view:"Kameranäkymä",lang:"Kieli",tab:"Oletusvälilehti",date:"Juhlapäivä (KK-PP)",target:"Laskurin kohde (KK-PP TT:MM)",until:"Laskurin otsikko",eta:"Reen saapuminen (TT:MM)",store:"Kilttilista (Local To-do -entiteetti)",sel:"Valitse tehtävälista",log:"Tonttuloki-entiteetti (valinnainen)",dstart:"Oletusaloituspisteet",llines:"Näkyvät lokirivit",pin:"Vanhempien PIN (valinnainen)",lock:"Vanhempien tilan automaattinen lukitus (s)",pct:"Näytä prosentit Kilttilistassa",lstore:"Postihuoneen kirjelista (valinnainen)",ov:"Kameran peittokuva",cctv:"CCTV-suodattimen tyyli",df:"Kamerakellon muoto",foot:"Kameran alatunniste",gl:"Kamerasignaalin häiriötehoste",hb:"Koti-painikkeen polku (valinnainen)",snow:"Putoavaa lunta yläosassa",tz:"Aikavyöhyke (valinnainen)",title:"Kortin otsikko",sub:"Alaotsikko",elf_ent:"Oma tonttu-entiteetti (valinnainen)",tip:"Vinkki: lisäasetukset (kamerat, tekstit, lisäpysähdykset) säilyvät YAML:ssä."},
- pl: {view:"Układ kamer",lang:"Język",tab:"Domyślna karta",date:"Data święta (MM-DD)",target:"Cel odliczania (MM-DD GG:MM)",until:"Nagłówek odliczania",eta:"Przyjazd sań (GG:MM)",store:"Lista grzecznych (encja Local To-do)",sel:"Wybierz listę zadań",log:"Encja dziennika elfów (opcjonalnie)",dstart:"Domyślna punktacja początkowa",llines:"Widoczne wiersze dziennika",pin:"PIN rodzica (opcjonalnie)",lock:"Autoblokada trybu rodzica (sek.)",pct:"Pokaż procent na paskach",lstore:"Lista listów do Mikołaja (opcjonalnie)",ov:"Nakładka kamery",cctv:"Styl filtra CCTV",df:"Format zegara kamery",foot:"Stopka kamery",gl:"Efekt zakłócenia sygnału kamery",hb:"Ścieżka przycisku Strona główna (opcjonalnie)",snow:"Padający śnieg u góry",tz:"Strefa czasowa (opcjonalnie)",title:"Tytuł karty",sub:"Podtytuł",elf_ent:"Własna encja elfa (opcjonalnie)",tip:"Wskazówka: opcje zaawansowane (kamery, teksty, dodatkowe przystanki) zostają w YAML."},
- it: {view:"Layout telecamere",lang:"Lingua",tab:"Scheda predefinita",date:"Data della festa (MM-GG)",target:"Obiettivo conto alla rovescia (MM-GG HH:MM)",until:"Titolo del conto alla rovescia",eta:"Arrivo della slitta (HH:MM)",store:"Lista dei buoni (entità Local To-do)",sel:"Seleziona elenco attività",log:"Entità diario degli elfi (facoltativa)",dstart:"Punteggio iniziale predefinito",llines:"Righe visibili del diario",pin:"PIN genitori (facoltativo)",lock:"Blocco automatico modalità genitori (sec)",pct:"Mostra percentuale sulle barre",lstore:"Elenco lettere a Babbo Natale (facoltativo)",ov:"Sovrapposizione telecamera",cctv:"Stile filtro CCTV",df:"Formato orologio telecamera",foot:"Piè di pagina della telecamera",gl:"Effetto disturbo del segnale",hb:"Percorso del pulsante Home (facoltativo)",snow:"Neve che cade in alto",tz:"Fuso orario (facoltativo)",title:"Titolo della scheda",sub:"Sottotitolo",elf_ent:"Entità elfo personalizzata (facoltativa)",tip:"Suggerimento: le opzioni avanzate (telecamere, testi, tappe extra) restano nel YAML."},
- pt: {view:"Disposição das câmaras",lang:"Idioma",tab:"Separador predefinido",date:"Data da festa (MM-DD)",target:"Alvo da contagem (MM-DD HH:MM)",until:"Título da contagem",eta:"Chegada do trenó (HH:MM)",store:"Lista dos bem-comportados (entidade Local To-do)",sel:"Escolher lista de tarefas",log:"Entidade do diário dos elfos (opcional)",dstart:"Pontuação inicial predefinida",llines:"Linhas visíveis do diário",pin:"PIN dos pais (opcional)",lock:"Bloqueio automático do modo dos pais (s)",pct:"Mostrar percentagem nas barras",lstore:"Lista de cartas ao Pai Natal (opcional)",ov:"Sobreposição da câmara",cctv:"Estilo do filtro CCTV",df:"Formato do relógio da câmara",foot:"Rodapé da câmara",gl:"Efeito de interferência do sinal",hb:"Caminho do botão Início (opcional)",snow:"Neve a cair no topo",tz:"Fuso horário (opcional)",title:"Título do cartão",sub:"Subtítulo",elf_ent:"Entidade de elfo personalizada (opcional)",tip:"Dica: as opções avançadas (câmaras, textos, paragens extra) mantêm-se no YAML."},
- cs: {view:"Rozvržení kamer",lang:"Jazyk",tab:"Výchozí karta",date:"Datum svátku (MM-DD)",target:"Cíl odpočtu (MM-DD HH:MM)",until:"Nadpis odpočtu",eta:"Příjezd saní (HH:MM)",store:"Seznam hodných (entita Local To-do)",sel:"Vybrat seznam úkolů",log:"Entita elfího deníku (volitelné)",dstart:"Výchozí startovní skóre",llines:"Viditelné řádky deníku",pin:"Rodičovský PIN (volitelné)",lock:"Automatické zamčení režimu rodičů (s)",pct:"Zobrazit procenta na ukazatelích",lstore:"Seznam dopisů Ježíškovi (volitelné)",ov:"Překryv kamery",cctv:"Styl filtru CCTV",df:"Formát hodin kamery",foot:"Zápatí kamery",gl:"Efekt rušení kamerového signálu",hb:"Cesta tlačítka Domů (volitelné)",snow:"Padající sníh nahoře",tz:"Časové pásmo (volitelné)",title:"Název karty",sub:"Podtitul",elf_ent:"Vlastní entita elfa (volitelné)",tip:"Tip: pokročilé volby (kamery, texty, další zastávky) zůstanou v YAML."},
- hu: {view:"Kameranézet",lang:"Nyelv",tab:"Kezdő lap",date:"Ünnepnap (HH-NN)",target:"Visszaszámlálás célja (HH-NN ÓÓ:PP)",until:"Visszaszámlálás címe",eta:"Szán érkezése (ÓÓ:PP)",store:"Jók listája (Local To-do entitás)",sel:"Teendőlista kiválasztása",log:"Manónapló entitás (opcionális)",dstart:"Alapértelmezett kezdő pontszám",llines:"Látható naplósorok",pin:"Szülői PIN (opcionális)",lock:"Szülői mód automatikus zárolása (mp)",pct:"Százalék megjelenítése a csíkon",lstore:"Postázó levéllista (opcionális)",ov:"Kamera-átfedés",cctv:"CCTV-szűrő stílusa",df:"Kameraóra formátuma",foot:"Kamera lábléc szövege",gl:"Kamerajel-zavar effekt",hb:"Kezdőlap gomb útvonala (opcionális)",snow:"Hóesés a fejlécben",tz:"Időzóna (opcionális)",title:"Kártya címe",sub:"Alcím",elf_ent:"Saját manó entitás (opcionális)",tip:"Tipp: a haladó beállítások (saját kamerák, szövegek, extra szánmegállók) YAML-ben megmaradnak."}
+ en: {view:"Camera layout",lang:"Language",tab:"Default tab",date:"Celebration date (MM-DD)",target:"Countdown target (MM-DD HH:MM)",until:"Countdown heading",eta:"Sleigh ETA (HH:MM)",store:"Nice list (Local To-do entity)",sel:"Select to-do list",log:"Elf log entity (optional)",dstart:"Default starting score",llines:"Visible log lines",pin:"Parent PIN (optional)",lock:"Parent mode auto-lock (seconds)",pct:"Show percent on Nice list bars",lstore:"Mailroom letter store (optional)",ov:"Camera overlay",cctv:"CCTV filter style",df:"Camera clock format",foot:"Camera footer text",gl:"Camera signal glitch effect",hb:"Home button path (optional)",snow:"Falling snow in hero",tz:"Time zone (optional)",title:"Card title",sub:"Subtitle",elf_ent:"Custom elf entity (optional)",tip:"Tip: Advanced options (custom cams, strings, extra sleigh stops) are preserved in YAML.",mischief:"Naughty elf pranks",mtrig:"Prank trigger entity (optional)",ticker:"North Pole status ticker",atmo:"Progressive December atmosphere",eve:"Christmas Eve checklist"},
+ da: {view:"Kamera-visning",lang:"Sprog",tab:"Startfane",date:"Festdato (MM-DD)",target:"Nedtællingsmål (MM-DD TT:MM)",until:"Nedtællingstekst",eta:"Kane-ankomst (TT:MM)",store:"Artig-liste (Local To-do entitet)",sel:"Vælg to-do liste",log:"Nisse-log entitet (valgfri)",dstart:"Startpoint som standard",llines:"Synlige loglinjer",pin:"Forældre-PIN (valgfri)",lock:"Automatisk lås af forældre-tilstand (sek.)",pct:"Vis procent på Artig-listen",lstore:"Postrum brev-liste (valgfri)",ov:"Kamera-overlay",cctv:"CCTV-filterstil",df:"Kamera-ur format",foot:"Kamera-bundtekst",gl:"Kamera signal-glitch effekt",hb:"Hjem-knap sti (valgfri)",snow:"Snevejr i toppen",tz:"Tidszone (valgfri)",title:"Korttitel",sub:"Undertitel",elf_ent:"Brugerdefineret nisse-entitet (valgfri)",tip:"Tip: Avancerede felter (kameraer, tekster, ekstra stop) bevares i YAML.",mischief:"Drillenisse-løjer",mtrig:"Løjer-udløser entitet (valgfri)",ticker:"Nordpolens statuslinje",atmo:"Tiltagende december-stemning",eve:"Juleaftens-tjekliste"},
+ fr: {view:"Disposition caméras",lang:"Langue",tab:"Onglet par défaut",date:"Date de fête (MM-JJ)",target:"Cible du compte à rebours (MM-JJ HH:MM)",until:"Titre du compte à rebours",eta:"Arrivée du traîneau (HH:MM)",store:"Liste des enfants sages (entité To-do)",sel:"Choisir une liste",log:"Entité journal des lutins (optionnel)",dstart:"Score de départ par défaut",llines:"Lignes de journal visibles",pin:"Code PIN parents (optionnel)",lock:"Verrouillage auto du mode parents (sec)",pct:"Afficher le pourcentage sur les barres",lstore:"Liste des lettres au Père Noël (optionnel)",ov:"Superposition caméra",cctv:"Style de filtre CCTV",df:"Format de l’horloge caméra",foot:"Texte pied de carte caméra",gl:"Effet de brouillage caméra",hb:"Chemin bouton Accueil (optionnel)",snow:"Neige qui tombe dans l’en-tête",tz:"Fuseau horaire (optionnel)",title:"Titre de la carte",sub:"Sous-titre",elf_ent:"Entité lutin personnalisée (optionnel)",tip:"Astuce : Les options avancées (caméras, textes, arrêts) sont conservées en YAML.",mischief:"Farces de lutin",mtrig:"Entité déclencheur de farce (optionnel)",ticker:"Bandeau d’état du Pôle Nord",atmo:"Ambiance progressive de décembre",eve:"Liste du Réveillon"},
+ de: {view:"Kamera-Ansicht",lang:"Sprache",tab:"Start-Tab",date:"Festtag (MM-TT)",target:"Countdown-Ziel (MM-TT HH:MM)",until:"Countdown-Überschrift",eta:"Schlitten-Ankunft (HH:MM)",store:"Artig-Liste (Local-To-do-Entität)",sel:"To-do-Liste wählen",log:"Wichtel-Log-Entität (optional)",dstart:"Standard-Startpunktzahl",llines:"Sichtbare Log-Zeilen",pin:"Eltern-PIN (optional)",lock:"Elternmodus automatisch sperren (Sek.)",pct:"Prozentwert im Artig-Balken anzeigen",lstore:"Wunschzettel-Liste (optional)",ov:"Kamera-Overlay",cctv:"CCTV-Filterstil",df:"Kamera-Uhrformat",foot:"Kamera-Fußzeile",gl:"Kamera-Signalstörung (Glitch)",hb:"Home-Button-Pfad (optional)",snow:"Schneefall im Kopfbereich",tz:"Zeitzone (optional)",title:"Kartentitel",sub:"Untertitel",elf_ent:"Benutzerdefinierte Wichtel-Entität (optional)",tip:"Tipp: Erweiterte Optionen (Kameras, Texte, Extra-Stopps) bleiben in YAML erhalten.",mischief:"Freche Wichtel-Streiche",mtrig:"Streich-Auslöser Entität (optional)",ticker:"Nordpol-Statusticker",atmo:"Wachsende Dezember-Stimmung",eve:"Heiligabend-Checkliste"},
+ es: {view:"Vista de cámaras",lang:"Idioma",tab:"Pestaña inicial",date:"Fecha de celebración (MM-DD)",target:"Objetivo cuenta atrás (MM-DD HH:MM)",until:"Título cuenta atrás",eta:"Llegada del trineo (HH:MM)",store:"Lista de niños buenos (entidad To-do)",sel:"Seleccionar lista",log:"Entidad de registro élfico (opcional)",dstart:"Puntuación inicial por defecto",llines:"Líneas de registro visibles",pin:"PIN de padres (opcional)",lock:"Bloqueo automático del modo padres (seg.)",pct:"Mostrar porcentaje en las barras",lstore:"Lista para cartas a Papá Noel (opcional)",ov:"Superposición de cámara",cctv:"Estilo de filtro CCTV",df:"Formato del reloj de cámara",foot:"Texto de pie de cámara",gl:"Efecto de interferencia en cámara",hb:"Ruta botón Inicio (opcional)",snow:"Nieve cayendo en la cabecera",tz:"Zona horaria (opcional)",title:"Título de la tarjeta",sub:"Subtítulo",elf_ent:"Entidad de elfo personalizada (opcional)",tip:"Consejo: Las opciones avanzadas (cámaras, textos, paradas) se conservan en YAML.",mischief:"Travesuras de elfo",mtrig:"Entidad activadora de broma (opcional)",ticker:"Teletipo del Polo Norte",atmo:"Ambiente navideño progresivo",eve:"Lista de Nochebuena"},
+ sv: {view:"Kameravy",lang:"Språk",tab:"Startflik",date:"Festdatum (MM-DD)",target:"Nedräkningsmål (MM-DD TT:MM)",until:"Nedräkningsrubrik",eta:"Slädens ankomst (TT:MM)",store:"Snällista (Local To-do-entitet)",sel:"Välj att göra-lista",log:"Nisselogg-entitet (valfri)",dstart:"Startpoäng som standard",llines:"Synliga loggrader",pin:"Föräldra-PIN (valfri)",lock:"Autolås föräldraläge (sekunder)",pct:"Visa procent på Snällistan",lstore:"Brevlista för postrummet (valfri)",ov:"Kameraöverlägg",cctv:"CCTV-filterstil",df:"Format för kameraklocka",foot:"Kamerans sidfot",gl:"Signalstörningseffekt för kamera",hb:"Sökväg för hemknapp (valfri)",snow:"Snöfall i toppen",tz:"Tidszon (valfri)",title:"Korttitel",sub:"Underrubrik",elf_ent:"Egen nisse-entitet (valfri)",tip:"Tips: Avancerade inställningar (kameror, texter, extra stopp) bevaras i YAML.",mischief:"Busiga nisse-hyss",mtrig:"Hyss-utlösare entitet (valfri)",ticker:"Nordpolens statusticker",atmo:"Växande decemberstämning",eve:"Julaftons checklista"},
+ nb: {view:"Kameravisning",lang:"Språk",tab:"Startfane",date:"Festdato (MM-DD)",target:"Nedtellingsmål (MM-DD TT:MM)",until:"Nedtellingsoverskrift",eta:"Sledeankomst (TT:MM)",store:"Snilleliste (Local To-do-entitet)",sel:"Velg gjøremålsliste",log:"Nisselogg-entitet (valgfri)",dstart:"Standard startpoeng",llines:"Synlige logglinjer",pin:"Foreldre-PIN (valgfri)",lock:"Autolås foreldremodus (sekunder)",pct:"Vis prosent på Snillelisten",lstore:"Brevliste for postrommet (valgfri)",ov:"Kameraoverlegg",cctv:"CCTV-filterstil",df:"Format for kameraklokke",foot:"Kameratekst nederst",gl:"Glitch-effekt for kamerasignalet",hb:"Sti for hjem-knapp (valgfri)",snow:"Snøfall i toppen",tz:"Tidssone (valgfri)",title:"Korttittel",sub:"Undertittel",elf_ent:"Egendefinert nisse-entitet (valgfri)",tip:"Tips: Avanserte innstillinger (kameraer, tekster, ekstra stopp) beholdes i YAML.",mischief:"Rampenisse-sprell",mtrig:"Sprell-utløser entitet (valgfri)",ticker:"Nordpolens statusticker",atmo:"Økende desemberstemning",eve:"Julaftens sjekkliste"},
+ nl: {view:"Camera-indeling",lang:"Taal",tab:"Standaardtabblad",date:"Feestdatum (MM-DD)",target:"Afteldoel (MM-DD UU:MM)",until:"Afteltitel",eta:"Aankomst arrenslee (UU:MM)",store:"Lieve lijst (Local To-do-entiteit)",sel:"Kies takenlijst",log:"Elfenlogboek-entiteit (optioneel)",dstart:"Standaard startscore",llines:"Zichtbare logregels",pin:"Ouder-PIN (optioneel)",lock:"Oudermodus automatisch vergrendelen (sec)",pct:"Toon percentage op Lieve lijst",lstore:"Brievenlijst voor de postkamer (optioneel)",ov:"Camera-overlay",cctv:"CCTV-filterstijl",df:"Formaat cameraklok",foot:"Cameratekst onderaan",gl:"Camerasignaal-glitcheffect",hb:"Pad van de startknop (optioneel)",snow:"Vallende sneeuw bovenaan",tz:"Tijdzone (optioneel)",title:"Kaarttitel",sub:"Ondertitel",elf_ent:"Aangepaste elf-entiteit (optioneel)",tip:"Tip: geavanceerde opties (camera's, teksten, extra stops) blijven bewaard in YAML.",mischief:"Ondeugende elfengrappen",mtrig:"Grap-trigger entiteit (optioneel)",ticker:"Noordpool-statusticker",atmo:"Groeiende decembersfeer",eve:"Kerstavond-checklist"},
+ fi: {view:"Kameranäkymä",lang:"Kieli",tab:"Oletusvälilehti",date:"Juhlapäivä (KK-PP)",target:"Laskurin kohde (KK-PP TT:MM)",until:"Laskurin otsikko",eta:"Reen saapuminen (TT:MM)",store:"Kilttilista (Local To-do -entiteetti)",sel:"Valitse tehtävälista",log:"Tonttuloki-entiteetti (valinnainen)",dstart:"Oletusaloituspisteet",llines:"Näkyvät lokirivit",pin:"Vanhempien PIN (valinnainen)",lock:"Vanhempien tilan automaattinen lukitus (s)",pct:"Näytä prosentit Kilttilistassa",lstore:"Postihuoneen kirjelista (valinnainen)",ov:"Kameran peittokuva",cctv:"CCTV-suodattimen tyyli",df:"Kamerakellon muoto",foot:"Kameran alatunniste",gl:"Kamerasignaalin häiriötehoste",hb:"Koti-painikkeen polku (valinnainen)",snow:"Putoavaa lunta yläosassa",tz:"Aikavyöhyke (valinnainen)",title:"Kortin otsikko",sub:"Alaotsikko",elf_ent:"Oma tonttu-entiteetti (valinnainen)",tip:"Vinkki: lisäasetukset (kamerat, tekstit, lisäpysähdykset) säilyvät YAML:ssä.",mischief:"Tuhmat tonttukepposet",mtrig:"Kepposen laukaisin-entiteetti (valinnainen)",ticker:"Korvatunturin tilanauha",atmo:"Kasvava joulukuun tunnelma",eve:"Jouluaaton muistilista"},
+ pl: {view:"Układ kamer",lang:"Język",tab:"Domyślna karta",date:"Data święta (MM-DD)",target:"Cel odliczania (MM-DD GG:MM)",until:"Nagłówek odliczania",eta:"Przyjazd sań (GG:MM)",store:"Lista grzecznych (encja Local To-do)",sel:"Wybierz listę zadań",log:"Encja dziennika elfów (opcjonalnie)",dstart:"Domyślna punktacja początkowa",llines:"Widoczne wiersze dziennika",pin:"PIN rodzica (opcjonalnie)",lock:"Autoblokada trybu rodzica (sek.)",pct:"Pokaż procent na paskach",lstore:"Lista listów do Mikołaja (opcjonalnie)",ov:"Nakładka kamery",cctv:"Styl filtra CCTV",df:"Format zegara kamery",foot:"Stopka kamery",gl:"Efekt zakłócenia sygnału kamery",hb:"Ścieżka przycisku Strona główna (opcjonalnie)",snow:"Padający śnieg u góry",tz:"Strefa czasowa (opcjonalnie)",title:"Tytuł karty",sub:"Podtytuł",elf_ent:"Własna encja elfa (opcjonalnie)",tip:"Wskazówka: opcje zaawansowane (kamery, teksty, dodatkowe przystanki) zostają w YAML.",mischief:"Psoty niesfornego elfa",mtrig:"Encja wyzwalająca psotę (opcjonalnie)",ticker:"Pasek statusu Bieguna Północnego",atmo:"Narastający nastrój grudniowy",eve:"Lista przedwigilijna"},
+ it: {view:"Layout telecamere",lang:"Lingua",tab:"Scheda predefinita",date:"Data della festa (MM-GG)",target:"Obiettivo conto alla rovescia (MM-GG HH:MM)",until:"Titolo del conto alla rovescia",eta:"Arrivo della slitta (HH:MM)",store:"Lista dei buoni (entità Local To-do)",sel:"Seleziona elenco attività",log:"Entità diario degli elfi (facoltativa)",dstart:"Punteggio iniziale predefinito",llines:"Righe visibili del diario",pin:"PIN genitori (facoltativo)",lock:"Blocco automatico modalità genitori (sec)",pct:"Mostra percentuale sulle barre",lstore:"Elenco lettere a Babbo Natale (facoltativo)",ov:"Sovrapposizione telecamera",cctv:"Stile filtro CCTV",df:"Formato orologio telecamera",foot:"Piè di pagina della telecamera",gl:"Effetto disturbo del segnale",hb:"Percorso del pulsante Home (facoltativo)",snow:"Neve che cade in alto",tz:"Fuso orario (facoltativo)",title:"Titolo della scheda",sub:"Sottotitolo",elf_ent:"Entità elfo personalizzata (facoltativa)",tip:"Suggerimento: le opzioni avanzate (telecamere, testi, tappe extra) restano nel YAML.",mischief:"Scherzi dell’elfo dispettoso",mtrig:"Entità attivazione scherzo (facoltativa)",ticker:"Barra di stato Polo Nord",atmo:"Atmosfera natalizia progressiva",eve:"Lista della Vigilia"},
+ pt: {view:"Disposição das câmaras",lang:"Idioma",tab:"Separador predefinido",date:"Data da festa (MM-DD)",target:"Alvo da contagem (MM-DD HH:MM)",until:"Título da contagem",eta:"Chegada do trenó (HH:MM)",store:"Lista dos bem-comportados (entidade Local To-do)",sel:"Escolher lista de tarefas",log:"Entidade do diário dos elfos (opcional)",dstart:"Pontuação inicial predefinida",llines:"Linhas visíveis do diário",pin:"PIN dos pais (opcional)",lock:"Bloqueio automático do modo dos pais (s)",pct:"Mostrar percentagem nas barras",lstore:"Lista de cartas ao Pai Natal (opcional)",ov:"Sobreposição da câmara",cctv:"Estilo do filtro CCTV",df:"Formato do relógio da câmara",foot:"Rodapé da câmara",gl:"Efeito de interferência do sinal",hb:"Caminho do botão Início (opcional)",snow:"Neve a cair no topo",tz:"Fuso horário (opcional)",title:"Título do cartão",sub:"Subtítulo",elf_ent:"Entidade de elfo personalizada (opcional)",tip:"Dica: as opções avançadas (câmaras, textos, paragens extra) mantêm-se no YAML.",mischief:"Partidas de elfo",mtrig:"Entidade de disparo de partida (opcional)",ticker:"Faixa de estado do Polo Norte",atmo:"Ambiente progressivo de dezembro",eve:"Lista da Véspera"},
+ cs: {view:"Rozvržení kamer",lang:"Jazyk",tab:"Výchozí karta",date:"Datum svátku (MM-DD)",target:"Cíl odpočtu (MM-DD HH:MM)",until:"Nadpis odpočtu",eta:"Příjezd saní (HH:MM)",store:"Seznam hodných (entita Local To-do)",sel:"Vybrat seznam úkolů",log:"Entita elfího deníku (volitelné)",dstart:"Výchozí startovní skóre",llines:"Viditelné řádky deníku",pin:"Rodičovský PIN (volitelné)",lock:"Automatické zamčení režimu rodičů (s)",pct:"Zobrazit procenta na ukazatelích",lstore:"Seznam dopisů Ježíškovi (volitelné)",ov:"Překryv kamery",cctv:"Styl filtru CCTV",df:"Formát hodin kamery",foot:"Zápatí kamery",gl:"Efekt rušení kamerového signálu",hb:"Cesta tlačítka Domů (volitelné)",snow:"Padající sníh nahoře",tz:"Časové pásmo (volitelné)",title:"Název karty",sub:"Podtitul",elf_ent:"Vlastní entita elfa (volitelné)",tip:"Tip: pokročilé volby (kamery, texty, další zastávky) zůstanou v YAML.",mischief:"Čertoviny nezbedného elfa",mtrig:"Entita spouštěče žertu (volitelné)",ticker:"Stavový pruh severního pólu",atmo:"Rostoucí prosincová atmosféra",eve:"Štědrovečerní seznam"},
+ hu: {view:"Kameranézet",lang:"Nyelv",tab:"Kezdő lap",date:"Ünnepnap (HH-NN)",target:"Visszaszámlálás célja (HH-NN ÓÓ:PP)",until:"Visszaszámlálás címe",eta:"Szán érkezése (ÓÓ:PP)",store:"Jók listája (Local To-do entitás)",sel:"Teendőlista kiválasztása",log:"Manónapló entitás (opcionális)",dstart:"Alapértelmezett kezdő pontszám",llines:"Látható naplósorok",pin:"Szülői PIN (opcionális)",lock:"Szülői mód automatikus zárolása (mp)",pct:"Százalék megjelenítése a csíkon",lstore:"Postázó levéllista (opcionális)",ov:"Kamera-átfedés",cctv:"CCTV-szűrő stílusa",df:"Kameraóra formátuma",foot:"Kamera lábléc szövege",gl:"Kamerajel-zavar effekt",hb:"Kezdőlap gomb útvonala (opcionális)",snow:"Hóesés a fejlécben",tz:"Időzóna (opcionális)",title:"Kártya címe",sub:"Alcím",elf_ent:"Saját manó entitás (opcionális)",tip:"Tipp: a haladó beállítások (saját kamerák, szövegek, extra szánmegállók) YAML-ben megmaradnak.",mischief:"Csintalan manócsínyek",mtrig:"Csíny-indító entitás (opcionális)",ticker:"Északi-sarki állapotsáv",atmo:"Fokozódó decemberi hangulat",eve:"Szentesti teendőlista"}
 };
 const ED_H = {
- en: {date:"Default 12-24 (or e.g. 12-25, 01-07).",target:"MM-DD HH:MM or HH:MM (uses celebration date). Default 12-24 18:00 (fr/es/nl/it/pt 12-25 00:00).",eta:"Local 24-hour arrival time (default 23:59).",tz:"IANA zone, e.g. Europe/Copenhagen (defaults to Home Assistant time zone).",df:"Tokens: YYYY, MM, DD, HH, mm, ss.",hb:"Lovelace path, e.g. /lovelace/0 (adds a Home tab button).",store:"Stores children & scores; defaults to todo.nordpol_nice_list if present.",log:"Optional input_text entity; otherwise logs are saved inside the To-do list.",pin:"Require a PIN to unlock Nice list Parent Mode (leave blank for 1-second hold only).",lock:"Seconds of inactivity before Parent Mode locks again (default 120).",lstore:"Optional To-do entity for saving Mailroom letters (use a separate list from the Nice list).",elf_ent:"State formatted as Name|Joke? Answer|Task."},
- da: {date:"Standard 12-24 (eller f.eks. 12-25, 01-07).",target:"MM-DD TT:MM eller TT:MM (bruger festdato). Standard 12-24 18:00.",eta:"Lokal ankomsttid i 24-timers format (standard 23:59).",tz:"IANA-tidszone, f.eks. Europe/Copenhagen (bruger ellers HA’s tidszone).",df:"Koder: YYYY, MM, DD, HH, mm, ss.",hb:"Lovelace-sti, f.eks. /lovelace/0 (tilføjer en Hjem-fane).",store:"Gemmer børn og point; bruger todo.nordpol_nice_list hvis den findes.",log:"Valgfri input_text-entitet; ellers gemmes loggen i To-do listen.",pin:"Kræv PIN-kode for at åbne forældre-tilstand på Artig-listen (lad feltet være tomt for kun 1 sek. hold).",lock:"Sekunder uden aktivitet før forældre-tilstand låses igen (standard 120).",lstore:"Valgfri To-do-entitet til at gemme breve fra postrummet (brug en anden liste end Artig-listen).",elf_ent:"Tilstand i formatet Navn|Vittighed? Svar|Opgave."},
- fr: {date:"Par défaut 12-24 (ou p. ex. 12-25, 01-07).",target:"MM-JJ HH:MM ou HH:MM (utilise la date de fête). Par défaut 12-25 00:00.",eta:"Heure locale d’arrivée sur 24 h (par défaut 23:59).",tz:"Fuseau IANA, p. ex. Europe/Paris (sinon celui de Home Assistant).",df:"Jetons : YYYY, MM, DD, HH, mm, ss.",hb:"Chemin Lovelace, p. ex. /lovelace/0 (ajoute un bouton Accueil).",store:"Stocke enfants et scores ; utilise todo.nordpol_nice_list si présente.",log:"Entité input_text optionnelle ; sinon le journal reste dans la liste To-do.",pin:"Exige un code PIN pour ouvrir le mode parents (laisser vide pour le maintien de 1 s uniquement).",lock:"Secondes d’inactivité avant le verrouillage du mode parents (120 par défaut).",lstore:"Entité To-do optionnelle pour enregistrer les lettres (utilisez une autre liste que celle des enfants sages).",elf_ent:"État au format Nom|Blague ? Réponse|Mission."},
- de: {date:"Standard 12-24 (oder z. B. 12-25, 01-07).",target:"MM-TT HH:MM oder HH:MM (nutzt Festtag). Standard 12-24 18:00.",eta:"Lokale Ankunftszeit im 24h-Format (Standard 23:59).",tz:"IANA-Zeitzone, z. B. Europe/Berlin (sonst HA-Zeitzone).",df:"Platzhalter: YYYY, MM, DD, HH, mm, ss.",hb:"Lovelace-Pfad, z. B. /lovelace/0 (fügt einen Home-Button hinzu).",store:"Speichert Kinder & Punkte; nutzt todo.nordpol_nice_list falls vorhanden.",log:"Optionale input_text-Entität; sonst wird das Log in der To-do-Liste gespeichert.",pin:"Verlangt eine PIN für den Elternmodus der Artig-Liste (leer lassen für nur 1 Sek. halten).",lock:"Sekunden ohne Aktivität, bis der Elternmodus wieder schließt (Standard 120).",lstore:"Optionale To-do-Entität zum Speichern der Briefe (eine separate Liste zur Artig-Liste verwenden).",elf_ent:"Zustand im Format Name|Witz? Antwort|Aufgabe."},
- es: {date:"Por defecto 12-24 (o p. ej. 12-25, 01-07).",target:"MM-DD HH:MM o HH:MM (usa la fecha de celebración). Por defecto 12-25 00:00.",eta:"Hora local de llegada en formato 24 h (por defecto 23:59).",tz:"Zona IANA, p. ej. Europe/Madrid (si no, la de Home Assistant).",df:"Códigos: YYYY, MM, DD, HH, mm, ss.",hb:"Ruta de Lovelace, p. ej. /lovelace/0 (añade un botón de Inicio).",store:"Guarda niños y puntos; usa todo.nordpol_nice_list si existe.",log:"Entidad input_text opcional; si no, el registro se guarda en la lista To-do.",pin:"Pide un PIN para abrir el modo padres de la lista (déjalo vacío para solo mantener 1 s).",lock:"Segundos de inactividad antes de cerrar el modo padres (por defecto 120).",lstore:"Entidad To-do opcional para guardar las cartas (usa una lista distinta a la de niños buenos).",elf_ent:"Estado con formato Nombre|Chiste? Respuesta|Misión."},
- sv: {date:"Standard 12-24 (eller t.ex. 12-25, 01-07).",target:"MM-DD TT:MM eller TT:MM (använder festdatum). Standard 12-24 18:00.",eta:"Lokal ankomsttid i 24-timmarsformat (standard 23:59).",tz:"IANA-tidszon, t.ex. Europe/Stockholm (annars används HA:s tidszon).",df:"Koder: YYYY, MM, DD, HH, mm, ss.",hb:"Lovelace-sökväg, t.ex. /lovelace/0 (lägger till en Hem-flik).",store:"Sparar barn och poäng; använder todo.nordpol_nice_list om den finns.",log:"Valfri input_text-entitet; annars sparas loggen i att göra-listan.",pin:"Kräv PIN-kod för att låsa upp föräldraläget i Snällistan (lämna tomt för bara 1 sek håll).",lock:"Sekunder av inaktivitet innan föräldraläget låses igen (standard 120).",lstore:"Valfri att göra-entitet för att spara brev från postrummet (använd en annan lista än Snällistan).",elf_ent:"Tillstånd i formatet Namn|Vits? Svar|Uppdrag."},
- nb: {date:"Standard 12-24 (eller f.eks. 12-25, 01-07).",target:"MM-DD TT:MM eller TT:MM (bruker festdato). Standard 12-24 18:00.",eta:"Lokal ankomsttid i 24-timersformat (standard 23:59).",tz:"IANA-tidssone, f.eks. Europe/Oslo (ellers brukes HA-tidssonen).",df:"Koder: YYYY, MM, DD, HH, mm, ss.",hb:"Lovelace-sti, f.eks. /lovelace/0 (legger til en Hjem-fane).",store:"Lagrer barn og poeng; bruker todo.nordpol_nice_list hvis den finnes.",log:"Valgfri input_text-entitet; ellers lagres loggen i gjøremålslisten.",pin:"Krev PIN-kode for å låse opp foreldremodus på Snillelisten (la stå tomt for bare 1 sek hold).",lock:"Sekunder uten aktivitet før foreldremodus låses igjen (standard 120).",lstore:"Valgfri gjøremålsentitet for å lagre brev fra postrommet (bruk en annen liste enn Snillelisten).",elf_ent:"Tilstand i formatet Navn|Vits? Svar|Oppdrag."},
- nl: {date:"Standaard 12-24 (of bijv. 12-25, 01-07).",target:"MM-DD UU:MM of UU:MM (gebruikt de feestdatum). Standaard 12-25 00:00.",eta:"Lokale aankomsttijd in 24-uursnotatie (standaard 23:59).",tz:"IANA-tijdzone, bijv. Europe/Amsterdam (anders de tijdzone van HA).",df:"Codes: YYYY, MM, DD, HH, mm, ss.",hb:"Lovelace-pad, bijv. /lovelace/0 (voegt een Start-tabblad toe).",store:"Slaat kinderen en scores op; gebruikt todo.nordpol_nice_list als die er is.",log:"Optionele input_text-entiteit; anders wordt het logboek in de takenlijst bewaard.",pin:"Vraag een PIN-code voor de oudermodus van de Lieve lijst (leeg laten voor alleen 1 sec vasthouden).",lock:"Seconden zonder activiteit voordat de oudermodus weer sluit (standaard 120).",lstore:"Optionele To-do-entiteit voor brieven uit de postkamer (gebruik een andere lijst dan de Lieve lijst).",elf_ent:"Status in het formaat Naam|Grap? Antwoord|Opdracht."},
- fi: {date:"Oletus 12-24 (tai esim. 12-25, 01-07).",target:"KK-PP TT:MM tai TT:MM (käyttää juhlapäivää). Oletus 12-24 18:00.",eta:"Paikallinen saapumisaika 24 tunnin muodossa (oletus 23:59).",tz:"IANA-aikavyöhyke, esim. Europe/Helsinki (muuten käytetään HA:n aikavyöhykettä).",df:"Koodit: YYYY, MM, DD, HH, mm, ss.",hb:"Lovelace-polku, esim. /lovelace/0 (lisää Koti-välilehden).",store:"Tallentaa lapset ja pisteet; käyttää todo.nordpol_nice_list-listaa, jos se on olemassa.",log:"Valinnainen input_text-entiteetti; muuten loki tallennetaan tehtävälistaan.",pin:"Vaadi PIN-koodi Kilttilistan vanhempien tilaan (jätä tyhjäksi pelkkää 1 s painallusta varten).",lock:"Toimettomuusaika sekunteina ennen vanhempien tilan sulkeutumista (oletus 120).",lstore:"Valinnainen To-do-entiteetti kirjeiden tallennukseen (käytä eri listaa kuin Kilttilistassa).",elf_ent:"Tila muodossa Nimi|Vitsi? Vastaus|Tehtävä."},
- pl: {date:"Domyślnie 12-24 (lub np. 12-25, 01-07).",target:"MM-DD GG:MM lub GG:MM (używa daty święta). Domyślnie 12-24 18:00.",eta:"Lokalna godzina przylotu w formacie 24-godzinnym (domyślnie 23:59).",tz:"Strefa IANA, np. Europe/Warsaw (w przeciwnym razie strefa HA).",df:"Kody: YYYY, MM, DD, HH, mm, ss.",hb:"Ścieżka Lovelace, np. /lovelace/0 (dodaje kartę Strona główna).",store:"Przechowuje dzieci i punkty; używa todo.nordpol_nice_list, jeśli istnieje.",log:"Opcjonalna encja input_text; w przeciwnym razie dziennik jest w liście zadań.",pin:"Wymagaj kodu PIN do trybu rodzica na Liście grzecznych (zostaw puste dla samego przytrzymania 1 s).",lock:"Sekundy bezczynności przed zamknięciem trybu rodzica (domyślnie 120).",lstore:"Opcjonalna encja To-do do zapisywania listów (użyj innej listy niż Lista grzecznych).",elf_ent:"Stan w formacie Imię|Żart? Odpowiedź|Zadanie."},
- it: {date:"Predefinito 12-24 (o ad es. 12-25, 01-07).",target:"MM-GG HH:MM o HH:MM (usa la data della festa). Predefinito 12-25 00:00.",eta:"Orario locale di arrivo in formato 24 ore (predefinito 23:59).",tz:"Fuso IANA, ad es. Europe/Rome (altrimenti quello di Home Assistant).",df:"Codici: YYYY, MM, DD, HH, mm, ss.",hb:"Percorso Lovelace, ad es. /lovelace/0 (aggiunge una scheda Home).",store:"Salva bambini e punteggi; usa todo.nordpol_nice_list se presente.",log:"Entità input_text facoltativa; altrimenti il diario resta nell'elenco attività.",pin:"Richiedi un PIN per sbloccare la modalità genitori (lascia vuoto per tenere premuto 1 sec).",lock:"Secondi di inattività prima che la modalità genitori si chiuda (predefinito 120).",lstore:"Entità To-do facoltativa per salvare le lettere (usa un elenco diverso dalla Lista dei buoni).",elf_ent:"Stato nel formato Nome|Barzelletta? Risposta|Compito."},
- pt: {date:"Predefinido 12-24 (ou p. ex. 12-25, 01-07).",target:"MM-DD HH:MM ou HH:MM (usa a data da festa). Predefinido 12-25 00:00.",eta:"Hora local de chegada no formato de 24 horas (predefinido 23:59).",tz:"Fuso IANA, p. ex. Europe/Lisbon (caso contrário, o do Home Assistant).",df:"Códigos: YYYY, MM, DD, HH, mm, ss.",hb:"Caminho Lovelace, p. ex. /lovelace/0 (adiciona um separador Início).",store:"Guarda crianças e pontuações; usa todo.nordpol_nice_list se existir.",log:"Entidade input_text opcional; caso contrário, o diário fica na lista de tarefas.",pin:"Pede um PIN para desbloquear o modo dos pais (deixe vazio para apenas premir 1 s).",lock:"Segundos de inatividade até o modo dos pais voltar a fechar (predefinido 120).",lstore:"Entidade To-do opcional para guardar cartas (use uma lista diferente da Lista dos bem-comportados).",elf_ent:"Estado no formato Nome|Piada? Resposta|Tarefa."},
- cs: {date:"Výchozí 12-24 (nebo např. 12-25, 01-07).",target:"MM-DD HH:MM nebo HH:MM (použije datum svátku). Výchozí 12-24 18:00.",eta:"Místní čas příletu ve 24hodinovém formátu (výchozí 23:59).",tz:"IANA pásmo, např. Europe/Prague (jinak se použije pásmo HA).",df:"Kódy: YYYY, MM, DD, HH, mm, ss.",hb:"Cesta Lovelace, např. /lovelace/0 (přidá kartu Domů).",store:"Ukládá děti a body; použije todo.nordpol_nice_list, pokud existuje.",log:"Volitelná entita input_text; jinak se deník ukládá do seznamu úkolů.",pin:"Vyžadovat PIN pro režim rodičů v Seznamu hodných (nechte prázdné pro podržení 1 s).",lock:"Sekundy nečinnosti před opětovným uzamčením režimu rodičů (výchozí 120).",lstore:"Volitelná entita To-do pro ukládání dopisů (použijte jiný seznam než pro Seznam hodných).",elf_ent:"Stav ve formátu Jméno|Vtip? Odpověď|Úkol."},
- hu: {date:"Alapértelmezés: 12-24 (vagy pl. 12-25, 01-07).",target:"HH-NN ÓÓ:PP vagy ÓÓ:PP (az ünnepnapot használja). Alapértelmezés: 12-24 18:00.",eta:"Helyi érkezési idő 24 órás formátumban (alapértelmezés: 23:59).",tz:"IANA-zóna, pl. Europe/Budapest (egyébként a Home Assistant időzónája).",df:"Kódok: YYYY, MM, DD, HH, mm, ss.",hb:"Lovelace-útvonal, pl. /lovelace/0 (Kezdőlap gombot ad hozzá).",store:"A gyerekeket és a pontokat tárolja; ha létezik, a todo.nordpol_nice_list az alapértelmezett.",log:"Opcionális input_text entitás; egyébként a napló a teendőlistában marad.",pin:"PIN-kód kérése a Jók listája szülői módjához (hagyd üresen, ha elég az 1 mp-es nyomva tartás).",lock:"Ennyi tétlen másodperc után zárul vissza a szülői mód (alapértelmezés: 120).",lstore:"Opcionális To-do entitás a levelek mentéséhez (a Jók listájától külön listát használj).",elf_ent:"Állapot formátuma: Név|Vicc? Válasz|Feladat."}
+ en: {date:"Default 12-24 (or e.g. 12-25, 01-07).",target:"MM-DD HH:MM or HH:MM (uses celebration date). Default 12-24 18:00 (fr/es/nl/it/pt 12-25 00:00).",eta:"Local 24-hour arrival time (default 23:59).",tz:"IANA zone, e.g. Europe/Copenhagen (defaults to Home Assistant time zone).",df:"Tokens: YYYY, MM, DD, HH, mm, ss.",hb:"Lovelace path, e.g. /lovelace/0 (adds a Home tab button).",store:"Stores children & scores; defaults to todo.nordpol_nice_list if present.",log:"Optional input_text entity; otherwise logs are saved inside the To-do list.",pin:"Require a PIN to unlock Nice list Parent Mode (leave blank for 1-second hold only).",lock:"Seconds of inactivity before Parent Mode locks again (default 120).",lstore:"Optional To-do entity for saving Mailroom letters (use a separate list from the Nice list).",elf_ent:"State formatted as Name|Joke? Answer|Task.",mischief:"Occasional harmless visual pranks by today’s elf (tap to catch!).",mtrig:"Optional input_button or entity whose state change triggers a prank immediately.",eve:"Show a localized Christmas Eve readiness checklist on the sleigh tab."},
+ da: {date:"Standard 12-24 (eller f.eks. 12-25, 01-07).",target:"MM-DD TT:MM eller TT:MM (bruger festdato). Standard 12-24 18:00.",eta:"Lokal ankomsttid i 24-timers format (standard 23:59).",tz:"IANA-tidszone, f.eks. Europe/Copenhagen (bruger ellers HA’s tidszone).",df:"Koder: YYYY, MM, DD, HH, mm, ss.",hb:"Lovelace-sti, f.eks. /lovelace/0 (tilføjer en Hjem-fane).",store:"Gemmer børn og point; bruger todo.nordpol_nice_list hvis den findes.",log:"Valgfri input_text-entitet; ellers gemmes loggen i To-do listen.",pin:"Kræv PIN-kode for at åbne forældre-tilstand på Artig-listen (lad feltet være tomt for kun 1 sek. hold).",lock:"Sekunder uden aktivitet før forældre-tilstand låses igen (standard 120).",lstore:"Valgfri To-do-entitet til at gemme breve fra postrummet (brug en anden liste end Artig-listen).",elf_ent:"Tilstand i formatet Navn|Vittighed? Svar|Opgave.",mischief:"Tilfældige harmløse drillerier fra dagens nisse (tryk for at fange!).",mtrig:"Valgfri input_button eller entitet, der udløser et drillenisse-løjer ved ændring.",eve:"Vis en lokal juleaftens-tjekliste på kane-fanen."},
+ fr: {date:"Par défaut 12-24 (ou p. ex. 12-25, 01-07).",target:"MM-JJ HH:MM ou HH:MM (utilise la date de fête). Par défaut 12-25 00:00.",eta:"Heure locale d’arrivée sur 24 h (par défaut 23:59).",tz:"Fuseau IANA, p. ex. Europe/Paris (sinon celui de Home Assistant).",df:"Jetons : YYYY, MM, DD, HH, mm, ss.",hb:"Chemin Lovelace, p. ex. /lovelace/0 (ajoute un bouton Accueil).",store:"Stocke enfants et scores ; utilise todo.nordpol_nice_list si présente.",log:"Entité input_text optionnelle ; sinon le journal reste dans la liste To-do.",pin:"Exige un code PIN pour ouvrir le mode parents (laisser vide pour le maintien de 1 s uniquement).",lock:"Secondes d’inactivité avant le verrouillage du mode parents (120 par défaut).",lstore:"Entité To-do optionnelle pour enregistrer les lettres (utilisez une autre liste que celle des enfants sages).",elf_ent:"État au format Nom|Blague ? Réponse|Mission.",mischief:"Petites farces visuelles inoffensives du lutin du jour (touchez pour l’attraper !).",mtrig:"Entité ou input_button optionnel déclenchant une farce immédiatement.",eve:"Afficher la liste de préparation du Réveillon sur l’onglet traîneau."},
+ de: {date:"Standard 12-24 (oder z. B. 12-25, 01-07).",target:"MM-TT HH:MM oder HH:MM (nutzt Festtag). Standard 12-24 18:00.",eta:"Lokale Ankunftszeit im 24h-Format (Standard 23:59).",tz:"IANA-Zeitzone, z. B. Europe/Berlin (sonst HA-Zeitzone).",df:"Platzhalter: YYYY, MM, DD, HH, mm, ss.",hb:"Lovelace-Pfad, z. B. /lovelace/0 (fügt einen Home-Button hinzu).",store:"Speichert Kinder & Punkte; nutzt todo.nordpol_nice_list falls vorhanden.",log:"Optionale input_text-Entität; sonst wird das Log in der To-do-Liste gespeichert.",pin:"Verlangt eine PIN für den Elternmodus der Artig-Liste (leer lassen für nur 1 Sek. halten).",lock:"Sekunden ohne Aktivität, bis der Elternmodus wieder schließt (Standard 120).",lstore:"Optionale To-do-Entität zum Speichern der Briefe (eine separate Liste zur Artig-Liste verwenden).",elf_ent:"Zustand im Format Name|Witz? Antwort|Aufgabe.",mischief:"Gelegentliche harmlose Streiche des Tageswichtels (tippen zum Fangen!).",mtrig:"Optionale input_button- oder andere Entität, die bei Änderung einen Streich auslöst.",eve:"Zeigt eine Heiligabend-Checkliste im Schlitten-Tab."},
+ es: {date:"Por defecto 12-24 (o p. ej. 12-25, 01-07).",target:"MM-DD HH:MM o HH:MM (usa la fecha de celebración). Por defecto 12-25 00:00.",eta:"Hora local de llegada en formato 24 h (por defecto 23:59).",tz:"Zona IANA, p. ej. Europe/Madrid (si no, la de Home Assistant).",df:"Códigos: YYYY, MM, DD, HH, mm, ss.",hb:"Ruta de Lovelace, p. ej. /lovelace/0 (añade un botón de Inicio).",store:"Guarda niños y puntos; usa todo.nordpol_nice_list si existe.",log:"Entidad input_text opcional; si no, el registro se guarda en la lista To-do.",pin:"Pide un PIN para abrir el modo padres de la lista (déjalo vacío para solo mantener 1 s).",lock:"Segundos de inactividad antes de cerrar el modo padres (por defecto 120).",lstore:"Entidad To-do opcional para guardar las cartas (usa una lista distinta a la de niños buenos).",elf_ent:"Estado con formato Nombre|Chiste? Respuesta|Misión.",mischief:"Bromas visuales inofensivas ocasionales del elfo del día (¡toca para atraparlo!).",mtrig:"Entidad o input_button opcional cuyo cambio activa una broma al instante.",eve:"Muestra una lista de preparación de Nochebuena en la pestaña del trineo."},
+ sv: {date:"Standard 12-24 (eller t.ex. 12-25, 01-07).",target:"MM-DD TT:MM eller TT:MM (använder festdatum). Standard 12-24 18:00.",eta:"Lokal ankomsttid i 24-timmarsformat (standard 23:59).",tz:"IANA-tidszon, t.ex. Europe/Stockholm (annars används HA:s tidszon).",df:"Koder: YYYY, MM, DD, HH, mm, ss.",hb:"Lovelace-sökväg, t.ex. /lovelace/0 (lägger till en Hem-flik).",store:"Sparar barn och poäng; använder todo.nordpol_nice_list om den finns.",log:"Valfri input_text-entitet; annars sparas loggen i att göra-listan.",pin:"Kräv PIN-kod för att låsa upp föräldraläget i Snällistan (lämna tomt för bara 1 sek håll).",lock:"Sekunder av inaktivitet innan föräldraläget låses igen (standard 120).",lstore:"Valfri att göra-entitet för att spara brev från postrummet (använd en annan lista än Snällistan).",elf_ent:"Tillstånd i formatet Namn|Vits? Svar|Uppdrag.",mischief:"Tillfälliga harmlösa hyss av dagens nisse (tryck för att fånga!).",mtrig:"Valfri input_button eller entitet som utlöser ett hyss direkt vid ändring.",eve:"Visar en lokal julaftonschecklista på slädfliken."},
+ nb: {date:"Standard 12-24 (eller f.eks. 12-25, 01-07).",target:"MM-DD TT:MM eller TT:MM (bruker festdato). Standard 12-24 18:00.",eta:"Lokal ankomsttid i 24-timersformat (standard 23:59).",tz:"IANA-tidssone, f.eks. Europe/Oslo (ellers brukes HA-tidssonen).",df:"Koder: YYYY, MM, DD, HH, mm, ss.",hb:"Lovelace-sti, f.eks. /lovelace/0 (legger til en Hjem-fane).",store:"Lagrer barn og poeng; bruker todo.nordpol_nice_list hvis den finnes.",log:"Valgfri input_text-entitet; ellers lagres loggen i gjøremålslisten.",pin:"Krev PIN-kode for å låse opp foreldremodus på Snillelisten (la stå tomt for bare 1 sek hold).",lock:"Sekunder uten aktivitet før foreldremodus låses igjen (standard 120).",lstore:"Valgfri gjøremålsentitet for å lagre brev fra postrommet (bruk en annen liste enn Snillelisten).",elf_ent:"Tilstand i formatet Navn|Vits? Svar|Oppdrag.",mischief:"Tilfeldige ufarlige sprell fra dagens nisse (trykk for å fange!).",mtrig:"Valgfri input_button eller entitet som utløser et sprell umiddelbart.",eve:"Viser en lokal julaftensjekkliste på sledefanen."},
+ nl: {date:"Standaard 12-24 (of bijv. 12-25, 01-07).",target:"MM-DD UU:MM of UU:MM (gebruikt de feestdatum). Standaard 12-25 00:00.",eta:"Lokale aankomsttijd in 24-uursnotatie (standaard 23:59).",tz:"IANA-tijdzone, bijv. Europe/Amsterdam (anders de tijdzone van HA).",df:"Codes: YYYY, MM, DD, HH, mm, ss.",hb:"Lovelace-pad, bijv. /lovelace/0 (voegt een Start-tabblad toe).",store:"Slaat kinderen en scores op; gebruikt todo.nordpol_nice_list als die er is.",log:"Optionele input_text-entiteit; anders wordt het logboek in de takenlijst bewaard.",pin:"Vraag een PIN-code voor de oudermodus van de Lieve lijst (leeg laten voor alleen 1 sec vasthouden).",lock:"Seconden zonder activiteit voordat de oudermodus weer sluit (standaard 120).",lstore:"Optionele To-do-entiteit voor brieven uit de postkamer (gebruik een andere lijst dan de Lieve lijst).",elf_ent:"Status in het formaat Naam|Grap? Antwoord|Opdracht.",mischief:"Af en toe onschuldige visuele grapjes van de elf van vandaag (tik om te vangen!).",mtrig:"Optionele input_button of entiteit die direct een grap start bij wijziging.",eve:"Toont een gelokaliseerde Kerstavond-checklist op het arrenslee-tabblad."},
+ fi: {date:"Oletus 12-24 (tai esim. 12-25, 01-07).",target:"KK-PP TT:MM tai TT:MM (käyttää juhlapäivää). Oletus 12-24 18:00.",eta:"Paikallinen saapumisaika 24 tunnin muodossa (oletus 23:59).",tz:"IANA-aikavyöhyke, esim. Europe/Helsinki (muuten käytetään HA:n aikavyöhykettä).",df:"Koodit: YYYY, MM, DD, HH, mm, ss.",hb:"Lovelace-polku, esim. /lovelace/0 (lisää Koti-välilehden).",store:"Tallentaa lapset ja pisteet; käyttää todo.nordpol_nice_list-listaa, jos se on olemassa.",log:"Valinnainen input_text-entiteetti; muuten loki tallennetaan tehtävälistaan.",pin:"Vaadi PIN-koodi Kilttilistan vanhempien tilaan (jätä tyhjäksi pelkkää 1 s painallusta varten).",lock:"Toimettomuusaika sekunteina ennen vanhempien tilan sulkeutumista (oletus 120).",lstore:"Valinnainen To-do-entiteetti kirjeiden tallennukseen (käytä eri listaa kuin Kilttilistassa).",elf_ent:"Tila muodossa Nimi|Vitsi? Vastaus|Tehtävä.",mischief:"Päivän tontun harmittomat visuaaliset kepposet (napauta ja nappaa!).",mtrig:"Valinnainen input_button tai entiteetti, jonka muutos laukaisee kepposen heti.",eve:"Näyttää jouluaaton muistilistan rekivälilehdellä."},
+ pl: {date:"Domyślnie 12-24 (lub np. 12-25, 01-07).",target:"MM-DD GG:MM lub GG:MM (używa daty święta). Domyślnie 12-24 18:00.",eta:"Lokalna godzina przylotu w formacie 24-godzinnym (domyślnie 23:59).",tz:"Strefa IANA, np. Europe/Warsaw (w przeciwnym razie strefa HA).",df:"Kody: YYYY, MM, DD, HH, mm, ss.",hb:"Ścieżka Lovelace, np. /lovelace/0 (dodaje kartę Strona główna).",store:"Przechowuje dzieci i punkty; używa todo.nordpol_nice_list, jeśli istnieje.",log:"Opcjonalna encja input_text; w przeciwnym razie dziennik jest w liście zadań.",pin:"Wymagaj kodu PIN do trybu rodzica na Liście grzecznych (zostaw puste dla samego przytrzymania 1 s).",lock:"Sekundy bezczynności przed zamknięciem trybu rodzica (domyślnie 120).",lstore:"Opcjonalna encja To-do do zapisywania listów (użyj innej listy niż Lista grzecznych).",elf_ent:"Stan w formacie Imię|Żart? Odpowiedź|Zadanie.",mischief:"Okazjonalne nieszkodliwe psoty dzisiejszego elfa (stuknij, by złapać!).",mtrig:"Opcjonalna encja lub input_button wyzwalający psotę po zmianie stanu.",eve:"Pokazuje lokalną listę przedwigilijną na karcie sań."},
+ it: {date:"Predefinito 12-24 (o ad es. 12-25, 01-07).",target:"MM-GG HH:MM o HH:MM (usa la data della festa). Predefinito 12-25 00:00.",eta:"Orario locale di arrivo in formato 24 ore (predefinito 23:59).",tz:"Fuso IANA, ad es. Europe/Rome (altrimenti quello di Home Assistant).",df:"Codici: YYYY, MM, DD, HH, mm, ss.",hb:"Percorso Lovelace, ad es. /lovelace/0 (aggiunge una scheda Home).",store:"Salva bambini e punteggi; usa todo.nordpol_nice_list se presente.",log:"Entità input_text facoltativa; altrimenti il diario resta nell'elenco attività.",pin:"Richiedi un PIN per sbloccare la modalità genitori (lascia vuoto per tenere premuto 1 sec).",lock:"Secondi di inattività prima che la modalità genitori si chiuda (predefinito 120).",lstore:"Entità To-do facoltativa per salvare le lettere (usa un elenco diverso dalla Lista dei buoni).",elf_ent:"Stato nel formato Nome|Barzelletta? Risposta|Compito.",mischief:"Piccoli scherzi visivi innocui dell’elfo del giorno (tocca per prenderlo!).",mtrig:"Entità o input_button facoltativo che attiva subito uno scherzo al cambio di stato.",eve:"Mostra una lista della Vigilia nella scheda della slitta."},
+ pt: {date:"Predefinido 12-24 (ou p. ex. 12-25, 01-07).",target:"MM-DD HH:MM ou HH:MM (usa a data da festa). Predefinido 12-25 00:00.",eta:"Hora local de chegada no formato de 24 horas (predefinido 23:59).",tz:"Fuso IANA, p. ex. Europe/Lisbon (caso contrário, o do Home Assistant).",df:"Códigos: YYYY, MM, DD, HH, mm, ss.",hb:"Caminho Lovelace, p. ex. /lovelace/0 (adiciona um separador Início).",store:"Guarda crianças e pontuações; usa todo.nordpol_nice_list se existir.",log:"Entidade input_text opcional; caso contrário, o diário fica na lista de tarefas.",pin:"Pede um PIN para desbloquear o modo dos pais (deixe vazio para apenas premir 1 s).",lock:"Segundos de inatividade até o modo dos pais voltar a fechar (predefinido 120).",lstore:"Entidade To-do opcional para guardar cartas (use uma lista diferente da Lista dos bem-comportados).",elf_ent:"Estado no formato Nome|Piada? Resposta|Tarefa.",mischief:"Partidas visuais inofensivas ocasionais do elfo do dia (toca para apanhar!).",mtrig:"Entidade ou input_button opcional que dispara uma partida ao mudar de estado.",eve:"Mostra uma lista da Véspera no separador do trenó."},
+ cs: {date:"Výchozí 12-24 (nebo např. 12-25, 01-07).",target:"MM-DD HH:MM nebo HH:MM (použije datum svátku). Výchozí 12-24 18:00.",eta:"Místní čas příletu ve 24hodinovém formátu (výchozí 23:59).",tz:"IANA pásmo, např. Europe/Prague (jinak se použije pásmo HA).",df:"Kódy: YYYY, MM, DD, HH, mm, ss.",hb:"Cesta Lovelace, např. /lovelace/0 (přidá kartu Domů).",store:"Ukládá děti a body; použije todo.nordpol_nice_list, pokud existuje.",log:"Volitelná entita input_text; jinak se deník ukládá do seznamu úkolů.",pin:"Vyžadovat PIN pro režim rodičů v Seznamu hodných (nechte prázdné pro podržení 1 s).",lock:"Sekundy nečinnosti před opětovným uzamčením režimu rodičů (výchozí 120).",lstore:"Volitelná entita To-do pro ukládání dopisů (použijte jiný seznam než pro Seznam hodných).",elf_ent:"Stav ve formátu Jméno|Vtip? Odpověď|Úkol.",mischief:"Občasné neškodné vtípky dnešního elfa (klepni a chyť ho!).",mtrig:"Volitelná entita nebo input_button, jehož změna okamžitě spustí žert.",eve:"Zobrazí štědrovečerní seznam na kartě saní."},
+ hu: {date:"Alapértelmezés: 12-24 (vagy pl. 12-25, 01-07).",target:"HH-NN ÓÓ:PP vagy ÓÓ:PP (az ünnepnapot használja). Alapértelmezés: 12-24 18:00.",eta:"Helyi érkezési idő 24 órás formátumban (alapértelmezés: 23:59).",tz:"IANA-zóna, pl. Europe/Budapest (egyébként a Home Assistant időzónája).",df:"Kódok: YYYY, MM, DD, HH, mm, ss.",hb:"Lovelace-útvonal, pl. /lovelace/0 (Kezdőlap gombot ad hozzá).",store:"A gyerekeket és a pontokat tárolja; ha létezik, a todo.nordpol_nice_list az alapértelmezett.",log:"Opcionális input_text entitás; egyébként a napló a teendőlistában marad.",pin:"PIN-kód kérése a Jók listája szülői módjához (hagyd üresen, ha elég az 1 mp-es nyomva tartás).",lock:"Ennyi tétlen másodperc után zárul vissza a szülői mód (alapértelmezés: 120).",lstore:"Opcionális To-do entitás a levelek mentéséhez (a Jók listájától külön listát használj).",elf_ent:"Állapot formátuma: Név|Vicc? Válasz|Feladat.",mischief:"A napi manó ártalmatlan vizuális csínyei (koppints, hogy elkapd!).",mtrig:"Opcionális input_button vagy entitás, amelynek változása azonnal csínyt indít.",eve:"Szentesti teendőlista megjelenítése a szán fülön."}
 };
 const ED_KEY = {
   language:"lang", default_tab:"tab", date:"date", target:"target", until:"until", eta:"eta",
   store:"store", log_entity:"log", default_start:"dstart", log_lines:"llines", pin:"pin", lock_after:"lock", show_percent:"pct",
   view:"view", letter_store:"lstore", overlay:"ov", cctv_style:"cctv", date_format:"df", footer:"foot", glitch:"gl",
-  home_button_path:"hb", snow:"snow", time_zone:"tz", title:"title", subtitle:"sub", entity:"elf_ent"
+  home_button_path:"hb", snow:"snow", time_zone:"tz", title:"title", subtitle:"sub", entity:"elf_ent",
+  mischief:"mischief", mischief_trigger:"mtrig", show_ticker:"ticker", atmosphere:"atmo", eve_checklist:"eve"
 };
 const ED_HKEY = {
   date:"date", target:"target", eta:"eta", time_zone:"tz", date_format:"df",
-  home_button_path:"hb", store:"store", log_entity:"log", pin:"pin", lock_after:"lock", letter_store:"lstore", entity:"elf_ent"
+  home_button_path:"hb", store:"store", log_entity:"log", pin:"pin", lock_after:"lock", letter_store:"lstore", entity:"elf_ent",
+  mischief:"mischief", mischief_trigger:"mtrig", eve_checklist:"eve"
 };
 const edOf = c => ED_T[langOf(c && typeof c==="object" ? c : null)] || ED_T.en;
 const edHOf = c => ED_H[langOf(c && typeof c==="object" ? c : null)] || ED_H.en;
@@ -978,19 +1310,59 @@ function dataToBlobUrl(uri){
 }
 
 /* ---------- global snow layer (shared, ref-counted) ---------- */
-const Snow = { n:0, cv:null, raf:null, flakes:[],
-  start(){ if(this.n++>0) return; const cv=this.cv=document.createElement("canvas");
+const Snow = { n:0, cv:null, raf:null, flakes:[], burstFlakes:[], intensity:1, burstUntil:0, tempBurst:false,
+  _mkFlake(w,h,burst){ return {x:Math.random()*w,y:burst?-Math.random()*h*0.35:Math.random()*h,r:Math.random()*(burst?3.2:2.6)+(burst?1.1:0.8),s:Math.random()*(burst?2.4:0.7)+(burst?1.4:0.3),w:Math.random()*6.28,vx:burst?(Math.random()-0.5)*1.4:0}; },
+  _baseCount(){ return Math.min(150, Math.round((innerWidth*innerHeight/14000)*this.intensity)); },
+  _ensureCanvas(){
+    if(this.cv) return;
+    const cv=this.cv=document.createElement("canvas");
     Object.assign(cv.style,{position:"fixed",inset:"0",width:"100vw",height:"100vh",pointerEvents:"none",zIndex:"5",opacity:".85"}); cv.setAttribute("aria-hidden","true");
     document.body.appendChild(cv); const ctx=cv.getContext("2d");
     const resize=()=>{cv.width=innerWidth;cv.height=innerHeight}; resize(); this._r=resize; addEventListener("resize",resize);
-    const N = Math.min(90, Math.round(innerWidth*innerHeight/14000));
-    this.flakes=Array.from({length:N},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*2.6+0.8,s:Math.random()*0.7+0.3,w:Math.random()*6.28}));
-    const tick=()=>{ ctx.clearRect(0,0,cv.width,cv.height); ctx.fillStyle="rgba(255,255,255,.9)";
-      for(const f of this.flakes){ f.y+=f.s*1.2; f.w+=0.01; f.x+=Math.sin(f.w)*0.4;
-        if(f.y>cv.height+5){f.y=-5;f.x=Math.random()*cv.width}
-        ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,6.283); ctx.fill(); }
-      this.raf=requestAnimationFrame(tick); }; tick(); },
-  stop(){ if(--this.n>0) return; this.n=0; cancelAnimationFrame(this.raf); removeEventListener("resize",this._r); this.cv&&this.cv.remove(); this.cv=null; }
+    this.flakes=this.n>0?Array.from({length:this._baseCount()},()=>this._mkFlake(cv.width,cv.height,false)):[];
+    const tick=()=>{
+      const now=Date.now();
+      if(this.tempBurst && now>this.burstUntil && this.n===0){
+        this.tempBurst=false; this.burstFlakes=[];
+        cancelAnimationFrame(this.raf); this.raf=null; removeEventListener("resize",this._r); this.cv&&this.cv.remove(); this.cv=null; return;
+      }
+      ctx.clearRect(0,0,cv.width,cv.height); ctx.fillStyle="rgba(255,255,255,.9)";
+      if(this.n>0){
+        for(const f of this.flakes){ f.y+=f.s*1.2; f.w+=0.01; f.x+=Math.sin(f.w)*0.4;
+          if(f.y>cv.height+5){f.y=-5;f.x=Math.random()*cv.width}
+          ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,6.283); ctx.fill(); }
+      }
+      if(this.burstFlakes.length){
+        const active=now<=this.burstUntil;
+        for(let i=this.burstFlakes.length-1;i>=0;i--){
+          const f=this.burstFlakes[i]; f.y+=f.s*1.35; f.w+=0.03; f.x+=Math.sin(f.w)*0.9+f.vx;
+          if(f.y>cv.height+6){ if(active){ f.y=-5; f.x=Math.random()*cv.width; } else { this.burstFlakes.splice(i,1); continue; } }
+          ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,6.283); ctx.fill();
+        }
+      }
+      this.raf=requestAnimationFrame(tick);
+    }; tick();
+  },
+  setIntensity(mult){
+    const m=Math.max(0.8,Math.min(1.8,Number(mult)||1));
+    if(Math.abs(m-this.intensity)<0.05) return;
+    this.intensity=m;
+    if(!this.cv || this.n<=0) return;
+    const want=this._baseCount();
+    while(this.flakes.length<want) this.flakes.push(this._mkFlake(this.cv.width,this.cv.height,false));
+    if(this.flakes.length>want) this.flakes.length=want;
+  },
+  flurry(ms=3500){
+    if(reducedMotion()) return;
+    this.burstUntil=Date.now()+Math.max(400,ms);
+    if(!this.cv){ this.tempBurst=true; this._ensureCanvas(); }
+    const w=this.cv?this.cv.width:innerWidth, h=this.cv?this.cv.height:innerHeight;
+    this.burstFlakes=Array.from({length:75},()=>this._mkFlake(w,h,true));
+  },
+  start(){ if(this.n++>0) return; this.tempBurst=false; this._ensureCanvas();
+    if(this.cv && !this.flakes.length){ this.flakes=Array.from({length:this._baseCount()},()=>this._mkFlake(this.cv.width,this.cv.height,false)); } },
+  stop(){ if(this.n<=0) return; if(--this.n>0) return; this.n=0; if(this.burstFlakes.length && Date.now()<=this.burstUntil){ this.tempBurst=true; return; }
+    this.tempBurst=false; cancelAnimationFrame(this.raf); this.raf=null; removeEventListener("resize",this._r); this.cv&&this.cv.remove(); this.cv=null; this.flakes=[]; }
 };
 
 /* ---------- HERO / COUNTDOWN ---------- */
@@ -1012,14 +1384,18 @@ class NordpolHero extends HTMLElement {
           {name:"until", selector:{text:{}}}
         ]},
         {name:"time_zone", selector:{text:{}}},
-        {name:"snow", default:true, selector:{boolean:{}}}
+        {type:"grid", schema:[
+          {name:"snow", default:true, selector:{boolean:{}}},
+          {name:"show_ticker", default:true, selector:{boolean:{}}}
+        ]},
+        {name:"atmosphere", default:true, selector:{boolean:{}}}
       ],
       assertConfig(c){ assertObj(c); },
       computeLabel: mkLabel(),
       computeHelper: mkHelper()
     };
   }
-  setConfig(c){ this._t=T(c); const tr=TRaw(c); this._c = Object.assign({title:tr.hero_title, subtitle:tr.hero_sub, snow:true}, c||{}); this._build(); this._applySnow(); }
+  setConfig(c){ this._t=T(c); const tr=TRaw(c); this._tr=tr; this._c = Object.assign({title:tr.hero_title, subtitle:tr.hero_sub, snow:true, show_ticker:true, atmosphere:true}, c||{}); this._prankCountdown=null; this._build(); this._applySnow(); }
   /* the page-wide snow layer follows the config live (also when the editor changes it on a mounted card) */
   /* HA sets preview=true in the card editor; the picker is detected from the DOM. Neither starts the page-wide snow. */
   set preview(v){ this._preview=!!v; this._applySnow(); }
@@ -1029,24 +1405,59 @@ class NordpolHero extends HTMLElement {
   set hass(h){ const first=!this._hass; this._hass=h; if(first) this._tick(); }
   getCardSize(){ return 4; }
   getGridOptions(){ return {columns:"full", rows:"auto"}; }
+  triggerFlurry(){ Snow.flurry(3500); this.dispatchEvent(new CustomEvent("nordpol-sfx",{detail:{type:"flurry"},bubbles:true,composed:true})); }
+  applyCountdownPrank(elfName, onCaught){
+    const r=this.shadowRoot; if(!r) return false;
+    if(!this._built) this._tick();
+    const g=id=>r.getElementById(id);
+    if(!this._built || !g("d")) return false;
+    this._prankCountdown={elf:elfName, onCaught};
+    const cd=r.querySelector(".cd"); if(cd) cd.classList.add("elf-sabotage");
+    g("d").textContent="999"; if(g("h")) g("h").textContent="99"; if(g("m")) g("m").textContent="99"; if(g("s")) g("s").textContent="99";
+    const sl=g("sl");
+    if(sl){ sl.textContent=F(this._tr.prank_countdown,{elf:elfName}); sl.classList.add("elf-prank-sl"); }
+    return true;
+  }
+  clearCountdownPrank(){
+    if(!this._prankCountdown) return;
+    this._prankCountdown=null;
+    const r=this.shadowRoot; if(!r) return;
+    const cd=r.querySelector(".cd"); if(cd) cd.classList.remove("elf-sabotage");
+    const sl=r.getElementById("sl"); if(sl) sl.classList.remove("elf-prank-sl");
+    this._tick();
+  }
   _build(){
     const r = this.shadowRoot || this.attachShadow({mode:"open"}); r.innerHTML=""; this._built=false;
     css(r, BASE_CSS + `
     /* sizes follow the card's own width (container query units), not the screen width */
     .np{container-type:inline-size}
+    .aurora{display:none;position:absolute;top:7px;left:0;right:0;height:42px;pointer-events:none;opacity:.42;
+      background:linear-gradient(120deg,rgba(46,204,113,.22),rgba(74,195,255,.28),rgba(255,216,120,.16),rgba(46,204,113,.22));
+      background-size:200% 100%;filter:blur(10px);animation:aur 9s ease-in-out infinite alternate}
+    @keyframes aur{from{background-position:0% 50%}to{background-position:100% 50%}}
+    .np[data-dec="festive"] .aurora,.np[data-dec="eve"] .aurora{display:block}
+    .np[data-dec="warm"] .lights i,.np[data-dec="festive"] .lights i,.np[data-dec="eve"] .lights i{filter:brightness(1.18)}
+    .np[data-dec="eve"] .lights i{animation-duration:1.05s}
     .hero{padding:26px 16px 22px;text-align:center}
-    .t{font-family:${FONT_X};font-size:clamp(28px,11cqi,64px);font-weight:700;color:#ffd878;line-height:1.05;
+    .t{font-family:${FONT_X};font-size:clamp(28px,11cqi,64px);font-weight:700;color:#ffd878;line-height:1.05;cursor:pointer;
        text-shadow:0 0 18px rgba(255,205,90,.7),0 3px 0 #8d0f19,0 6px 18px rgba(0,0,0,.6)}
     .st{margin-top:4px;color:#d9f3e3;font-size:clamp(11px,3.6cqi,17px);letter-spacing:clamp(1px,.4cqi,2px);text-transform:uppercase;opacity:.9}
+    .tick{margin-top:8px;display:inline-flex;align-items:center;gap:6px;max-width:100%;box-sizing:border-box;padding:4px 10px;border-radius:999px;
+       background:rgba(255,255,255,.08);border:1px solid rgba(255,214,120,.28);color:#ffeab8;font-size:clamp(10.5px,1.05vw,13px);font-weight:600;
+       overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .tick[hidden]{display:none}
     .lbl{margin:18px 0 8px;font-size:clamp(14px,4.4cqi,20px);color:#fff;font-weight:600}
     .cd{display:flex;justify-content:center;gap:clamp(4px,2cqi,16px);flex-wrap:nowrap}
+    .cd.elf-sabotage .u{border-color:#ff5a64;box-shadow:inset 0 -3px 0 #ffd878,0 0 14px rgba(255,90,100,.55);animation:sab .35s ease-in-out infinite alternate}
+    @keyframes sab{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
     .u{flex:0 1 112px;min-width:0;box-sizing:border-box;padding:10px 4px 8px;border-radius:16px;text-align:center;
        background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04));border:1px solid rgba(255,214,120,.45);
        box-shadow:inset 0 -3px 0 rgba(214,32,47,.7),0 6px 16px rgba(0,0,0,.35)}
     .v{font-size:clamp(22px,9cqi,64px);font-weight:800;font-variant-numeric:tabular-nums;color:#fff;text-shadow:0 0 14px rgba(255,255,255,.45)}
     .k{font-size:clamp(8px,2.6cqi,13px);text-transform:uppercase;letter-spacing:clamp(.3px,.3cqi,1.5px);color:#ffd878;overflow-wrap:anywhere;line-height:1.2}
-    .sl{margin-top:16px;display:inline-flex;align-items:center;gap:10px;padding:8px clamp(10px,3cqi,18px);border-radius:999px;max-width:100%;box-sizing:border-box;
+    .sl{margin-top:16px;display:inline-flex;align-items:center;gap:10px;padding:8px clamp(10px,3cqi,18px);border-radius:999px;max-width:100%;box-sizing:border-box;cursor:pointer;
        background:rgba(14,110,58,.55);border:1px solid rgba(126,240,168,.55);font-size:clamp(13px,4.2cqi,22px);font-weight:700}
+    .sl.elf-prank-sl{background:rgba(179,18,31,.82);border-color:#ffd878;color:#fff8e7}
     .moons{letter-spacing:2px}
     .tree{position:absolute;bottom:-6px;font-size:clamp(40px,9cqi,76px);opacity:.9;filter:drop-shadow(0 0 10px rgba(255,220,120,.5))}
     @container (max-width: 560px){.tree{display:none}}
@@ -1062,6 +1473,7 @@ class NordpolHero extends HTMLElement {
     :host(.compact) .hero>div:first-child{min-width:0;flex:1 1 auto}
     :host(.compact) .t{font-size:clamp(26px,3vw,50px)}
     :host(.compact) .st{font-size:clamp(11px,1.15vw,15.5px);letter-spacing:1.1px;line-height:1.25}
+    :host(.compact) .tick{margin-top:6px;font-size:clamp(10.5px,1vw,12.5px)}
     :host(.compact) #body{display:flex;flex-direction:column;align-items:center;flex:0 1 auto;min-width:0;text-align:center}
     :host(.compact) .lbl{margin:0 0 6px;font-size:clamp(14px,1.55vw,20px)}
     :host(.compact) .cd{gap:clamp(6px,1vw,14px)}
@@ -1071,26 +1483,55 @@ class NordpolHero extends HTMLElement {
     :host(.compact) .sl{margin-top:8px;padding:6px 14px;font-size:clamp(13px,1.4vw,18.5px);line-height:1.2;text-align:center;max-width:100%;box-sizing:border-box}
     :host(.compact) .tree{display:none}
     @media (max-width: 600px){:host(.compact) .hero{flex-direction:column;text-align:center;gap:10px;padding:18px 14px 14px}
+      :host(.compact) .tick{white-space:normal;text-align:center}
       :host(.compact) #body{align-self:stretch} :host(.compact) .u{min-width:0;flex:0 1 98px} :host(.compact) .v{font-size:clamp(22px,9cqi,52px)} :host(.compact) .k{font-size:clamp(8px,2.6cqi,12px)}}
     .party{font-size:clamp(28px,6vw,52px);font-family:${FONT_X};color:#ffd878;margin-top:14px}
     `);
     const lights = Array.from({length:18},()=>"<i></i>").join("");
-    r.innerHTML += `<ha-card class="np"><div class="lights" aria-hidden="true">${lights}</div>
-      <div class="hero"><div><div class="t">${esc(this._c.title)}</div><div class="st">${esc(this._c.subtitle)}</div></div>
+    r.innerHTML += `<ha-card class="np"><div class="aurora" aria-hidden="true"></div><div class="lights" aria-hidden="true">${lights}</div>
+      <div class="hero"><div><div class="t" id="htitle" title="${esc(this._tr.flurry_tip)}">${esc(this._c.title)}</div><div class="st">${esc(this._c.subtitle)}</div><div class="tick" id="tick" hidden></div></div>
       <div id="body"></div></div><div class="tree tl" aria-hidden="true">🎄</div><div class="tree tr" aria-hidden="true">🎁</div></ha-card>`;
-    this._body = r.getElementById("body"); this._tick();
+    this._body = r.getElementById("body");
+    r.getElementById("htitle").addEventListener("click",()=>this.triggerFlurry());
+    r.getElementById("body").addEventListener("click",e=>{
+      const sl=e.target.closest("#sl"); if(!sl) return;
+      if(this._prankCountdown){ const fn=this._prankCountdown.onCaught; this.clearCountdownPrank(); fn&&fn(); return; }
+      this.triggerFlurry();
+    });
+    this._tick();
   }
   _tick(){
+    if(this._prankCountdown) return;
     const tz=this._c.time_zone||(this._hass&&this._hass.config&&this._hass.config.time_zone), nowMs=Date.now(), now=nowInTz(tz,new Date(nowMs));
-    const T=xmasTarget(now,this._c,tz), t=T.wall, L=this._t; let ms = T.ms - nowMs;
+    const T=xmasTarget(now,this._c,tz), t=T.wall, L=this._t, TR=this._tr; let ms = T.ms - nowMs;
+    const today = new Date(now.getFullYear(),now.getMonth(),now.getDate());
+    const xd = new Date(t.getFullYear(),t.getMonth(),t.getDate());
+    const nights = Math.round((xd - today)/86400000);   /* nights until the target date (0 on the day) */
+    const card=this.shadowRoot && this.shadowRoot.querySelector("ha-card");
+    if(card){
+      if(this._c.atmosphere!==false){
+        const dec = nights<=0 ? "eve" : nights<=7 ? "festive" : nights<=14 ? "warm" : "";
+        if(dec) card.setAttribute("data-dec", dec); else card.removeAttribute("data-dec");
+      } else card.removeAttribute("data-dec");
+    }
+    if(this._snow) Snow.setIntensity(nights<=3 ? 1.65 : nights<=10 ? 1.3 : 1.0);
+    const tickEl=this.shadowRoot && this.shadowRoot.getElementById("tick");
+    if(tickEl){
+      if(this._c.show_ticker===false){ tickEl.hidden=true; }
+      else {
+        const arr = nights===0 ? TR.ticker_eve : (nights>=1 && nights<=3) ? TR.ticker_final : (nights>=4 && nights<=8) ? TR.ticker_late : (nights>=9 && nights<=14) ? TR.ticker_mid : (nights>=15 && nights<=24) ? TR.ticker_early : TR.ticker_off;
+        const idx = (Array.isArray(arr) && arr.length) ? (reducedMotion() ? 0 : Math.floor(nowMs/12000)%arr.length) : 0;
+        const rawHome = (typeof this._c.home==="string" ? this._c.home : (this._c.home && this._c.home.name)) || (this._hass && this._hass.config && this._hass.config.location_name) || TR.sl_home;
+        const txt = (Array.isArray(arr) && arr[idx]) ? F(arr[idx], { home: rawHome }) : "";
+        tickEl.textContent = txt;
+        tickEl.hidden = !txt;
+      }
+    }
     if (ms <= 0) {
       this._body.innerHTML = `<div class="party">${L.party}</div><div class="lbl">${L.party_sub}</div>`; this._built=false;
       return;
     }
     const d=Math.floor(ms/86400000), h=Math.floor(ms/3600000)%24, m=Math.floor(ms/60000)%60, s=Math.floor(ms/1000)%60;
-    const today = new Date(now.getFullYear(),now.getMonth(),now.getDate());
-    const xd = new Date(t.getFullYear(),t.getMonth(),t.getDate());
-    const nights = Math.round((xd - today)/86400000);   /* nights until the target date (0 on the day) */
     const nightTxt = nights<=0 ? L.n_zero : nights===1 ? L.n_one : F(L.n_many,{n:nights});
     const moons = nights>0 && nights<=10 ? `<span class="moons" title="${F(L.n_title,{n:nights})}">${"🌙".repeat(nights)}</span>` : nights<=0 ? "" : "🌙";
     if(!this._built){
@@ -1099,7 +1540,7 @@ class NordpolHero extends HTMLElement {
         <div class="u"><div class="v" id="h"></div><div class="k">${L.u_h}</div></div>
         <div class="u"><div class="v" id="m"></div><div class="k">${L.u_m}</div></div>
         <div class="u"><div class="v" id="s"></div><div class="k">${L.u_s}</div></div></div>
-        <div class="sl" id="sl"></div>`; this._built=true; }
+        <div class="sl" id="sl" title="${esc(TR.flurry_tip)}"></div>`; this._built=true; }
     const g=id=>this.shadowRoot.getElementById(id);
     g("d").textContent=d; g("h").textContent=pad(h); g("m").textContent=pad(m); g("s").textContent=pad(s);
     const al=`${d} ${L.u_d}, ${h} ${L.u_h}, ${m} ${L.u_m}`; const cdEl=this.shadowRoot.querySelector(".cd"); if(cdEl && cdEl.getAttribute("aria-label")!==al) cdEl.setAttribute("aria-label",al);
@@ -1161,6 +1602,7 @@ class NordpolCams extends HTMLElement {
   getCardSize(){ return 6; }
   getGridOptions(){ return {columns:"full", rows:"auto"}; }
   _build(){
+    this.clearCamPrank();
     this._clearLetter(true);
     clearTimeout(this._blipT); this._blipT=null;
     const r = this.shadowRoot || this.attachShadow({mode:"open"}); r.innerHTML="";
@@ -1267,6 +1709,18 @@ class NordpolCams extends HTMLElement {
     .np.min .tile[data-kind=file] video{object-fit:cover;filter:none}
     .np.min .tile[data-kind=file] .scan{display:none}
     .tile[data-kind=file]{border-color:#2a3550}
+    .tile.elf-flipped video{transform:rotate(180deg);transition:transform .4s ease}
+    .elf-splat{position:absolute;inset:0;z-index:6;appearance:none;border:0;background:radial-gradient(circle at 50% 48%,rgba(255,255,255,.94) 0 30%,rgba(235,246,255,.86) 32% 48%,rgba(210,235,255,.45) 52% 66%,transparent 72%);
+      cursor:pointer;padding:0;display:grid;place-items:center;transition:opacity .2s ease,transform .2s ease}
+    .elf-splat svg{width:76%;height:76%;filter:drop-shadow(0 4px 12px rgba(0,0,0,.45))}
+    .elf-tape{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-5deg);z-index:6;appearance:none;border:2px solid #ffd878;border-radius:10px;
+      padding:6px 12px;background:repeating-linear-gradient(135deg,#d6202f 0 10px,#a50e1c 10px 20px);color:#fff8e7;font:800 clamp(10px,2.8cqi,13px) system-ui,sans-serif;
+      box-shadow:0 6px 18px rgba(0,0,0,.75);cursor:pointer;max-width:88%;text-align:center}
+    .elf-peek-wrap{position:absolute;inset:0;z-index:6;appearance:none;border:0;background:transparent;padding:0;cursor:pointer;overflow:hidden}
+    .elf-peek-wrap video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:none}
+    .elf-fog{position:absolute;inset:0;background:radial-gradient(ellipse 68% 58% at 50% 56%,rgba(232,244,255,.68),rgba(200,224,248,.22) 56%,transparent 78%);backdrop-filter:blur(2px);pointer-events:none}
+    .elf-peek-svg{position:absolute;left:50%;bottom:-6%;width:48%;max-width:190px;transform:translateX(-50%);animation:peekup .55s cubic-bezier(.2,1.2,.4,1) both;pointer-events:none;filter:drop-shadow(0 6px 14px rgba(0,0,0,.7))}
+    @keyframes peekup{from{transform:translate(-50%,85%)}to{transform:translate(-50%,0)}}
     .foot{margin-top:6px;font-size:clamp(11.5px,1vw,14px);color:#cfe8d8;opacity:.88;text-align:center}
     `);
     const cams = this._c.cams || []; const L=this._t; const isCyc=this._isCycle();
@@ -1511,7 +1965,73 @@ class NordpolCams extends HTMLElement {
       .then(()=>true)
       .catch(err=>{ console.warn("nordpol-card: failed to save letter to", st, err); return false; });
   }
+  isLetterActive(){ return Boolean(this._ltr); }
+  clearCamPrank(){
+    const sr=this.shadowRoot; if(!sr) return;
+    this._camPrank=null;
+    sr.querySelectorAll(".tile.elf-flipped").forEach(t=>t.classList.remove("elf-flipped"));
+    sr.querySelectorAll(".elf-splat,.elf-tape,.elf-peek-wrap").forEach(n=>n.remove());
+  }
+  applyCamPrank(kind, elfName, onCaught){
+    this.clearCamPrank();
+    const sr=this.shadowRoot; if(!sr) return null;
+    const tile=this._isCycle()?sr.querySelector(".cycstage"):(()=>{ const ts=[...sr.querySelectorAll(".tile[data-i]")]; return ts.length?ts[Math.random()*ts.length|0]:null; })();
+    if(!tile) return null;
+    const labEl=tile.querySelector(".lab");
+    const camLabel=(labEl && labEl.textContent.trim()) || "CAM";
+    this._camPrank={kind, elf:elfName, tile, onCaught};
+    const finish=()=>{ this.clearCamPrank(); onCaught&&onCaught(); };
+    if(kind==="snowball"){
+      const b=document.createElement("button"); b.type="button"; b.className="elf-splat"; b.dataset.wipes="3";
+      b.setAttribute("aria-label", F(this._tr.prank_snowball,{elf:elfName,cam:camLabel}));
+      b.innerHTML=`<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 12c14 0 26 9 32 20 10 4 17 14 16 25 4 11-1 24-11 31-5 12-18 19-31 17-12 5-27 1-35-9-11-5-17-17-15-29-5-11 0-25 11-31 5-13 18-24 33-24z" fill="#f5fbff" stroke="#cfe8ff" stroke-width="3"/><circle cx="38" cy="42" r="6" fill="#d9ecff"/><circle cx="82" cy="70" r="7" fill="#d9ecff"/><circle cx="64" cy="28" r="4" fill="#d9ecff"/></svg>`;
+      b.addEventListener("click",e=>{
+        e.stopPropagation();
+        let w=Math.max(0,(+b.dataset.wipes||1)-1); b.dataset.wipes=String(w);
+        this.dispatchEvent(new CustomEvent("nordpol-sfx",{detail:{type:"tap"},bubbles:true,composed:true}));
+        if(w<=0){ finish(); return; }
+        b.style.opacity=String(0.32*w); b.style.transform=`scale(${0.7+0.1*w})`;
+      });
+      tile.appendChild(b);
+    } else if(kind==="flip_cam"){
+      tile.classList.add("elf-flipped");
+      const b=document.createElement("button"); b.type="button"; b.className="elf-tape";
+      b.textContent=F(this._tr.prank_flip,{elf:elfName,cam:camLabel});
+      b.addEventListener("click",e=>{ e.stopPropagation(); finish(); });
+      tile.appendChild(b);
+    } else if(kind==="cam_peek"){
+      const b=document.createElement("button"); b.type="button"; b.className="elf-peek-wrap";
+      b.setAttribute("aria-label", F(this._tr.prank_peek,{elf:elfName,cam:camLabel}));
+      const showSvg=()=>{
+        if(!b.isConnected || this._camPrank?.tile!==tile) return;
+        b.innerHTML=`<div class="elf-fog"></div><svg class="elf-peek-svg" viewBox="0 0 140 120" aria-hidden="true">
+          <path d="M35 120c2-24 16-38 35-38s33 14 35 38z" fill="#1c7a45"/>
+          <circle cx="70" cy="64" r="24" fill="#ffd9b3"/>
+          <path d="M44 52c4-24 20-44 26-44s22 20 26 44z" fill="#d6202f"/>
+          <circle cx="70" cy="10" r="7" fill="#fff8e7"/>
+          <ellipse cx="70" cy="52" rx="28" ry="6" fill="#fff8e7"/>
+          <circle cx="62" cy="64" r="3" fill="#222"/><circle cx="78" cy="64" r="3" fill="#222"/>
+          <path d="M62 74q8 7 16 0" fill="none" stroke="#9c1020" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="52" cy="70" r="4" fill="#ff9aa2" opacity=".6"/><circle cx="88" cy="70" r="4" fill="#ff9aa2" opacity=".6"/>
+        </svg>`;
+      };
+      const clipUrl=this._c.elf_peek_clip || "";
+      b.addEventListener("click",e=>{ e.stopPropagation(); finish(); });
+      tile.appendChild(b);
+      if(clipUrl && !reducedMotion()){
+        const v=document.createElement("video"); v.muted=true; v.defaultMuted=true; v.playsInline=true; v.loop=true; v.autoplay=true;
+        v.addEventListener("error",showSvg,{once:true});
+        v.src=clipUrl;
+        b.appendChild(v);
+        const p=v.play&&v.play(); p&&p.catch&&p.catch(showSvg);
+      } else {
+        showSvg();
+      }
+    }
+    return { camLabel };
+  }
   _clearLetter(skipResume){
+    this.clearCamPrank();
     if(this._ltr){ this._ltr.timers.forEach(id=>clearTimeout(id)); this._ltr=null; }
     const sr=this.shadowRoot; if(!sr) return;
     sr.querySelectorAll(".tile.mail-hi").forEach(t=>t.classList.remove("mail-hi"));
@@ -1718,6 +2238,7 @@ class NordpolCams extends HTMLElement {
   disconnectedCallback(){
     clearInterval(this._iv); clearInterval(this._nv); clearInterval(this._gv); clearInterval(this._pv);
     clearTimeout(this._blipT); this._blipT=null;
+    this.clearCamPrank();
     this._clearLetter(true);
     if(this._ltrModal){ this._ltrModal.remove(); this._ltrModal=null; }
   }
@@ -1845,6 +2366,8 @@ class NordpolNice extends HTMLElement {
     if(!this._hass) return; const t=this._t; const r=this.shadowRoot||this.attachShadow({mode:"open"});
     if(!this._built){ r.innerHTML=""; css(r, BASE_CSS+`
       .kid{display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:center;padding:10px 0;border-bottom:1px dashed rgba(255,214,120,.25)}
+      .kid.elf-fake{cursor:pointer;padding:10px 8px;margin-bottom:4px;border-radius:12px;background:linear-gradient(135deg,rgba(255,216,120,.2),rgba(214,32,47,.16));border:1.5px dashed #ffd878}
+      .kid.elf-fake .elf-tag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:#d6202f;color:#fff8e7;font-size:11px;font-weight:800}
       .kid:last-of-type{border-bottom:none}
       .av{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;overflow:hidden;
           background:radial-gradient(circle at 30% 30%,#ffefc2,#e3a63a);box-shadow:0 0 0 3px #b3121f,0 4px 10px rgba(0,0,0,.4)}
@@ -1982,7 +2505,32 @@ class NordpolNice extends HTMLElement {
         <div class="bar"><div class="fill" style="width:${k.score}%;--bw:${k.score>0?10000/k.score:100}%"></div><div class="star" style="left:${Math.max(4,Math.min(96,k.score))}%">⭐</div>${this._c.show_percent?`<div class="pct">${k.score}%</div>`:""}</div>
         <div class="pb"><button class="plus" data-d="5">+5 ⭐</button><button class="plus" data-d="1">+1</button><button class="minus" data-d="-1">−1</button><button class="minus" data-d="-5">−5 🪨</button></div>
       </div></div>`; }).join("");
-    this._renderEdit(!!this._pendingEdit); this._pendingEdit=false; this._renderLog();
+    this._renderEdit(!!this._pendingEdit); this._pendingEdit=false; this._renderLog(); this._renderFakeNice();
+  }
+  hasStore(){ return Boolean(this._store()); }
+  isBusy(){ const d=this.shadowRoot&&this.shadowRoot.getElementById("pindlg"); return Boolean(this._parent||this._edit||(d&&d.classList.contains("on"))); }
+  applyFakeNice(elfName, onCaught){
+    this._fakeNice={elf:elfName, onCaught};
+    this._renderFakeNice();
+  }
+  clearFakeNice(){
+    if(!this._fakeNice) return;
+    this._fakeNice=null;
+    const kidsEl=this.shadowRoot&&this.shadowRoot.getElementById("kids");
+    if(kidsEl) kidsEl.querySelectorAll(".elf-fake").forEach(n=>n.remove());
+  }
+  _renderFakeNice(){
+    const kidsEl=this.shadowRoot&&this.shadowRoot.getElementById("kids"); if(!kidsEl) return;
+    kidsEl.querySelectorAll(".elf-fake").forEach(n=>n.remove());
+    if(!this._fakeNice) return;
+    const {elf, onCaught}=this._fakeNice, t=this._t;
+    const row=document.createElement("div"); row.className="kid elf-fake"; row.setAttribute("role","button"); row.tabIndex=0;
+    row.innerHTML=`<div class="av">🧝</div><div><div class="nm">${esc(elf)}<span style="color:#ffd878">${t.prank_nice_lvl}<span class="elf-tag">${t.prank_nice_tap}</span></span></div>
+      <div class="bar"><div class="fill" style="width:100%;--bw:100%"></div><div class="star" style="left:96%">⭐</div>${this._c.show_percent?`<div class="pct">100%</div>`:""}</div></div>`;
+    const catchIt=()=>{ if(!this._fakeNice) return; const fn=onCaught; this.clearFakeNice(); fn&&fn(); };
+    row.addEventListener("click",catchIt);
+    keyAct(row, this._tr.prank_nice_tap, catchIt);
+    kidsEl.prepend(row);
   }
   _lockAfter(){ const n=Number(this._c&&this._c.lock_after); return Number.isFinite(n)&&n>0?Math.max(1,Math.min(3600,Math.round(n))):120; }
   _lockLabel(L){ const s=this._lockAfter(); return s%60===0?`${s/60} ${L.u_m}`:`${s} ${L.u_s}`; }
@@ -2212,14 +2760,17 @@ class NordpolSleigh extends HTMLElement {
           {name:"eta", default:"23:59", selector:{text:{}}},
           {name:"date", selector:{text:{}}}
         ]},
-        {name:"time_zone", selector:{text:{}}}
+        {type:"grid", schema:[
+          {name:"time_zone", selector:{text:{}}},
+          {name:"eve_checklist", default:"auto", selector:{select:{mode:"dropdown", options:EVE_OPTS}}}
+        ]}
       ],
       assertConfig(c){ assertObj(c); },
       computeLabel: mkLabel(),
       computeHelper: mkHelper()
     };
   }
-  setConfig(c){ this._c=Object.assign({eta:"23:59"}, c||{}); this._t=T(this._c); this._tr=TRaw(this._c); this._demo=false; this._route=null; this._build(); }
+  setConfig(c){ this._c=Object.assign({eta:"23:59"}, c||{}); this._t=T(this._c); this._tr=TRaw(this._c); this._demo=false; this._route=null; this._eveKey=null; this._build(); }
   set hass(h){ const first=!this._hass; this._hass=h; if(first){ this._makeRoute(); this._drawBase(); this._tick(); } }
   getCardSize(){ return 6; }
   getGridOptions(){ return {columns:"full", rows:"auto"}; }
@@ -2261,6 +2812,16 @@ class NordpolSleigh extends HTMLElement {
         background:rgba(255,255,255,.1);border:1px solid rgba(255,214,120,.45);max-width:100%;box-sizing:border-box;transition:background .15s,border-color .15s}
       .demobtn:hover{background:rgba(255,255,255,.18);border-color:#ffd878}
       .demobtn.on{background:linear-gradient(180deg,#d6202f,#8d0f19);border-color:#ffd878}
+      .evechk{margin-top:10px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,214,120,.38);box-sizing:border-box;max-width:100%}
+      .evechk[hidden]{display:none}
+      .eve-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;font:700 clamp(12px,1.2vw,14.5px) system-ui,sans-serif;color:#ffd878;margin-bottom:6px;flex-wrap:wrap}
+      .eve-done{font-size:11.5px;padding:2px 8px;border-radius:999px;background:rgba(14,110,58,.65);border:1px solid rgba(126,240,168,.5);color:#7ef0a8}
+      .eve-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+      @media (max-width: 480px){.eve-list{grid-template-columns:minmax(0,1fr)}}
+      .eve-item{appearance:none;display:flex;align-items:center;gap:6px;width:100%;box-sizing:border-box;padding:6px 8px;border-radius:10px;border:1px solid rgba(255,214,120,.3);
+        background:rgba(0,0,0,.22);color:#fff8e7;font:600 clamp(11px,1.05vw,13px)/1.25 system-ui,sans-serif;text-align:left;cursor:pointer;overflow-wrap:anywhere}
+      .eve-item:hover{border-color:#ffd878;background:rgba(255,255,255,.1)}
+      .eve-item.done{background:rgba(14,110,58,.48);border-color:rgba(126,240,168,.55);color:#cfe8d8;text-decoration:line-through}
       #info{display:flex;flex-direction:column;flex:1}
       :host(.tab){display:block;height:100%}
       :host(.tab) .np{height:100%;display:flex;flex-direction:column;box-sizing:border-box}
@@ -2278,6 +2839,7 @@ class NordpolSleigh extends HTMLElement {
     `);
     r.innerHTML+=`<ha-card class="np"><div class="hd" id="hd">${this._c.title?esc(this._c.title):t.sl_title}<small id="mode">${t.sl_radar}</small></div><div class="bd">
       <div class="map"><svg id="svg" viewBox="0 0 360 180" preserveAspectRatio="none"></svg></div><div id="info"></div>
+      <div class="evechk" id="evechk" hidden></div>
       <div class="demobar"><button type="button" class="demobtn" id="demobtn">${t.sl_btn_demo}</button></div></div></ha-card>`;
     const demo=()=>{ this._demo=!this._demo; this._demoStart=Date.now(); this._tick(); };
     longPress(r.getElementById("hd"),900,demo); keyAct(r.getElementById("hd"), null, demo);
@@ -2317,6 +2879,38 @@ class NordpolSleigh extends HTMLElement {
   }
   _demoMin(el){ const R=this._route, a=R[0].t-15, b=this._homeT-30, c=this._homeT+20, d=R[R.length-1].t+10;
     if(el<30) return a+(b-a)*el/30; if(el<45) return b+(c-b)*(el-30)/15; return c+(d-c)*(el-45)/15; }
+  _eveStorageKey(now){ return "nordpol-eve-chk-"+eventYear(this._wall(now),this._c); }
+  _readEveState(key){ try{ const arr=JSON.parse(localStorage.getItem(key)||"[]"); return Array.isArray(arr)?arr.map(Boolean):[]; }catch(e){ return []; } }
+  _writeEveState(key, arr){ try{ localStorage.setItem(key, JSON.stringify(arr)); }catch(e){} }
+  _renderEveChecklist(now, after){
+    const box=this.shadowRoot && this.shadowRoot.getElementById("evechk"); if(!box) return;
+    const mode=this._c.eve_checklist||"auto";
+    const w=this._wall(now), [mo,dd]=dateMD(this._c);
+    const today=new Date(w.getFullYear(),w.getMonth(),w.getDate());
+    const target=new Date(eventYear(w,this._c),mo,dd);
+    const nights=Math.round((target-today)/86400000);
+    const show = mode==="on" || (mode==="auto" && !after && (nights<=2 || !!this._demo));
+    if(!show){
+      if(this._eveKey!=="hidden"){ this._eveKey="hidden"; box.hidden=true; box.innerHTML=""; }
+      return;
+    }
+    const sk=this._eveStorageKey(now);
+    const items=this._t.eve_items||[];
+    const state=this._readEveState(sk);
+    const key=sk+"|"+items.map((_,i)=>state[i]?1:0).join("");
+    if(this._eveKey===key && !box.hidden) return;
+    this._eveKey=key;
+    const allDone=items.length>0 && items.every((_,i)=>state[i]);
+    box.hidden=false;
+    box.innerHTML=`<div class="eve-hd"><span>${this._t.eve_title}</span>${allDone?`<span class="eve-done">${this._t.eve_ready}</span>`:""}</div>
+      <div class="eve-list">${items.map((lbl,i)=>`<button type="button" class="eve-item${state[i]?" done":""}" data-ei="${i}" aria-pressed="${state[i]?"true":"false"}"><span>${state[i]?"✅":"⬜"}</span><span>${lbl}</span></button>`).join("")}</div>`;
+    box.querySelectorAll(".eve-item").forEach(btn=>btn.addEventListener("click",()=>{
+      const idx=+btn.dataset.ei; const cur=this._readEveState(sk); cur[idx]=!cur[idx];
+      this._writeEveState(sk,cur); this._eveKey=null;
+      if(cur[idx]) this.dispatchEvent(new CustomEvent("nordpol-sfx",{detail:{type:"star"},bubbles:true,composed:true}));
+      this._renderEveChecklist(new Date(), false);
+    }));
+  }
   _tick(){
     if(!this._route) return; const t=this._t, R=this._route; const now=new Date(); let min;
     const real=(now-this._base(now))/60000;
@@ -2324,6 +2918,8 @@ class NordpolSleigh extends HTMLElement {
     else if(real>=Math.min(-this._homeOff*60,R[0].t-120) && real<=R[R.length-1].t+30) min=real;
     const sr=this.shadowRoot, info=sr.getElementById("info"), mode=sr.getElementById("mode"), sl=sr.getElementById("sl"); if(!sl) return;
     const db=sr.getElementById("demobtn"); if(db){ db.textContent=this._demo?this._tr.sl_btn_stop:this._tr.sl_btn_demo; db.classList.toggle("on",!!this._demo); db.setAttribute("aria-pressed",this._demo?"true":"false"); }
+    const afterAll = min===undefined && real>R[R.length-1].t+30;
+    this._renderEveChecklist(now, afterAll);
     if(min===undefined){
       mode.textContent=this._tr.sl_status;
       const tz=this._c.time_zone||(this._hass&&this._hass.config&&this._hass.config.time_zone);
@@ -2363,8 +2959,24 @@ class NordpolSleigh extends HTMLElement {
 class NordpolBoard extends HTMLElement {
   static getConfigElement(){ return document.createElement("nordpol-board-card-editor"); }
   static getStubConfig(hass, entities){ return {default_tab:"sleigh",cams:{cams:[{label:"CAM 01 – REINDEER PADDOCK"},{label:"CAM 02 – TOY WORKSHOP"},{label:"CAM 03 – MAILROOM"},{label:"CAM 04 – BAKERY"}]},sleigh:{eta:"23:59"},nice:hasDefaultTodo(hass,entities)?{store:"todo.nordpol_nice_list"}:{},elf:{}}; }
-  setConfig(c){ this._c=c||{}; this._build(); this._checkVersion(); }
-  set hass(h){ this._hass=h; (this._kids||[]).forEach(k=>k.hass=h); }
+  setConfig(c){
+    const prevT=this._c&&this._c.mischief_trigger;
+    this._c=c||{};
+    if(prevT!==this._c.mischief_trigger){ this._trigSeen=false; this._lastTrig=null; }
+    this._build(); this._checkVersion(); this._scheduleMischief();
+  }
+  set hass(h){
+    this._hass=h; (this._kids||[]).forEach(k=>k.hass=h);
+    const trig=this._c&&this._c.mischief_trigger;
+    if(trig && h && h.states){
+      const st=h.states[trig]?String(h.states[trig].state||"").trim():"";
+      if(!this._trigSeen){ this._trigSeen=true; this._lastTrig=st; }
+      else if(st && !["unknown","unavailable"].includes(st.toLowerCase()) && st!==this._lastTrig){
+        this._lastTrig=st;
+        if(!this._preview && !inPicker(this)) this.triggerPrank();
+      }
+    }
+  }
   /* If the dashboard config asks for a newer card (min_version) than the JS this browser has loaded, reload once so a
      long-running tablet picks up the new resource instead of running old code against new config. */
   _checkVersion(){ const need=this._c.min_version; if(!need) return; const cmp=(a,b)=>{ const x=String(a).split(".").map(Number), y=String(b).split(".").map(Number);
@@ -2374,20 +2986,29 @@ class NordpolBoard extends HTMLElement {
     bn.style.cssText="position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:50;background:#b3121f;color:#fff;font:700 16px system-ui;padding:10px 18px;border-radius:12px;border:2px solid #ffd878;cursor:pointer";
     bn.addEventListener("click",()=>location.reload()); r.appendChild(bn);
     if(n<2){ try{ sessionStorage.setItem(key,String(n+1)); }catch(e){} setTimeout(()=>location.reload(),4000); } }
-  set preview(v){ this._preview=!!v; (this._kids||[]).forEach(k=>{ k.preview=this._preview; }); }
+  set preview(v){ this._preview=!!v; (this._kids||[]).forEach(k=>{ k.preview=this._preview; }); this._scheduleMischief(); }
   get preview(){ return !!this._preview; }
   getCardSize(){ return 12; }
   getGridOptions(){ return {columns:"full", rows:"auto"}; }
-  _mk(tag,cfg,cls){ const e=document.createElement(tag); const base={}; for(const k of ["language","strings","date","target","time_zone"]) if(this._c[k]) base[k]=this._c[k]; e.setConfig(Object.assign(base,cfg||{})); if(cls) cls.split(" ").forEach(x=>e.classList.add(x)); if(this._hass) e.hass=this._hass; if(this._preview) e.preview=true; this._kids.push(e); return e; }
+  triggerFlurry(){ this._heroEl && this._heroEl.triggerFlurry(); }
+  _mk(tag,cfg,cls){ const e=document.createElement(tag); const base={}; for(const k of ["language","strings","date","target","time_zone"]) if(this._c[k]) base[k]=this._c[k];
+    if(tag==="nordpol-hero-card" && !(cfg&&cfg.home) && this._c.sleigh && this._c.sleigh.home){
+      const sh=this._c.sleigh.home; base.home=typeof sh==="string"?sh:(sh.name||"");
+    }
+    e.setConfig(Object.assign(base,cfg||{})); if(cls) cls.split(" ").forEach(x=>e.classList.add(x)); if(this._hass) e.hass=this._hass; if(this._preview) e.preview=true; this._kids.push(e); return e; }
   _build(){
+    this.clearPrank(false);
+    clearTimeout(this._mischiefT); this._mischiefT=null;
+    clearTimeout(this._toastT); this._toastT=null;
     const r=this.shadowRoot||this.attachShadow({mode:"open"}); r.innerHTML=""; this._kids=[];
     css(r, `
     :host{display:block}
-    .board{box-sizing:border-box;padding:12px;display:grid;gap:12px;
+    .board{position:relative;overflow-x:hidden;box-sizing:border-box;padding:12px;display:grid;gap:12px;
       grid-template-columns:minmax(0,1.6fr) minmax(330px,1fr);grid-template-rows:auto minmax(0,1fr);
       grid-template-areas:"hero side" "cams side";
       height:calc(100dvh - var(--header-height,56px) - env(safe-area-inset-top,0px));min-height:560px}
-    .hero{grid-area:hero;min-width:0}.cams{grid-area:cams;min-height:0;min-width:0}
+    .hero{grid-area:hero;min-width:0}.cams{grid-area:cams;min-height:0;min-width:0;transition:transform .4s ease}
+    .cams.elf-tilted{transform:rotate(-1.5deg)}
     .side{grid-area:side;min-height:0;min-width:0;display:flex;flex-direction:column;gap:8px}
     .tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:6px}
     .tabs button{font:800 clamp(12px,1.35vw,17px) system-ui,sans-serif;min-height:50px;border-radius:14px;cursor:pointer;color:#fff8e7;
@@ -2398,33 +3019,170 @@ class NordpolBoard extends HTMLElement {
     .pane{flex:1;min-height:0;overflow:auto;border-radius:22px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
     .pane::-webkit-scrollbar{display:none}
     .pane > *{display:none}.pane > .show{display:block;height:100%}
+    .elf-layer{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:30}
+    .elf-peeker{position:absolute;left:14px;bottom:14px;display:flex;align-items:flex-end;gap:8px;max-width:min(420px,calc(100% - 28px));pointer-events:auto;animation:elfin .4s cubic-bezier(.2,1.25,.4,1) both}
+    @keyframes elfin{from{transform:translateY(32px);opacity:0}to{transform:translateY(0);opacity:1}}
+    .elf-avatar{appearance:none;border:0;background:transparent;padding:0;cursor:pointer;width:62px;height:62px;flex-shrink:0;filter:drop-shadow(0 6px 12px rgba(0,0,0,.65))}
+    .elf-bubble{background:linear-gradient(180deg,#fff7e2,#f3dfb2);color:#3b2207;border:2px solid #d6202f;border-radius:16px;padding:9px 12px;
+      box-shadow:0 10px 26px rgba(0,0,0,.6);font:700 13px/1.35 system-ui,sans-serif;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .elf-shoo{appearance:none;border:0;border-radius:999px;padding:4px 10px;background:#b3121f;color:#fff8e7;font:800 12px system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+    .elf-shoo:hover{background:#d6202f}
+    .elf-stk{position:absolute;pointer-events:auto;appearance:none;border:2px solid #ffd878;border-radius:999px;padding:6px 12px;max-width:46%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+      background:linear-gradient(135deg,#d6202f,#8d0f19);color:#fff8e7;font:800 13px system-ui,sans-serif;cursor:pointer;
+      box-shadow:0 6px 16px rgba(0,0,0,.65);transition:transform .15s ease}
+    .elf-stk:hover{transform:scale(1.1)}
+    .elf-toast{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:35;padding:8px 14px;border-radius:999px;
+      background:rgba(14,110,58,.94);border:1.5px solid #ffd878;color:#fff8e7;font:800 13.5px system-ui,sans-serif;box-shadow:0 8px 22px rgba(0,0,0,.6);pointer-events:none}
     @media (orientation: portrait), (max-width: 860px){
       .board{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;grid-template-areas:"hero" "cams" "side";height:auto;min-height:0}
       .cams{height:min(calc(56vw + 110px),720px)}
       .pane{overflow:visible}
+      .elf-peeker{position:fixed;left:12px;bottom:12px;z-index:40;max-width:calc(100vw - 116px)}
+      .elf-toast{position:fixed;bottom:18px;z-index:45;max-width:calc(100vw - 24px)}
     }`);
-    const b=document.createElement("div"); b.className="board"; r.appendChild(b);
+    const b=document.createElement("div"); b.className="board"; r.appendChild(b); this._boardEl=b;
     const hero=document.createElement("div"); hero.className="hero"; const cams=document.createElement("div"); cams.className="cams";
-    const side=document.createElement("div"); side.className="side"; b.append(hero,cams,side);
-    hero.appendChild(this._mk("nordpol-hero-card",this._c.hero,"compact"));
-    cams.appendChild(this._mk("nordpol-cam-card",this._c.cams,"fill"));
+    const side=document.createElement("div"); side.className="side"; b.append(hero,cams,side); this._camsWrap=cams;
+    this._heroEl=this._mk("nordpol-hero-card",this._c.hero,"compact"); hero.appendChild(this._heroEl);
+    this._camsEl=this._mk("nordpol-cam-card",this._c.cams,"fill"); cams.appendChild(this._camsEl);
     const L=T(this._c); const tabs=[["sleigh","🛷",L.tab_sleigh,"nordpol-sleigh-card"],["nice","⭐",L.tab_nice,"nordpol-nice-card"],["elf","🧝",L.tab_elf,"nordpol-elf-card"]];
     const bar=document.createElement("div"); bar.className="tabs"; bar.setAttribute("role","tablist"); const pane=document.createElement("div"); pane.className="pane";
     side.append(bar,pane);
     this._tabEls={}; this._btns={};
     for(const [k,ic,lbl,tag] of tabs){ const btn=document.createElement("button"); btn.innerHTML=`<span aria-hidden="true">${ic}</span>${lbl}`; btn.setAttribute("role","tab");
-      btn.addEventListener("click",()=>this._show(k,true)); bar.appendChild(btn); this._btns[k]=btn;
+      btn.addEventListener("click",()=>{ if(k==="elf" && Date.now()-(this._elfHeld||0)<600) return; this._show(k,true); }); bar.appendChild(btn); this._btns[k]=btn;
       const el=this._mk(tag,this._c[k],"tab"); pane.appendChild(el); this._tabEls[k]=el; }
+    longPress(this._btns.elf, 900, ()=>{ this._elfHeld=Date.now(); this.triggerPrank(); });
     /* Optional extra button, e.g. home_button: {label: "Home", icon: "🏠", path: "/lovelace/0"} */
     const hb=this._c.home_button;
     if(hb && hb.path){ const homeBtn=document.createElement("button"); homeBtn.innerHTML=`<span>${esc(hb.icon||"🏠")}</span>${esc(hb.label||"Home")}`;
       homeBtn.addEventListener("click",()=>{ history.pushState(null,"",hb.path); window.dispatchEvent(new CustomEvent("location-changed",{detail:{replace:false}})); });
       bar.appendChild(homeBtn); }
+    const elfLayer=document.createElement("div"); elfLayer.className="elf-layer"; elfLayer.id="elf-layer"; b.appendChild(elfLayer);
     this._show(this._c.default_tab||"sleigh");
   }
-  _show(k,user){ for(const t in this._tabEls){ this._tabEls[t].classList.toggle("show",t===k); this._btns[t].classList.toggle("on",t===k); this._btns[t].setAttribute("aria-selected",t===k?"true":"false"); }
+  _mischiefMode(){ const m=String((this._c&&this._c.mischief)||"normal").toLowerCase(); return ["off","rare","normal","cheeky"].includes(m)?m:"normal"; }
+  _scheduleMischief(initial){
+    clearTimeout(this._mischiefT); this._mischiefT=null;
+    const mode=this._mischiefMode();
+    if(!this.isConnected || mode==="off" || this._preview || inPicker(this) || reducedMotion()) return;
+    const ranges={rare:[18*60000,30*60000,6*60000,12*60000], normal:[7*60000,14*60000,3*60000,6*60000], cheeky:[2.5*60000,5*60000,60000,120000]};
+    const [lo,hi,ilo,ihi]=ranges[mode];
+    const now=nowInTz(this._c.time_zone||(this._hass&&this._hass.config&&this._hass.config.time_zone));
+    const mult=(now.getMonth()===11 && now.getDate()<=9)?1.25:1;
+    const base=initial?(ilo+Math.random()*(ihi-ilo)):(lo+Math.random()*(hi-lo));
+    this._mischiefT=setTimeout(()=>{
+      const n2=nowInTz(this._c.time_zone||(this._hass&&this._hass.config&&this._hass.config.time_zone));
+      const evePause=n2.getMonth()===11 && n2.getDate()===24 && n2.getHours()>=17;
+      const busy=document.hidden || evePause || this._prank || (this._camsEl&&this._camsEl.isLetterActive&&this._camsEl.isLetterActive()) || (this._tabEls&&this._tabEls.nice&&this._tabEls.nice.isBusy&&this._tabEls.nice.isBusy());
+      if(!busy) this.triggerPrank();
+      this._scheduleMischief(false);
+    }, Math.round(base*mult));
+  }
+  _todayElf(){
+    const tr=TRaw(this._c);
+    try{ if(this._tabEls&&this._tabEls.elf&&this._tabEls.elf._builtin) return this._tabEls.elf._builtin().split("|")[0]; }catch(e){}
+    return (tr.elves&&tr.elves[0]&&tr.elves[0][0])||"Elf";
+  }
+  triggerPrank(kind){
+    if(inPicker(this) || !this.shadowRoot) return null;
+    this.clearPrank(false);
+    const tr=TRaw(this._c), elf=this._todayElf();
+    const niceEl=this._tabEls&&this._tabEls.nice;
+    const niceBlocked=!niceEl || !niceEl.hasStore || !niceEl.hasStore() || (niceEl.isBusy && niceEl.isBusy());
+    const pool=["snowball","flip_cam","countdown","fake_nice","stickers","cam_peek"].filter(k=>k!==this._lastPrank && (!niceBlocked || k!=="fake_nice"));
+    let chosen=kind;
+    if(!chosen) chosen=pool[Math.random()*pool.length|0]||"stickers";
+    if(chosen==="fake_nice" && niceBlocked) chosen="stickers";
+    const layer=this.shadowRoot.getElementById("elf-layer"); if(!layer) return null;
+    let bubbleTxt="";
+    if(chosen==="countdown"){
+      const ok=this._heroEl&&this._heroEl.applyCountdownPrank(elf, ()=>this.clearPrank(true));
+      if(!ok){ chosen="stickers"; }
+      else {
+        bubbleTxt=F(tr.prank_countdown,{elf});
+        this._prankAutoT=setTimeout(()=>this.clearPrank(false), 10000);
+      }
+    }
+    this._lastPrank=chosen;
+    if(chosen==="snowball" || chosen==="flip_cam" || chosen==="cam_peek"){
+      const res=this._camsEl&&this._camsEl.applyCamPrank(chosen, elf, ()=>this.clearPrank(true));
+      const cam=(res&&res.camLabel)||"CAM";
+      bubbleTxt=F(chosen==="snowball"?tr.prank_snowball:chosen==="flip_cam"?tr.prank_flip:tr.prank_peek,{elf,cam});
+      this._prankAutoT=setTimeout(()=>this.clearPrank(false), 26000);
+    } else if(chosen==="fake_nice"){
+      this._prevTab=(this._activeTab && this._activeTab!=="nice")?this._activeTab:null;
+      this._show("nice", false);
+      niceEl.applyFakeNice(elf, ()=>this.clearPrank(true));
+      bubbleTxt=F(tr.prank_nice,{elf});
+      this._prankAutoT=setTimeout(()=>this.clearPrank(false), 22000);
+    } else if(chosen==="stickers"){
+      this._camsWrap&&this._camsWrap.classList.add("elf-tilted");
+      bubbleTxt=F(tr.prank_stickers,{elf});
+      const spots=[
+        {l:"10%",t:"22%",r:"-8deg",txt:"🍬"},
+        {l:"62%",t:"18%",r:"7deg",txt:"👣"},
+        {l:"14%",t:"66%",r:"5deg",txt:"🎄"},
+        {l:"46%",t:"62%",r:"-6deg",txt:"🧝 "+tr.prank_tag}
+      ];
+      let left=spots.length;
+      spots.forEach(sp=>{
+        const b=document.createElement("button"); b.type="button"; b.className="elf-stk";
+        b.textContent=sp.txt; b.style.left=sp.l; b.style.top=sp.t; b.style.transform=`rotate(${sp.r})`;
+        b.addEventListener("click",()=>{
+          this.dispatchEvent(new CustomEvent("nordpol-sfx",{detail:{type:"tap"},bubbles:true,composed:true}));
+          b.remove();
+          if(--left<=0) this.clearPrank(true);
+        });
+        layer.appendChild(b);
+      });
+      this._prankAutoT=setTimeout(()=>this.clearPrank(false), 25000);
+    }
+    this._prank={kind:chosen, elf};
+    const pk=document.createElement("div"); pk.className="elf-peeker";
+    const av=document.createElement("button"); av.type="button"; av.className="elf-avatar"; av.setAttribute("aria-label", tr.prank_shoo);
+    av.innerHTML=`<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="48" r="22" fill="#ffd9b3"/><path d="M18 40c4-22 18-36 22-36s18 14 22 36z" fill="#d6202f"/><circle cx="40" cy="6" r="5" fill="#fff8e7"/><ellipse cx="40" cy="40" rx="24" ry="5" fill="#fff8e7"/><circle cx="33" cy="49" r="2.6" fill="#222"/><circle cx="47" cy="49" r="2.6" fill="#222"/><path d="M33 57q7 6 14 0" fill="none" stroke="#9c1020" stroke-width="2.4" stroke-linecap="round"/></svg>`;
+    const bub=document.createElement("div"); bub.className="elf-bubble";
+    const msg=document.createElement("span"); msg.textContent=bubbleTxt;
+    const shoo=document.createElement("button"); shoo.type="button"; shoo.className="elf-shoo"; shoo.textContent=tr.prank_shoo;
+    av.addEventListener("click",()=>this.clearPrank(true));
+    shoo.addEventListener("click",()=>this.clearPrank(true));
+    bub.append(msg, shoo); pk.append(av, bub); layer.appendChild(pk);
+    this.dispatchEvent(new CustomEvent("nordpol-sfx",{detail:{type:"prank"},bubbles:true,composed:true}));
+    return chosen;
+  }
+  clearPrank(caught){
+    clearTimeout(this._prankAutoT); this._prankAutoT=null;
+    const prev=this._prank; this._prank=null;
+    this._camsEl&&this._camsEl.clearCamPrank&&this._camsEl.clearCamPrank();
+    this._heroEl&&this._heroEl.clearCountdownPrank&&this._heroEl.clearCountdownPrank();
+    this._tabEls&&this._tabEls.nice&&this._tabEls.nice.clearFakeNice&&this._tabEls.nice.clearFakeNice();
+    this._camsWrap&&this._camsWrap.classList.remove("elf-tilted");
+    const layer=this.shadowRoot&&this.shadowRoot.getElementById("elf-layer");
+    if(layer) layer.innerHTML="";
+    if(prev && prev.kind==="fake_nice" && this._prevTab){
+      const back=this._prevTab; this._prevTab=null; this._show(back, false);
+    }
+    if(caught && prev){
+      const d=new Date(); const k=`nordpol-caught-${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+      let n=0; try{ n=(+localStorage.getItem(k)||0)+1; localStorage.setItem(k,String(n)); }catch(e){ n=1; }
+      this.dispatchEvent(new CustomEvent("nordpol-sfx",{detail:{type:"poof"},bubbles:true,composed:true}));
+      if(this._boardEl){
+        this._boardEl.querySelectorAll(".elf-toast").forEach(x=>x.remove());
+        const tr=TRaw(this._c);
+        const toast=document.createElement("div"); toast.className="elf-toast";
+        toast.textContent=F(tr.prank_caught,{elf:prev.elf,n});
+        this._boardEl.appendChild(toast);
+        clearTimeout(this._toastT);
+        this._toastT=setTimeout(()=>toast.remove(), 2400);
+      }
+    }
+  }
+  connectedCallback(){ this._scheduleMischief(true); }
+  _show(k,user){ this._activeTab=k; if(user) this._prevTab=null;
+    for(const t in this._tabEls){ this._tabEls[t].classList.toggle("show",t===k); this._btns[t].classList.toggle("on",t===k); this._btns[t].setAttribute("aria-selected",t===k?"true":"false"); }
     clearTimeout(this._back); if(user && k!==(this._c.default_tab||"sleigh")) this._back=setTimeout(()=>this._show(this._c.default_tab||"sleigh"),(this._c.return_after_min||3)*60000); }
-  disconnectedCallback(){ clearTimeout(this._back); }
+  disconnectedCallback(){ clearTimeout(this._back); clearTimeout(this._mischiefT); clearTimeout(this._prankAutoT); clearTimeout(this._toastT); this.clearPrank(false); }
 }
 
 /* ---------- VISUAL CONFIG EDITOR (nordpol-board-card) ---------- */
@@ -2459,7 +3217,12 @@ class NordpolBoardEditor extends HTMLElement {
       home_button_path: (c.home_button&&c.home_button.path)||"",
       time_zone: c.time_zone||"",
       snow: !c.hero||c.hero.snow!==false,
-      show_percent: !!(c.nice&&c.nice.show_percent)
+      show_percent: !!(c.nice&&c.nice.show_percent),
+      mischief: c.mischief||"normal",
+      mischief_trigger: c.mischief_trigger||"",
+      eve_checklist: (c.sleigh&&c.sleigh.eve_checklist)||"auto",
+      show_ticker: !c.hero||c.hero.show_ticker!==false,
+      atmosphere: !c.hero||c.hero.atmosphere!==false
     };
   }
   _fromForm(v){
@@ -2481,6 +3244,11 @@ class NordpolBoardEditor extends HTMLElement {
     const hb=s("home_button_path"); if(hb) n.home_button=Object.assign({label:"Home",icon:"🏠"},n.home_button,{path:hb}); else delete n.home_button;
     const tz=s("time_zone"); if(tz) n.time_zone=tz; else delete n.time_zone;
     n.hero=Object.assign({},n.hero,{snow:v.snow!==false});
+    if(v.show_ticker===false) n.hero.show_ticker=false; else delete n.hero.show_ticker;
+    if(v.atmosphere===false) n.hero.atmosphere=false; else delete n.hero.atmosphere;
+    const ms=v.mischief; if(ms&&ms!=="normal") n.mischief=ms; else delete n.mischief;
+    const mt=s("mischief_trigger"); if(mt) n.mischief_trigger=mt; else delete n.mischief_trigger;
+    const ec=v.eve_checklist; if(ec&&ec!=="auto") n.sleigh=Object.assign({},n.sleigh,{eve_checklist:ec}); else if(n.sleigh) delete n.sleigh.eve_checklist;
     return n;
   }
   _render(){
@@ -2523,7 +3291,16 @@ class NordpolBoardEditor extends HTMLElement {
           {type:"grid", schema:[
             {name:"snow", default:true, selector:{boolean:{}}},
             {name:"show_percent", default:false, selector:{boolean:{}}}
-          ]}
+          ]},
+          {type:"grid", schema:[
+            {name:"mischief", default:"normal", selector:{select:{mode:"dropdown", options:mischiefOpts(c)}}},
+            {name:"mischief_trigger", selector:{entity:{}}}
+          ]},
+          {type:"grid", schema:[
+            {name:"eve_checklist", default:"auto", selector:{select:{mode:"dropdown", options:eveOpts(c)}}},
+            {name:"show_ticker", default:true, selector:{boolean:{}}}
+          ]},
+          {name:"atmosphere", default:true, selector:{boolean:{}}}
         ];
       }
       if(!this._form){
@@ -2550,6 +3327,8 @@ class NordpolBoardEditor extends HTMLElement {
     const ovVal=(camOv===false||camOv==="false"||camOv==="off")?"off":(camOv===true||camOv==="true"||camOv==="cctv")?"cctv":"minimal";
     const cctvVal=(c.cams&&c.cams.cctv_style)||"color";
     const snowOn=!c.hero||c.hero.snow!==false; const hb=(c.home_button&&c.home_button.path)||"";
+    const tickerOn=!c.hero||c.hero.show_ticker!==false; const atmoOn=!c.hero||c.hero.atmosphere!==false;
+    const misVal=c.mischief||"normal"; const mtrigVal=c.mischief_trigger||""; const eveVal=(c.sleigh&&c.sleigh.eve_checklist)||"auto";
     const tgt=(c.hero&&c.hero.target)||c.target||"";
     const tgtPh=defaultTarget(c);   /* same default as the card: 12-25 00:00 for fr/es/nl/it/pt, custom date → 00:00 */
     r.innerHTML=`<style>
@@ -2624,6 +3403,23 @@ class NordpolBoardEditor extends HTMLElement {
         <label class="chk"><input type="checkbox" id="snow" ${snowOn?"checked":""}> ${esc(ed.snow)}</label>
         <label class="chk"><input type="checkbox" id="show_percent" ${pctOn?"checked":""}> ${esc(ed.pct)}</label>
       </div>
+      <div class="row">
+        <label>${esc(ed.mischief)}
+          <select id="mischief">${mischiefOpts(c).map(o=>`<option value="${esc(o.value)}" ${misVal===o.value?"selected":""}>${esc(o.label)}</option>`).join("")}</select>
+        </label>
+        <label>${esc(ed.mtrig)}
+          <input id="mischief_trigger" placeholder="input_button.nordpol_elf_prank" value="${esc(mtrigVal)}">
+        </label>
+      </div>
+      <div class="row">
+        <label>${esc(ed.eve)}
+          <select id="eve_checklist">${eveOpts(c).map(o=>`<option value="${esc(o.value)}" ${eveVal===o.value?"selected":""}>${esc(o.label)}</option>`).join("")}</select>
+        </label>
+        <label class="chk"><input type="checkbox" id="show_ticker" ${tickerOn?"checked":""}> ${esc(ed.ticker)}</label>
+      </div>
+      <div class="row">
+        <label class="chk"><input type="checkbox" id="atmosphere" ${atmoOn?"checked":""}> ${esc(ed.atmo)}</label>
+      </div>
       <div class="note">${esc(ed.tip)}</div>
     </div>`;
     const $=id=>r.getElementById(id);
@@ -2644,6 +3440,11 @@ class NordpolBoardEditor extends HTMLElement {
     $("tz").addEventListener("change",e=>upd(n=>{ const v=e.target.value.trim(); if(v) n.time_zone=v; else delete n.time_zone; }));
     $("snow").addEventListener("change",e=>upd(n=>{ n.hero=Object.assign({},n.hero,{snow:e.target.checked}); }));
     $("show_percent").addEventListener("change",e=>upd(n=>{ if(e.target.checked) n.nice=Object.assign({},n.nice,{show_percent:true}); else if(n.nice) delete n.nice.show_percent; }));
+    $("mischief").addEventListener("change",e=>upd(n=>{ const v=e.target.value; if(v&&v!=="normal") n.mischief=v; else delete n.mischief; }));
+    $("mischief_trigger").addEventListener("change",e=>upd(n=>{ const v=e.target.value.trim(); if(v) n.mischief_trigger=v; else delete n.mischief_trigger; }));
+    $("eve_checklist").addEventListener("change",e=>upd(n=>{ const v=e.target.value; if(v&&v!=="auto") n.sleigh=Object.assign({},n.sleigh,{eve_checklist:v}); else if(n.sleigh) delete n.sleigh.eve_checklist; }));
+    $("show_ticker").addEventListener("change",e=>upd(n=>{ n.hero=Object.assign({},n.hero); if(e.target.checked) delete n.hero.show_ticker; else n.hero.show_ticker=false; }));
+    $("atmosphere").addEventListener("change",e=>upd(n=>{ n.hero=Object.assign({},n.hero); if(e.target.checked) delete n.hero.atmosphere; else n.hero.atmosphere=false; }));
   }
 }
 if(!customElements.get("nordpol-board-card-editor")) customElements.define("nordpol-board-card-editor", NordpolBoardEditor);

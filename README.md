@@ -168,6 +168,11 @@ Use `prefer_files: true` instead if you want local clips first with the hosted c
 | `nice.log_entity` | – | where the Elf Log lives. Omitted: a completed to-do item called `📜 log` in the same list (up to 30 lines, no extra helper needed). Set to an `input_text` (e.g. `input_text.nordpol_elf_log` from the helper package) to keep the log there instead, as `line • line • …` up to the helper's `max` length (255) |
 | `elf.elves` | 30 built-in | your own list: `[{name, joke, task}, …]`. Day 1…30 of the advent calendar picks entry 1…30 (Dec 1 = entry 1). Jokes are written as `question? answer` |
 | `elf.entity` | built-in | optional sensor whose state (`name\|joke\|task`) overrides the elf of the day while non-empty; when empty, `unknown`, or `unavailable`, the card falls back to `elves`/built-in elves with December `◀ / ▶` Advent browsing preserved |
+| `mischief` | `normal` | board only: naughty-elf prank frequency (`off`, `rare`, `normal`, `cheeky`); hold the Elf tab for 1 s to trigger one anytime |
+| `mischief_trigger` | – | board only: optional HA entity (e.g. `input_button.nordpol_elf_prank`) whose state change triggers an immediate prank |
+| `hero.show_ticker` | `true` | show the date-aware North Pole status ticker in the Hero card |
+| `hero.atmosphere` | `true` | progressive December lights, aurora glow, and snow intensity |
+| `sleigh.eve_checklist` | `auto` | localized Christmas Eve readiness checklist (`auto` on Dec 22–24 / test flight, `on`, or `off`) |
 | `home_button` | none | `{label, icon, path}` extra tab that navigates to another dashboard |
 | `min_version` | – | board only: if the browser has loaded an older card than this (e.g. `2.5.0`), show a banner and reload (at most twice), so wall tablets pick up an update |
 

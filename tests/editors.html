@@ -39,11 +39,11 @@
 
       // 2. getConfigForm() on all 5 standalone cards
       const standalone = [
-        ["nordpol-hero-card", ["language", "date", "title", "subtitle", "target", "until", "time_zone", "snow"]],
+        ["nordpol-hero-card", ["language", "date", "title", "subtitle", "target", "until", "time_zone", "snow", "show_ticker", "atmosphere"]],
         ["nordpol-cam-card", ["language", "title", "view", "letter_store", "overlay", "cctv_style", "date_format", "time_zone", "footer", "glitch"]],
         ["nordpol-nice-card", ["language", "title", "store", "log_entity", "default_start", "log_lines", "pin", "lock_after", "show_percent"]],
         ["nordpol-elf-card", ["language", "title", "date", "time_zone", "entity"]],
-        ["nordpol-sleigh-card", ["language", "title", "eta", "date", "time_zone"]]
+        ["nordpol-sleigh-card", ["language", "title", "eta", "date", "time_zone", "eve_checklist"]]
       ];
 
       for (const [tag, expectedNames] of standalone) {
@@ -55,6 +55,7 @@
         eq(fields.map(f => f.name), expectedNames, `${tag} schema field list`);
         for (const f of fields) {
           assert(f.selector && typeof f.selector === "object", `${tag}.${f.name} has selector`);
+          if (f.selector.select) assert(Array.isArray(f.selector.select.options) && f.selector.select.options.length > 0, `${tag}.${f.name} select.options is non-empty array`);
         }
 
         // assertConfig checks
@@ -74,7 +75,7 @@
             const lbl = form.computeLabel(f, () => {});
             assert(typeof lbl === "string" && lbl.length > 0 && lbl !== f.name, `${tag}.${f.name} label translated in ${lg}: ${lbl}`);
             const hlp = form.computeHelper(f, () => {});
-            if (["date","target","eta","time_zone","date_format","store","log_entity","pin","lock_after","letter_store","entity"].includes(f.name)) {
+            if (["date","target","eta","time_zone","date_format","store","log_entity","pin","lock_after","letter_store","entity","mischief","mischief_trigger","eve_checklist"].includes(f.name)) {
               assert(typeof hlp === "string" && hlp.length > 0, `${tag}.${f.name} helper translated in ${lg}`);
             } else {
               assert(hlp === "", `${tag}.${f.name} helper empty in ${lg}`);
@@ -236,7 +237,12 @@
         home_button_path: "/lovelace/home",
         time_zone: "Europe/Copenhagen",
         snow: false,
-        show_percent: true
+        show_percent: true,
+        mischief: "normal",
+        mischief_trigger: "",
+        eve_checklist: "auto",
+        show_ticker: true,
+        atmosphere: true
       }, "<ha-form> receives flattened data");
 
       const schemaEn = haForm.schema;
@@ -271,7 +277,7 @@
 
       // Switch to French and omit language / reset defaults -> cleans defaults, preserves custom tab string & switches tip
       haForm.dispatchEvent(new CustomEvent("value-changed", {
-        detail: { value: Object.assign({}, haForm.data, { language: "", home_button_path: "", pin: "", lock_after: 120, letter_store: "", show_percent: false }) },
+        detail: { value: Object.assign({}, haForm.data, { language: "", home_button_path: "", pin: "", lock_after: 120, letter_store: "", show_percent: false, mischief: "cheeky", mischief_trigger: "input_button.nordpol_elf_prank", eve_checklist: "on", show_ticker: false, atmosphere: false }) },
         bubbles: true, composed: true
       }));
       last = changes[changes.length - 1];
@@ -281,7 +287,23 @@
       assert(!("lock_after" in last.nice), "default lock_after=120 deletes nice.lock_after key");
       assert(!("show_percent" in last.nice), "false show_percent deletes nice.show_percent key");
       assert(!("letter_store" in last.cams), "empty letter_store deletes cams.letter_store key");
+      eq(last.mischief, "cheeky", "mischief=cheeky saved");
+      eq(last.mischief_trigger, "input_button.nordpol_elf_prank", "mischief_trigger saved");
+      eq(last.sleigh.eve_checklist, "on", "eve_checklist=on saved");
+      eq(last.hero.show_ticker, false, "show_ticker=false saved");
+      eq(last.hero.atmosphere, false, "atmosphere=false saved");
       eq(last.strings, { tab_sleigh: "Santa's Sled & Co" }, "strings preserved across ha-form edits");
+
+      haForm.dispatchEvent(new CustomEvent("value-changed", {
+        detail: { value: Object.assign({}, haForm.data, { language: "", mischief: "normal", mischief_trigger: "", eve_checklist: "auto", show_ticker: true, atmosphere: true }) },
+        bubbles: true, composed: true
+      }));
+      last = changes[changes.length - 1];
+      assert(!("mischief" in last), "default mischief=normal cleans key");
+      assert(!("mischief_trigger" in last), "empty mischief_trigger cleans key");
+      assert(!("eve_checklist" in last.sleigh), "default eve_checklist=auto cleans key");
+      assert(!("show_ticker" in last.hero), "default show_ticker=true cleans key");
+      assert(!("atmosphere" in last.hero), "default atmosphere=true cleans key");
 
 
       // 7. I18N / ED_T / ED_H completeness, placeholders, HTML, elves, langOf, defaultTarget, ovOpts
@@ -410,10 +432,14 @@
       const OVL = new Function("return (" + src.match(/const OV_OPTS_L = (\{[\s\S]*?\n\});/)[1] + ")")();
       const CCL = new Function("return (" + src.match(/const CCTV_OPTS_L = (\{[\s\S]*?\n\});/)[1] + ")")();
       const VWL = new Function("return (" + src.match(/const VIEW_OPTS_L = (\{[\s\S]*?\n\});/)[1] + ")")();
+      const MSL = new Function("return (" + src.match(/const MISCHIEF_OPTS_L = (\{[\s\S]*?\n\});/)[1] + ")")();
+      const EVL = new Function("return (" + src.match(/const EVE_OPTS_L = (\{[\s\S]*?\n\});/)[1] + ")")();
       for (const lg of ALL) {
         eq((OVL[lg] || []).map(o => o.value).join(), "minimal,cctv,off", `OV_OPTS_L.${lg} has minimal/cctv/off`);
         eq((CCL[lg] || []).map(o => o.value).join(), "color,mono", `CCTV_OPTS_L.${lg} has color/mono`);
         eq((VWL[lg] || []).map(o => o.value).join(), "grid,cycle", `VIEW_OPTS_L.${lg} has grid/cycle`);
+        eq((MSL[lg] || []).map(o => o.value).join(), "off,rare,normal,cheeky", `MISCHIEF_OPTS_L.${lg} has off/rare/normal/cheeky`);
+        eq((EVL[lg] || []).map(o => o.value).join(), "auto,on,off", `EVE_OPTS_L.${lg} has auto/on/off`);
       }
       eq(ovOpts({ language: "hu" })[2].label, "Ki (csak videó)", "ovOpts hu translated");
       eq(ED_H.nl.target.includes("12-25 00:00"), true, "ed_h.nl.target states 12-25 00:00");

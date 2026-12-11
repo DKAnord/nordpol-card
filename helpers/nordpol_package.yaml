@@ -10,6 +10,13 @@
 #    same list, newest line first (max 30 lines). The scripts create it if it is missing.
 #  * If your card uses `log_entity: input_text.nordpol_elf_log`, pass `log_entity` to the scripts
 #    (or change the default in the `le:` lines below). The input_text below is only needed then.
+#  * Optional remote prank trigger: point `mischief_trigger: input_button.nordpol_elf_prank` in your
+#    Nordpol Board card config to trigger a naughty-elf prank from any HA button or automation.
+input_button:
+  nordpol_elf_prank:
+    name: "Nordpol: trigger elf prank"
+    icon: mdi:snowflake-alert
+
 input_text:
   nordpol_elf_log:
     name: Nordpol elf log

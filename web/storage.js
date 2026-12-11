@@ -12,6 +12,8 @@
   const VALID_OVERLAYS = new Set(["minimal", "cctv", "off"]);
   const VALID_CCTV = new Set(["color", "mono"]);
   const VALID_VIEWS = new Set(["grid", "cycle"]);
+  const VALID_MISCHIEF = new Set(["off", "rare", "normal", "cheeky"]);
+  const VALID_EVE = new Set(["auto", "on", "off"]);
   const BAD_KEYS = new Set(["__proto__", "constructor", "prototype"]);
 
   const DEFAULT_SETTINGS = Object.freeze({
@@ -27,6 +29,10 @@
     overlay: "minimal",
     cctv_style: "color",
     snow: true,
+    mischief: "normal",
+    show_ticker: true,
+    atmosphere: true,
+    eve_checklist: "auto",
     kid_lock: false,
     parent_pin: "",
     lock_after: 120,
@@ -116,6 +122,12 @@
     if (VALID_CCTV.has(cs)) out.cctv_style = cs;
 
     if (typeof raw.snow === "boolean") out.snow = raw.snow;
+    const ms = String(raw.mischief || "").trim();
+    if (VALID_MISCHIEF.has(ms)) out.mischief = ms;
+    if (typeof raw.show_ticker === "boolean") out.show_ticker = raw.show_ticker;
+    if (typeof raw.atmosphere === "boolean") out.atmosphere = raw.atmosphere;
+    const ec = String(raw.eve_checklist || "").trim();
+    if (VALID_EVE.has(ec)) out.eve_checklist = ec;
     if (typeof raw.kid_lock === "boolean") out.kid_lock = raw.kid_lock;
     const pin = String(raw.parent_pin != null && raw.parent_pin !== false ? raw.parent_pin : "").trim().slice(0, 16);
     if (pin) out.parent_pin = pin;
@@ -413,6 +425,10 @@
     if (s.cam_view === "cycle") p.set("cv", "cycle");
     if (s.cctv_style && s.cctv_style !== "color") p.set("cs", s.cctv_style);
     if (s.snow === false) p.set("snow", "0");
+    if (s.mischief && s.mischief !== "normal") p.set("ms", s.mischief);
+    if (s.show_ticker === false) p.set("tk", "0");
+    if (s.atmosphere === false) p.set("at", "0");
+    if (s.eve_checklist && s.eve_checklist !== "auto") p.set("ec", s.eve_checklist);
     if (s.kid_lock === true) p.set("kl", "1");
     if (s.show_percent === true) p.set("sp", "1");
     if (s.lock_after && s.lock_after !== 120) p.set("la", String(s.lock_after));
@@ -424,7 +440,7 @@
     const raw = String(hash || "").replace(/^#\??/, "").trim();
     if (!raw) return null;
     const p = new URLSearchParams(raw);
-    const recognized = ["v", "lang", "tab", "date", "target", "eta", "tz", "hn", "hl", "ho", "ht", "ov", "cv", "cs", "snow", "kl", "sp", "la"];
+    const recognized = ["v", "lang", "tab", "date", "target", "eta", "tz", "hn", "hl", "ho", "ht", "ov", "cv", "cs", "snow", "ms", "tk", "at", "ec", "kl", "sp", "la"];
     if (!recognized.some(k => p.has(k))) return null;
 
     const patch = {};
@@ -447,6 +463,10 @@
     if (p.has("cv")) patch.cam_view = p.get("cv");
     if (p.has("cs")) patch.cctv_style = p.get("cs");
     if (p.has("snow")) patch.snow = p.get("snow") !== "0";
+    if (p.has("ms")) patch.mischief = p.get("ms");
+    if (p.has("tk")) patch.show_ticker = p.get("tk") !== "0";
+    if (p.has("at")) patch.atmosphere = p.get("at") !== "0";
+    if (p.has("ec")) patch.eve_checklist = p.get("ec");
     if (p.has("kl")) patch.kid_lock = p.get("kl") === "1";
     if (p.has("sp")) patch.show_percent = p.get("sp") === "1";
     if (p.has("la")) patch.lock_after = Number(p.get("la"));
