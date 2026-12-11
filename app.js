@@ -106,7 +106,12 @@
       const tz = effectiveTimeZone();
       const cfg = {
         default_tab: settings.default_tab || "sleigh",
-        hero: { snow: settings.snow !== false },
+        mischief: settings.mischief || "normal",
+        hero: {
+          snow: settings.snow !== false,
+          show_ticker: settings.show_ticker !== false,
+          atmosphere: settings.atmosphere !== false
+        },
         cams: {
           view: settings.cam_view || "grid",
           overlay: settings.overlay || "minimal",
@@ -114,6 +119,7 @@
         },
         sleigh: {
           eta: settings.eta || "23:59",
+          eve_checklist: settings.eve_checklist || "auto",
           home
         },
         nice: {
@@ -768,6 +774,19 @@
         ["mono", L.cctv_mono]
       ].map(([v, label]) => `<option value="${v}" ${settings.cctv_style === v ? "selected" : ""}>${escapeHtml(label)}</option>`).join("");
 
+      const mischiefOpts = [
+        ["off", L.ms_off],
+        ["rare", L.ms_rare],
+        ["normal", L.ms_normal],
+        ["cheeky", L.ms_cheeky]
+      ].map(([v, label]) => `<option value="${v}" ${(settings.mischief || "normal") === v ? "selected" : ""}>${escapeHtml(label)}</option>`).join("");
+
+      const eveOpts = [
+        ["auto", L.ec_auto],
+        ["on", L.ec_on],
+        ["off", L.ec_off]
+      ].map(([v, label]) => `<option value="${v}" ${(settings.eve_checklist || "auto") === v ? "selected" : ""}>${escapeHtml(label)}</option>`).join("");
+
       const wakeSupported = "wakeLock" in navigator;
       const geoSupported = Boolean(opts.geolocation || navigator.geolocation);
       const canNativeShare = typeof (opts.share || navigator.share) === "function";
@@ -861,6 +880,24 @@
               <input type="checkbox" id="np-snow" ${settings.snow !== false ? "checked" : ""}>
               <span>${escapeHtml(L.lbl_snow)}</span>
             </label>
+            <div class="np-grid2">
+              <div class="np-field">
+                <label for="np-mischief">${escapeHtml(L.lbl_mischief)}</label>
+                <select class="np-select" id="np-mischief">${mischiefOpts}</select>
+              </div>
+              <div class="np-field">
+                <label for="np-eve-checklist">${escapeHtml(L.lbl_eve_checklist)}</label>
+                <select class="np-select" id="np-eve-checklist">${eveOpts}</select>
+              </div>
+            </div>
+            <label class="np-check">
+              <input type="checkbox" id="np-ticker" ${settings.show_ticker !== false ? "checked" : ""}>
+              <span>${escapeHtml(L.lbl_ticker)}</span>
+            </label>
+            <label class="np-check">
+              <input type="checkbox" id="np-atmosphere" ${settings.atmosphere !== false ? "checked" : ""}>
+              <span>${escapeHtml(L.lbl_atmosphere)}</span>
+            </label>
           </section>
 
           <section class="np-sec">
@@ -897,6 +934,8 @@
             <div class="np-btn-grid">
               <button type="button" class="np-btn np-btn-festive" id="np-test-flight">✈️ ${escapeHtml(L.btn_test_flight)}</button>
               <button type="button" class="np-btn np-btn-primary" id="np-parent-mode">🔓 ${escapeHtml(L.btn_parent_mode)}</button>
+              <button type="button" class="np-btn" id="np-trigger-prank">🧝 ${escapeHtml(L.btn_trigger_prank)}</button>
+              <button type="button" class="np-btn" id="np-snow-flurry">❄️ ${escapeHtml(L.btn_snow_flurry)}</button>
               <button type="button" class="np-btn" id="np-demo-kids">🧒 ${escapeHtml(L.btn_demo_kids)}</button>
               <button type="button" class="np-btn np-btn-danger" id="np-clear-nice">🧹 ${escapeHtml(L.btn_clear_nice)}</button>
               <button type="button" class="np-btn" id="np-drawer-wish">${escapeHtml(L.wish_btn)}</button>
@@ -1007,6 +1046,10 @@
       $("np-overlay").addEventListener("change", e => updateSettings({ overlay: e.target.value }));
       $("np-cctv").addEventListener("change", e => updateSettings({ cctv_style: e.target.value }));
       $("np-snow").addEventListener("change", e => updateSettings({ snow: e.target.checked }));
+      $("np-mischief").addEventListener("change", e => updateSettings({ mischief: e.target.value }));
+      $("np-eve-checklist").addEventListener("change", e => updateSettings({ eve_checklist: e.target.value }));
+      $("np-ticker").addEventListener("change", e => updateSettings({ show_ticker: e.target.checked }));
+      $("np-atmosphere").addEventListener("change", e => updateSettings({ atmosphere: e.target.checked }));
       $("np-parent-pin").addEventListener("change", e => {
         const raw = e.target.value.trim().slice(0, 16);
         updateSettings({ parent_pin: raw });
@@ -1038,6 +1081,14 @@
 
       $("np-test-flight").addEventListener("click", launchTestFlight);
       $("np-parent-mode").addEventListener("click", unlockParentMode);
+      $("np-trigger-prank").addEventListener("click", () => {
+        closeDrawer();
+        board.triggerPrank && board.triggerPrank();
+      });
+      $("np-snow-flurry").addEventListener("click", () => {
+        closeDrawer();
+        board.triggerFlurry && board.triggerFlurry();
+      });
       $("np-demo-kids").addEventListener("click", loadDemoKidsAction);
       $("np-clear-nice").addEventListener("click", clearNiceListAction);
       $("np-drawer-wish").addEventListener("click", () => {
@@ -1165,6 +1216,27 @@
     if (settings.wake_lock) syncWakeLock(true);
     if (appliedShared) showToast(t().toast_shared_applied);
     pulse.ping(false);
+
+    // Passive shake-to-flurry (no permission prompt, respects reduced-motion, 5s cooldown)
+    if (typeof window.DeviceMotionEvent !== "undefined") {
+      let lastShake = 0;
+      let prevMag = null;
+      window.addEventListener("devicemotion", e => {
+        const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduced) return;
+        const a = e.accelerationIncludingGravity || e.acceleration;
+        if (!a) return;
+        const mag = Math.hypot(a.x || 0, a.y || 0, a.z || 0);
+        if (prevMag != null && Math.abs(mag - prevMag) > 22) {
+          const now = Date.now();
+          if (now - lastShake > 5000) {
+            lastShake = now;
+            board.triggerFlurry && board.triggerFlurry();
+          }
+        }
+        prevMag = mag;
+      }, { passive: true });
+    }
 
     const api = {
       board,
