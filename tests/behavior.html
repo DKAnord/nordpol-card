@@ -915,6 +915,56 @@ test("a11y", "keyboard and ARIA basics", async ({ ok, eq }) => {
   btns[1].click(); eq(btns.map(x => x.getAttribute("aria-selected")), ["false", "true", "false"], "aria-selected follows the tab");
 });
 
+test("a11y", "cam fullscreen and letter modals clean up DOM, timers, and keydown listeners on disconnect and setConfig", async ({ ok, eq }) => {
+  __setNow(instant("Europe/Copenhagen", 2026, 11, 10, 12, 0));
+  const ha = mkHA();
+  const dispatchKey = k => {
+    const ev = new KeyboardEvent("keydown", { key: k, cancelable: true, bubbles: true });
+    document.dispatchEvent(ev);
+    return ev.defaultPrevented;
+  };
+
+  // 1. Fullscreen modal cleanup on disconnect
+  const cam1 = mount("nordpol-cam-card", { remote_dir: "/remote" }, { ha });
+  await sleep(120);
+  cam1.shadowRoot.querySelector(".tile[data-i]").click();
+  ok(!!document.querySelector("body > div[role=dialog]"), "fullscreen dialog mounted");
+  cam1.parentNode.remove();
+  eq(document.querySelector("body > div[role=dialog]"), null, "fullscreen dialog removed on disconnect");
+  eq(window.__iv.size, 0, "fullscreen blink and card intervals cleared on disconnect");
+  eq(dispatchKey("Tab"), false, "fullscreen Tab keydown listener removed on disconnect");
+  eq(dispatchKey("Escape"), false, "fullscreen Escape keydown listener removed on disconnect");
+
+  // 2. Fullscreen modal cleanup on setConfig rebuild
+  const cam2 = mount("nordpol-cam-card", { remote_dir: "/remote" }, { ha });
+  await sleep(120);
+  cam2.shadowRoot.querySelector(".tile[data-i]").click();
+  ok(!!document.querySelector("body > div[role=dialog]"), "fullscreen dialog mounted before setConfig");
+  cam2.setConfig({ remote_dir: "/remote" });
+  eq(document.querySelector("body > div[role=dialog]"), null, "fullscreen dialog removed on setConfig");
+  eq(dispatchKey("Tab"), false, "fullscreen Tab keydown listener removed on setConfig");
+  cam2.parentNode.remove();
+
+  // 3. Letter modal cleanup on disconnect
+  const cam3 = mount("nordpol-cam-card", { remote_dir: "/remote" }, { ha });
+  await sleep(80);
+  cam3.shadowRoot.getElementById("ltrbtn").click();
+  ok(!!document.querySelector("body > div[role=dialog]"), "letter dialog mounted");
+  cam3.parentNode.remove();
+  eq(document.querySelector("body > div[role=dialog]"), null, "letter dialog removed on disconnect");
+  eq(dispatchKey("Escape"), false, "letter Escape keydown listener removed on disconnect");
+
+  // 4. Letter modal cleanup on setConfig rebuild
+  const cam4 = mount("nordpol-cam-card", { remote_dir: "/remote" }, { ha });
+  await sleep(80);
+  cam4.shadowRoot.getElementById("ltrbtn").click();
+  ok(!!document.querySelector("body > div[role=dialog]"), "letter dialog mounted before setConfig");
+  cam4.setConfig({ remote_dir: "/remote" });
+  eq(document.querySelector("body > div[role=dialog]"), null, "letter dialog removed on setConfig");
+  eq(dispatchKey("Escape"), false, "letter Escape keydown listener removed on setConfig");
+  cam4.parentNode.remove();
+});
+
 /* reduced motion (run with prefers-reduced-motion: reduce) */
 test("motion", "prefers-reduced-motion stops snow, twinkle, wobble, glitch and noise", async ({ eq, ok }) => {
   ok(matchMedia("(prefers-reduced-motion: reduce)").matches, "runner emulates reduced motion");

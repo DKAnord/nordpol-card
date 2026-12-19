@@ -1660,6 +1660,8 @@ class NordpolCams extends HTMLElement {
   _build(){
     this.clearCamPrank();
     this._clearLetter(true);
+    this._closeFull(false);
+    this._closeLetterModal(false);
     clearTimeout(this._blipT); this._blipT=null;
     const r = this.shadowRoot || this.attachShadow({mode:"open"}); r.innerHTML="";
     css(r, BASE_CSS + `
@@ -1963,8 +1965,9 @@ class NordpolCams extends HTMLElement {
       }));
     }
     const pl=this.shadowRoot.querySelector(".per"); if(pl) pl.textContent=(this._c.period_labels||this._tr.periods)[per]||per; }
+  _closeLetterModal(restore){ if(this._closeLtr) this._closeLtr(!!restore); else if(this._ltrModal){ this._ltrModal.remove(); this._ltrModal=null; } }
   _openLetterModal(){
-    if(this._ltrModal){ this._ltrModal.remove(); this._ltrModal=null; }
+    this._closeLetterModal(false);
     const L=this._t, TR=this._tr;
     const m=document.createElement("div"); this._ltrModal=m;
     m.innerHTML=`<div style="width:min(92vw,420px);border-radius:18px;background:linear-gradient(160deg,#0d1836,#081026);border:1.5px solid rgba(255,214,120,.65);
@@ -1991,7 +1994,8 @@ class NordpolCams extends HTMLElement {
     document.body.appendChild(m);
     const backBtn=this.shadowRoot.getElementById("ltrbtn");
     const nameIn=m.querySelector("#npl-name"), msgIn=m.querySelector("#npl-msg");
-    const close=(restore)=>{ document.removeEventListener("keydown",onKey,true); m.remove(); if(this._ltrModal===m) this._ltrModal=null; if(restore && backBtn && backBtn.focus) backBtn.focus(); };
+    const close=(restore)=>{ document.removeEventListener("keydown",onKey,true); m.remove(); if(this._ltrModal===m){ this._ltrModal=null; this._closeLtr=null; } if(restore && backBtn && backBtn.isConnected && backBtn.focus) backBtn.focus(); };
+    this._closeLtr=close;
     const onKey=e=>{ if(e.key==="Escape"){ e.preventDefault(); e.stopPropagation(); close(true); } };
     m.addEventListener("click",e=>{ if(e.target===m) close(true); });
     m.querySelector("#npl-x").addEventListener("click",()=>close(true));
@@ -2279,9 +2283,11 @@ class NordpolCams extends HTMLElement {
     const real=[...this.shadowRoot.querySelectorAll(".tile[data-i][data-kind=file]")];
     if(real.length && Math.random()<0.25){ const t=real[Math.random()*real.length|0]; t.classList.add("blip"); setTimeout(()=>t.classList.remove("blip"), 250+Math.random()*200); }
   }
+  _closeFull(restore){ if(this._closeFs) this._closeFs(!!restore); }
   _full(i){
     const c=this._c.cams[i]; const v=this._isCycle()?(this._cycVids&&this._cycVids[this._cycSlot]):(this._vids&&this._vids[i]);
     if(!c||!v||v.dataset.kind==="none") return;
+    this._closeFull(false);
     const m=document.createElement("div"); const real=v.dataset.kind==="file" && this._ov()===false; const minimal=v.dataset.kind==="file" && this._ov()==="minimal";
     const FILT={color:"saturate(.6) contrast(1.08)",mono:"grayscale(1) contrast(1.15)"};
     const fl=v.dataset.kind==="file"?(minimal?"none":(FILT[this._c.cctv_style]||FILT.color)):FILT.mono;
@@ -2301,12 +2307,14 @@ class NordpolCams extends HTMLElement {
     this._fsClk=m.querySelector(".npc")||null; const dot=m.querySelector(".npd"); const bl=reducedMotion()?0:setInterval(()=>{dot.style.opacity=dot.style.opacity==="0"?"1":"0"},500);
     m.setAttribute("role","dialog"); m.setAttribute("aria-modal","true"); m.setAttribute("aria-label",c.label||"Cam"); m.tabIndex=-1;
     const back=this.shadowRoot.querySelector(`.tile[data-i="${i}"]`);
-    const close=()=>{ clearInterval(bl); this._fsClk=null; m.remove(); document.removeEventListener("keydown",onKey,true); back&&back.focus&&back.focus(); };
-    const onKey=e=>{ if(e.key==="Escape"||e.key==="Enter"||e.key===" "){ e.preventDefault(); e.stopPropagation(); close(); } else if(e.key==="Tab"){ e.preventDefault(); m.focus(); } };
-    m.addEventListener("click",close); document.addEventListener("keydown",onKey,true); m.focus&&m.focus();
+    const close=(restore=true)=>{ clearInterval(bl); this._fsClk=null; m.remove(); document.removeEventListener("keydown",onKey,true); if(this._fsModal===m){ this._fsModal=null; this._closeFs=null; } if(restore && back && back.isConnected && back.focus) back.focus(); };
+    this._fsModal=m; this._closeFs=close;
+    const onKey=e=>{ if(e.key==="Escape"||e.key==="Enter"||e.key===" "){ e.preventDefault(); e.stopPropagation(); close(true); } else if(e.key==="Tab"){ e.preventDefault(); m.focus(); } };
+    m.addEventListener("click",()=>close(true)); document.addEventListener("keydown",onKey,true); m.focus&&m.focus();
     this._clock();
   }
   connectedCallback(){
+    clearInterval(this._iv); clearInterval(this._nv); clearInterval(this._gv); clearInterval(this._pv);
     this._iv=setInterval(()=>this._clock(),1000);
     this._update(true);
     if(inPicker(this)) return;          /* card picker preview: static tiles, no clips, no probes, no animation timers */
@@ -2320,7 +2328,8 @@ class NordpolCams extends HTMLElement {
     clearTimeout(this._blipT); this._blipT=null;
     this.clearCamPrank();
     this._clearLetter(true);
-    if(this._ltrModal){ this._ltrModal.remove(); this._ltrModal=null; }
+    this._closeFull(false);
+    this._closeLetterModal(false);
   }
 }
 
