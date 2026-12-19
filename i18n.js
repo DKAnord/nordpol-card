@@ -152,7 +152,8 @@
       ec_off: "Off",
       btn_trigger_prank: "Trigger Elf Prank",
       btn_snow_flurry: "Snow Flurry!",
-      btn_native_share: "Share…"
+      btn_native_share: "Share…",
+      btn_eve_preview: "Christmas Eve Preview"
     },
     da: {
       page_title: "Nordpolen — Julemandens hemmelige kontrolrum",
@@ -275,7 +276,8 @@
       ec_off: "Fra",
       btn_trigger_prank: "Udløs drillenisse",
       btn_snow_flurry: "Snevejr!",
-      btn_native_share: "Del…"
+      btn_native_share: "Del…",
+      btn_eve_preview: "Juleaften-forhåndsvisning"
     },
     fr: {
       page_title: "Pôle Nord — La salle de contrôle secrète du Père Noël",
@@ -398,7 +400,8 @@
       ec_off: "Désactivé",
       btn_trigger_prank: "Lancer une farce",
       btn_snow_flurry: "Bourrasque de neige !",
-      btn_native_share: "Partager…"
+      btn_native_share: "Partager…",
+      btn_eve_preview: "Aperçu du Réveillon"
     },
     de: {
       page_title: "Nordpol — Geheimer Kontrollraum des Weihnachtsmanns",
@@ -521,7 +524,8 @@
       ec_off: "Aus",
       btn_trigger_prank: "Wichtel-Streich auslösen",
       btn_snow_flurry: "Schneegestöber!",
-      btn_native_share: "Teilen…"
+      btn_native_share: "Teilen…",
+      btn_eve_preview: "Heiligabend-Vorschau"
     },
     es: {
       page_title: "Polo Norte — Sala de control secreta de Papá Noel",
@@ -644,7 +648,8 @@
       ec_off: "Apagado",
       btn_trigger_prank: "Activar travesura",
       btn_snow_flurry: "¡Ráfaga de nieve!",
-      btn_native_share: "Compartir…"
+      btn_native_share: "Compartir…",
+      btn_eve_preview: "Vista previa de Nochebuena"
     },
     sv: {
       page_title: "Nordpolen — Tomtens hemliga kontrollrum",
@@ -767,7 +772,8 @@
       ec_off: "Av",
       btn_trigger_prank: "Starta nisse-hyss",
       btn_snow_flurry: "Snöby!",
-      btn_native_share: "Dela…"
+      btn_native_share: "Dela…",
+      btn_eve_preview: "Förhandsvisning av julafton"
     },
     nb: {
       page_title: "Nordpolen — Julenissens hemmelige kontrollrom",
@@ -890,7 +896,8 @@
       ec_off: "Av",
       btn_trigger_prank: "Utløs rampesprell",
       btn_snow_flurry: "Snøbyge!",
-      btn_native_share: "Del…"
+      btn_native_share: "Del…",
+      btn_eve_preview: "Forhåndsvisning av julaften"
     },
     nl: {
       page_title: "Noordpool — De geheime controlekamer van de Kerstman",
@@ -1013,7 +1020,8 @@
       ec_off: "Uit",
       btn_trigger_prank: "Start elfengrap",
       btn_snow_flurry: "Sneeuwbui!",
-      btn_native_share: "Delen…"
+      btn_native_share: "Delen…",
+      btn_eve_preview: "Kerstavond-voorbeeld"
     },
     fi: {
       page_title: "Korvatunturi — Joulupukin salainen valvomohuone",
@@ -1136,7 +1144,8 @@
       ec_off: "Pois",
       btn_trigger_prank: "Tee tonttukepponen",
       btn_snow_flurry: "Lumipyry!",
-      btn_native_share: "Jaa…"
+      btn_native_share: "Jaa…",
+      btn_eve_preview: "Jouluaaton esikatselu"
     },
     pl: {
       page_title: "Biegun Północny — Tajne centrum dowodzenia Mikołaja",
@@ -1259,7 +1268,8 @@
       ec_off: "Wyłączony",
       btn_trigger_prank: "Wywołaj psotę elfa",
       btn_snow_flurry: "Śnieżyca!",
-      btn_native_share: "Udostępnij…"
+      btn_native_share: "Udostępnij…",
+      btn_eve_preview: "Podgląd Wigilii"
     },
     it: {
       page_title: "Polo Nord — La sala di controllo segreta di Babbo Natale",
@@ -1382,7 +1392,8 @@
       ec_off: "Disattivo",
       btn_trigger_prank: "Lancia uno scherzo",
       btn_snow_flurry: "Folata di neve!",
-      btn_native_share: "Condividi…"
+      btn_native_share: "Condividi…",
+      btn_eve_preview: "Anteprima della Vigilia"
     },
     pt: {
       page_title: "Polo Norte — A sala de controlo secreta do Pai Natal",
@@ -1505,7 +1516,8 @@
       ec_off: "Desligado",
       btn_trigger_prank: "Ativar partida",
       btn_snow_flurry: "Rajada de neve!",
-      btn_native_share: "Partilhar…"
+      btn_native_share: "Partilhar…",
+      btn_eve_preview: "Pré-visualização da Véspera"
     },
     cs: {
       page_title: "Severní pól — Tajná řídicí místnost Ježíška",
@@ -1628,7 +1640,8 @@
       ec_off: "Vypnuto",
       btn_trigger_prank: "Spustit elfí žert",
       btn_snow_flurry: "Sněhová vánice!",
-      btn_native_share: "Sdílet…"
+      btn_native_share: "Sdílet…",
+      btn_eve_preview: "Ukázka Štědrého večera"
     },
     hu: {
       page_title: "Északi-sark — A Mikulás titkos irányítóközpontja",
@@ -1751,7 +1764,8 @@
       ec_off: "Ki",
       btn_trigger_prank: "Manócsíny indítása",
       btn_snow_flurry: "Hóförgeteg!",
-      btn_native_share: "Megosztás…"
+      btn_native_share: "Megosztás…",
+      btn_eve_preview: "Szentesti előnézet"
     }
   };
 

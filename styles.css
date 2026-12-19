@@ -507,6 +507,16 @@ nordpol-board-card {
   background: linear-gradient(180deg, #e52b3a, #aa1622);
 }
 
+.np-btn-gold {
+  background: linear-gradient(180deg, #f3c44d, #c68d17);
+  border-color: rgba(255, 240, 180, 0.85);
+  color: #1e1302;
+}
+
+.np-btn-gold:hover {
+  background: linear-gradient(180deg, #ffd464, #d89b1c);
+}
+
 .np-btn-danger {
   background: rgba(179, 18, 31, 0.34);
   border-color: rgba(255, 110, 120, 0.45);
