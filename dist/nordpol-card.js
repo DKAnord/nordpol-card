@@ -3,7 +3,7 @@
    Cam clips stream from CAM_REMOTE_DIR (GitHub Pages) by default. Your own /local/nordpol clips are used with
    cams.prefer_files: true (local first) or cams.remote: false (local only, never contacts github.io). */
 (() => {
-const VER = "2.8.0";
+const VER = "2.9.0";
 const REPO_URL = "https://github.com/DKAnord/nordpol-card";
 /* === Camera periods (override in card config: periods / file_dir). Each period starts at "from" (local time). === */
 const CAM_PERIODS = [
@@ -124,6 +124,10 @@ const I18N = {
   eve_ready:"✨ Alt klar til julemanden!",
   eve_items:["🥣 Risengrød sat frem til nissen", "🥕 Gulerødder klar til Rudolf", "🧦 Strømper eller plads under træet klar", "📮 Ønskeseddel sendt til Nordpolen"],
   flurry_tip:"Tryk for et snevejr ❄️",
+  sl_tel_dist:"Afstand", sl_tel_alt:"Højde", sl_tel_lead:"Rudolfs næse", sl_tel_nose:"🔴 100%",
+  sl_recent:"Lige leveret: {stops}", eve_prog:"{done}/{total} klar",
+  sl_rooftop_near:"✨ Julemanden er næsten her — nærmer sig {home} ({m} min)! 🔔",
+  sl_rooftop_over:"🌟 Julemanden er lige over {home}! Lyt efter bjælderne! 🎅",
   locale:"da-DK"
  },
  sv: {
@@ -213,6 +217,10 @@ const I18N = {
   eve_ready:"✨ Allt klart för tomten!",
   eve_items:["🥣 Risgrynsgröt framställd till tomten", "🥕 Morötter klara till Rudolf", "🧦 Julstrumpor eller plats under granen klar", "📮 Önskelista skickad till Nordpolen"],
   flurry_tip:"Tryck för en snöby ❄️",
+  sl_tel_dist:"Avstånd", sl_tel_alt:"Höjd", sl_tel_lead:"Rudolfs mule", sl_tel_nose:"🔴 100%",
+  sl_recent:"Nyss levererat: {stops}", eve_prog:"{done}/{total} klara",
+  sl_rooftop_near:"✨ Tomten är nästan här — närmar sig {home} ({m} min)! 🔔",
+  sl_rooftop_over:"🌟 Tomten är rakt över {home}! Lyssna efter bjällrorna! 🎅",
   locale:"sv-SE"
  },
  en: {
@@ -302,6 +310,10 @@ const I18N = {
   eve_ready:"✨ All set for Santa!",
   eve_items:["🍪 Cookies & milk set out for Santa", "🥕 Carrots ready for Rudolph", "🧦 Stockings & tree spot ready", "📮 Wish list sent to the North Pole"],
   flurry_tip:"Tap for a snow flurry ❄️",
+  sl_tel_dist:"Distance", sl_tel_alt:"Altitude", sl_tel_lead:"Rudolph's nose", sl_tel_nose:"🔴 100%",
+  sl_recent:"Just delivered: {stops}", eve_prog:"{done}/{total} done",
+  sl_rooftop_near:"✨ Santa is almost here — approaching {home} ({m} min)! 🔔",
+  sl_rooftop_over:"🌟 Santa is overhead at {home}! Listen for the sleigh bells! 🎅",
   locale:"en-GB"
  },
  fr: {
@@ -391,6 +403,10 @@ const I18N = {
   eve_ready:"✨ Tout est prêt pour le Père Noël !",
   eve_items:["🍪 Biscuits et lait prêts pour le Père Noël", "🥕 Carottes prêtes pour Rodolphe", "🧦 Chaussettes ou souliers sous le sapin", "📮 Lettre envoyée au Pôle Nord"],
   flurry_tip:"Touchez pour une bourrasque de neige ❄️",
+  sl_tel_dist:"Distance", sl_tel_alt:"Altitude", sl_tel_lead:"Nez de Rodolphe", sl_tel_nose:"🔴 100 %",
+  sl_recent:"Livré à l'instant : {stops}", eve_prog:"{done}/{total} prêts",
+  sl_rooftop_near:"✨ Le Père Noël arrive — approche de {home} ({m} min) ! 🔔",
+  sl_rooftop_over:"🌟 Le Père Noël survole {home} ! Écoutez les grelots ! 🎅",
   locale:"fr-FR"
  },
  de: {
@@ -480,6 +496,10 @@ const I18N = {
   eve_ready:"✨ Alles bereit für den Weihnachtsmann!",
   eve_items:["🍪 Plätzchen & Milch bereitgestellt", "🥕 Möhren für Rudolf bereitgelegt", "🧦 Strümpfe oder Platz unterm Baum bereit", "📮 Wunschzettel an den Nordpol geschickt"],
   flurry_tip:"Tippen für ein Schneegestöber ❄️",
+  sl_tel_dist:"Entfernung", sl_tel_alt:"Höhe", sl_tel_lead:"Rudolfs Nase", sl_tel_nose:"🔴 100 %",
+  sl_recent:"Gerade geliefert: {stops}", eve_prog:"{done}/{total} fertig",
+  sl_rooftop_near:"✨ Der Weihnachtsmann ist fast da — Anflug auf {home} ({m} Min.)! 🔔",
+  sl_rooftop_over:"🌟 Der Weihnachtsmann ist über {home}! Lauscht den Glöckchen! 🎅",
   locale:"de-DE"
  },
  es: {
@@ -569,6 +589,10 @@ const I18N = {
   eve_ready:"✨ ¡Todo listo para Papá Noel!",
   eve_items:["🍪 Galletas y leche para Papá Noel", "🥕 Zanahorias listas para Rodolfo", "🧦 Calcetines o sitio bajo el árbol listo", "📮 Carta enviada al Polo Norte"],
   flurry_tip:"Toca para una ráfaga de nieve ❄️",
+  sl_tel_dist:"Distancia", sl_tel_alt:"Altitud", sl_tel_lead:"Nariz de Rodolfo", sl_tel_nose:"🔴 100 %",
+  sl_recent:"Recién entregado: {stops}", eve_prog:"{done}/{total} listos",
+  sl_rooftop_near:"✨ ¡Papá Noel casi llega — rumbo a {home} ({m} min)! 🔔",
+  sl_rooftop_over:"🌟 ¡Papá Noel sobrevuela {home}! ¡Escucha los cascabeles! 🎅",
   locale:"es-ES"
  },
  nb: {
@@ -631,6 +655,10 @@ const I18N = {
   eve_ready:"✨ Alt klart for julenissen!",
   eve_items:["🥣 Risgrøt satt frem til nissen", "🥕 Gulrøtter klare til Rudolf", "🧦 Julestrømper eller plass under treet klar", "📮 Ønskeliste sendt til Nordpolen"],
   flurry_tip:"Trykk for en snøbyge ❄️",
+  sl_tel_dist:"Avstand", sl_tel_alt:"Høyde", sl_tel_lead:"Rudolfs nese", sl_tel_nose:"🔴 100 %",
+  sl_recent:"Nettopp levert: {stops}", eve_prog:"{done}/{total} klar",
+  sl_rooftop_near:"✨ Julenissen er snart her — nærmer seg {home} ({m} min)! 🔔",
+  sl_rooftop_over:"🌟 Julenissen er rett over {home}! Lytt etter bjellene! 🎅",
   locale:"nb-NO"
  },
  nl: {
@@ -693,6 +721,10 @@ const I18N = {
   eve_ready:"✨ Helemaal klaar voor de Kerstman!",
   eve_items:["🍪 Koekjes & melk klaargezet voor de Kerstman", "🥕 Wortels klaar voor Rudolf", "🧦 Sokken of plek onder de boom klaar", "📮 Verlanglijstje naar de Noordpool gestuurd"],
   flurry_tip:"Tik voor een sneeuwbui ❄️",
+  sl_tel_dist:"Afstand", sl_tel_alt:"Hoogte", sl_tel_lead:"Neus van Rudolf", sl_tel_nose:"🔴 100%",
+  sl_recent:"Zojuist bezorgd: {stops}", eve_prog:"{done}/{total} klaar",
+  sl_rooftop_near:"✨ De Kerstman is er bijna — nadert {home} ({m} min)! 🔔",
+  sl_rooftop_over:"🌟 De Kerstman vliegt boven {home}! Luister naar de belletjes! 🎅",
   locale:"nl-NL"
  },
  fi: {
@@ -755,6 +787,10 @@ const I18N = {
   eve_ready:"✨ Kaikki valmiina Joulupukille!",
   eve_items:["🥣 Joulupuuro jätetty tontulle", "🥕 Porkkanat valmiina Petterille", "🧦 Sukat tai paikka kuusen alla valmiina", "📮 Toivelista lähetetty Korvatunturille"],
   flurry_tip:"Napauta lumipyryyn ❄️",
+  sl_tel_dist:"Etäisyys", sl_tel_alt:"Korkeus", sl_tel_lead:"Rudolfin nenä", sl_tel_nose:"🔴 100 %",
+  sl_recent:"Juuri jaettu: {stops}", eve_prog:"{done}/{total} valmis",
+  sl_rooftop_near:"✨ Joulupukki on melkein täällä — lähestyy paikkaa {home} ({m} min)! 🔔",
+  sl_rooftop_over:"🌟 Joulupukki on kohteen {home} yläpuolella! Kuuntele kulkusia! 🎅",
   locale:"fi-FI"
  },
  pl: {
@@ -817,6 +853,10 @@ const I18N = {
   eve_ready:"✨ Wszystko gotowe dla Mikołaja!",
   eve_items:["🍪 Ciasteczka i mleko dla Mikołaja", "🥕 Marchewki gotowe dla Rudolfa", "🧦 Skarpety lub miejsce pod choinką gotowe", "📮 List wysłany na Biegun Północny"],
   flurry_tip:"Stuknij, by wywołać śnieżycę ❄️",
+  sl_tel_dist:"Odległość", sl_tel_alt:"Wysokość", sl_tel_lead:"Nos Rudolfa", sl_tel_nose:"🔴 100%",
+  sl_recent:"Właśnie dostarczono: {stops}", eve_prog:"{done}/{total} gotowe",
+  sl_rooftop_near:"✨ Święty Mikołaj już blisko — kurs na {home} ({m} min)! 🔔",
+  sl_rooftop_over:"🌟 Święty Mikołaj leci nad {home}! Słuchaj dzwoneczków! 🎅",
   locale:"pl-PL"
  },
  it: {
@@ -879,6 +919,10 @@ const I18N = {
   eve_ready:"✨ Tutto pronto per Babbo Natale!",
   eve_items:["🍪 Biscotti e latte pronti per Babbo Natale", "🥕 Carote pronte per Rudolph", "🧦 Calze o spazio sotto l’albero pronti", "📮 Letterina inviata al Polo Nord"],
   flurry_tip:"Tocca per una folata di neve ❄️",
+  sl_tel_dist:"Distanza", sl_tel_alt:"Altitudine", sl_tel_lead:"Naso di Rudolf", sl_tel_nose:"🔴 100%",
+  sl_recent:"Appena consegnato: {stops}", eve_prog:"{done}/{total} pronti",
+  sl_rooftop_near:"✨ Babbo Natale è quasi qui — verso {home} ({m} min)! 🔔",
+  sl_rooftop_over:"🌟 Babbo Natale è sopra {home}! Ascolta i campanelli! 🎅",
   locale:"it-IT"
  },
  pt: {
@@ -941,6 +985,10 @@ const I18N = {
   eve_ready:"✨ Tudo pronto para o Pai Natal!",
   eve_items:["🍪 Bolachas e leite para o Pai Natal", "🥕 Cenouras prontas para o Rodolfo", "🧦 Meias ou espaço debaixo da árvore pronto", "📮 Carta enviada para o Polo Norte"],
   flurry_tip:"Toca para uma rajada de neve ❄️",
+  sl_tel_dist:"Distância", sl_tel_alt:"Altitude", sl_tel_lead:"Nariz do Rudolf", sl_tel_nose:"🔴 100%",
+  sl_recent:"Entregue agora: {stops}", eve_prog:"{done}/{total} prontos",
+  sl_rooftop_near:"✨ O Pai Natal está quase a chegar a {home} ({m} min)! 🔔",
+  sl_rooftop_over:"🌟 O Pai Natal está sobre {home}! Ouve os guizos! 🎅",
   locale:"pt-PT"
  },
  cs: {
@@ -1003,6 +1051,10 @@ const I18N = {
   eve_ready:"✨ Vše připraveno na Ježíška!",
   eve_items:["🍪 Cukroví a mléko připraveno", "🥕 Mrkev nachystána pro soby", "🧦 Punčochy nebo místo pod stromečkem", "📮 Dopis odeslán na severní pól"],
   flurry_tip:"Klepni pro sněhovou vánici ❄️",
+  sl_tel_dist:"Vzdálenost", sl_tel_alt:"Výška", sl_tel_lead:"Rudolfův nos", sl_tel_nose:"🔴 100 %",
+  sl_recent:"Právě doručeno: {stops}", eve_prog:"{done}/{total} hotovo",
+  sl_rooftop_near:"✨ Ježíšek je skoro tady — míří k {home} ({m} min)! 🔔",
+  sl_rooftop_over:"🌟 Ježíšek letí nad {home}! Poslouchejte zvonečky! 🎅",
   locale:"cs-CZ"
  },
  hu: {
@@ -1065,6 +1117,10 @@ const I18N = {
   eve_ready:"✨ Minden készen áll az ünnepre!",
   eve_items:["🍪 Süti és tej kikészítve", "🥕 Répa előkészítve Rudolfnak", "🧦 Kiscsizma vagy hely a fa alatt készen", "📮 Kívánságlista elküldve"],
   flurry_tip:"Koppints egy hóförgeteghez ❄️",
+  sl_tel_dist:"Távolság", sl_tel_alt:"Magasság", sl_tel_lead:"Rudolf orra", sl_tel_nose:"🔴 100%",
+  sl_recent:"Épp kézbesítve: {stops}", eve_prog:"{done}/{total} kész",
+  sl_rooftop_near:"✨ Mindjárt itt a Mikulás — közelít ide: {home} ({m} perc)! 🔔",
+  sl_rooftop_over:"🌟 A szán már itt száll {home} felett! Hallgasd a csengőket! 🎅",
   locale:"hu-HU"
  }
 };
@@ -1839,10 +1895,10 @@ class NordpolCams extends HTMLElement {
     if(this._c.remote!==false && !this._c.cams[i]?.file){
       const rdir=(this._c.remote_dir||CAM_REMOTE_DIR).replace(/\/$/,"");
       if(preferCycle){
-        const curl=`${rdir}/${pref}${i+1}_${per}.mp4`; const cc=this._exists[curl];
+        const curl=`${rdir}/${pref}${i+1}_${per}.mp4?v=${VER}`; const cc=this._exists[curl];
         if(!cc || cc.ok || Date.now()-cc.t >= CAM_RECHECK_MIN*60000) return {src:curl,kind:"file",url:curl};
       }
-      const rurl=`${rdir}/cam${i+1}_${per}.mp4`; const cached=this._exists[rurl];
+      const rurl=`${rdir}/cam${i+1}_${per}.mp4?v=${VER}`; const cached=this._exists[rurl];
       if(!cached || cached.ok || Date.now()-cached.t >= CAM_RECHECK_MIN*60000) return {src:rurl,kind:"file",url:rurl};
     }
     return {src:"",kind:"none",url:""};
@@ -2015,17 +2071,41 @@ class NordpolCams extends HTMLElement {
           <circle cx="52" cy="70" r="4" fill="#ff9aa2" opacity=".6"/><circle cx="88" cy="70" r="4" fill="#ff9aa2" opacity=".6"/>
         </svg>`;
       };
-      const clipUrl=this._c.elf_peek_clip || "";
       b.addEventListener("click",e=>{ e.stopPropagation(); finish(); });
       tile.appendChild(b);
-      if(clipUrl && !reducedMotion()){
-        const v=document.createElement("video"); v.muted=true; v.defaultMuted=true; v.playsInline=true; v.loop=true; v.autoplay=true;
-        v.addEventListener("error",showSvg,{once:true});
-        v.src=clipUrl;
-        b.appendChild(v);
-        const p=v.play&&v.play(); p&&p.catch&&p.catch(showSvg);
-      } else {
-        showSvg();
+      if(reducedMotion()){ showSvg(); }
+      else {
+        const playPeek=(url,cacheMiss)=>{
+          if(!b.isConnected || this._camPrank?.tile!==tile) return;
+          const v=document.createElement("video"); v.muted=true; v.defaultMuted=true; v.playsInline=true; v.loop=true; v.autoplay=true;
+          v.dataset.kind="file"; v.dataset.url=url;
+          v.addEventListener("error",()=>{ if(cacheMiss) this._exists[url]={ok:false,t:Date.now()}; showSvg(); },{once:true});
+          v.src=url;
+          b.appendChild(v);
+          const p=v.play&&v.play(); p&&p.catch&&p.catch(showSvg);
+        };
+        const explicit=this._c.elf_peek_clip || "";
+        if(explicit){
+          playPeek(explicit, false);
+        } else {
+          (async()=>{
+            let chosen="", cacheMiss=false;
+            if(this._localOn()){
+              const dir=(this._c.file_dir||CAM_FILE_DIR).replace(/\/$/,"");
+              const lurl=`${dir}/cam_elf_peek.mp4?v=${VER}`;
+              if(await this._probe(lurl)){ chosen=lurl; cacheMiss=true; }
+            }
+            if(!chosen && this._c.remote!==false){
+              const rdir=(this._c.remote_dir||CAM_REMOTE_DIR).replace(/\/$/,"");
+              const rurl=`${rdir}/cam_elf_peek.mp4?v=${VER}`;
+              const rc=this._exists[rurl];
+              if(!rc || rc.ok || Date.now()-rc.t >= CAM_RECHECK_MIN*60000){ chosen=rurl; cacheMiss=true; }
+            }
+            if(!b.isConnected || this._camPrank?.tile!==tile) return;
+            if(chosen) playPeek(chosen, cacheMiss);
+            else showSvg();
+          })();
+        }
       }
     }
     return { camLabel };
@@ -2122,8 +2202,8 @@ class NordpolCams extends HTMLElement {
       for(const [u,ded] of [
         [`${rdir}/mailroom_letter_${per}.mp4?v=${VER}`,true],
         [`${rdir}/mailroom_letter.mp4?v=${VER}`,true],
-        [`${rdir}/${pref}${mi+1}_${per}.mp4`,false],
-        [`${rdir}/cam${mi+1}_${per}.mp4`,false]
+        [`${rdir}/${pref}${mi+1}_${per}.mp4?v=${VER}`,false],
+        [`${rdir}/cam${mi+1}_${per}.mp4?v=${VER}`,false]
       ]) if(notFailed(u)) push(u,"file",ded);
     }
 
@@ -2770,15 +2850,20 @@ class NordpolSleigh extends HTMLElement {
       computeHelper: mkHelper()
     };
   }
-  setConfig(c){ this._c=Object.assign({eta:"23:59"}, c||{}); this._t=T(this._c); this._tr=TRaw(this._c); this._demo=false; this._route=null; this._eveKey=null; this._build(); }
+  setConfig(c){ this._c=Object.assign({eta:"23:59"}, c||{}); this._t=T(this._c); this._tr=TRaw(this._c); this._demo=false; this._eveForce=false; this._rooftopAlerted=false; this._route=null; this._eveKey=null; this._build(); }
   set hass(h){ const first=!this._hass; this._hass=h; if(first){ this._makeRoute(); this._drawBase(); this._tick(); } }
   getCardSize(){ return 6; }
   getGridOptions(){ return {columns:"full", rows:"auto"}; }
+  _distKm(lat1,lon1,lat2,lon2){
+    const R=6371, r=Math.PI/180, dLat=(lat2-lat1)*r, dLon=(lon2-lon1)*r;
+    const a=Math.sin(dLat/2)**2 + Math.cos(lat1*r)*Math.cos(lat2*r)*Math.sin(dLon/2)**2;
+    return 2*R*Math.atan2(Math.sqrt(a), Math.sqrt(Math.max(0,1-a)));
+  }
   _home(){ const c=this._c, hc=(this._hass&&this._hass.config)||{}; const h=typeof c.home==="object"&&c.home?c.home:{name:c.home};
     const y=eventYear(this._wall(new Date()),c), [dmo,dday]=dateMD(c); const lat=+(h.lat??h.latitude??c.latitude??hc.latitude??51.5), lon=+(h.lon??h.longitude??c.longitude??hc.longitude??0);
     let off=h.utc_offset??c.utc_offset; if(off==null) off=tzOffsetH(h.tz||h.time_zone||c.time_zone||hc.time_zone, y, dmo, dday); if(off==null) off=-new Date(Date.UTC(y,dmo,dday)).getTimezoneOffset()/60;
     return {name:h.name||hc.location_name||this._tr.sl_home, lat, lon, off:+off}; }
-  _makeRoute(){ const H=this._home(), lg=langOf(this._c), t0=hm(this._c.eta||"23:59")-H.off*60; this._homeName=H.name; this._homeT=t0; this._homeOff=H.off;
+  _makeRoute(){ const H=this._home(), lg=langOf(this._c), t0=hm(this._c.eta||"23:59")-H.off*60; this._homeName=H.name; this._homeLat=H.lat; this._homeLon=H.lon; this._homeT=t0; this._homeOff=H.off;
     const extra=(this._c.extra_stops||[]).map(s=>[s.name,s.name,+s.lat,+s.lon,+s.utc_offset,s.local||"23:30"]);
     /* All stops are shifted by the same amount as your ETA (default 23:59), so Santa reaches every place at the same local clock time
       and the route stays east→west no matter what ETA/location is configured. */
@@ -2806,16 +2891,32 @@ class NordpolSleigh extends HTMLElement {
       .eta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;padding:10px 14px;border-radius:14px;
         background:rgba(214,32,47,.35);border:1px solid rgba(255,120,120,.5);font-weight:800;font-size:18px}
       .eta span:last-child{font-variant-numeric:tabular-nums;color:#ffd878;text-align:right}
+      .rooftop-alert{margin-top:10px;padding:10px 12px;border-radius:14px;font:800 clamp(12.5px,1.25vw,15px)/1.35 system-ui,sans-serif;text-align:center;
+        color:#231302;background:linear-gradient(110deg,#ffe07d,#fff3c4,#ffd054,#ffe07d);background-size:240% 100%;
+        border:1.5px solid #fff6cf;box-shadow:0 0 18px rgba(255,216,120,.55),0 6px 16px rgba(0,0,0,.45);animation:rooftop-glow 3.2s linear infinite}
+      @keyframes rooftop-glow{0%{background-position:0% 50%}100%{background-position:240% 50%}}
+      .tel-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
+      .tel-cell{min-width:0;padding:7px 6px;border-radius:11px;text-align:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,214,120,.28);box-sizing:border-box}
+      .tel-k{font-size:clamp(9.5px,2.5cqi,11px);color:#cfe8d8;text-transform:uppercase;letter-spacing:.35px;overflow-wrap:anywhere;line-height:1.15}
+      .tel-v{margin-top:2px;font-size:clamp(11.5px,3.1cqi,14.5px);font-weight:800;font-variant-numeric:tabular-nums;color:#ffd878;overflow-wrap:anywhere}
+      .recent-del{margin-top:8px;padding:6px 10px;border-radius:10px;background:rgba(0,0,0,.24);border:1px solid rgba(126,240,168,.28);
+        font:600 clamp(11px,1.05vw,13px)/1.35 system-ui,sans-serif;color:#d9f3e3;overflow-wrap:anywhere}
       .news{margin-top:10px;font-size:14px;opacity:.92;line-height:1.45}
       .demobar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
       .demobtn{appearance:none;font:700 clamp(12.5px,1.1vw,14px) system-ui,sans-serif;padding:7px 13px;border-radius:999px;cursor:pointer;color:#fff8e7;
         background:rgba(255,255,255,.1);border:1px solid rgba(255,214,120,.45);max-width:100%;box-sizing:border-box;transition:background .15s,border-color .15s}
       .demobtn:hover{background:rgba(255,255,255,.18);border-color:#ffd878}
       .demobtn.on{background:linear-gradient(180deg,#d6202f,#8d0f19);border-color:#ffd878}
-      .evechk{margin-top:10px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,214,120,.38);box-sizing:border-box;max-width:100%}
+      .evechk{margin-top:10px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,214,120,.38);box-sizing:border-box;max-width:100%;transition:border-color .25s,box-shadow .25s}
+      .evechk.all-done{border-color:#ffd878;box-shadow:0 0 18px rgba(255,216,120,.38)}
       .evechk[hidden]{display:none}
       .eve-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;font:700 clamp(12px,1.2vw,14.5px) system-ui,sans-serif;color:#ffd878;margin-bottom:6px;flex-wrap:wrap}
-      .eve-done{font-size:11.5px;padding:2px 8px;border-radius:999px;background:rgba(14,110,58,.65);border:1px solid rgba(126,240,168,.5);color:#7ef0a8}
+      .eve-meta{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+      .eve-count{font-size:11px;font-variant-numeric:tabular-nums;padding:2px 7px;border-radius:999px;background:rgba(255,214,120,.16);border:1px solid rgba(255,214,120,.45);color:#ffeab8}
+      .eve-done{font-size:11.5px;padding:2px 8px;border-radius:999px;background:rgba(14,110,58,.72);border:1px solid rgba(255,216,120,.75);color:#fff8e7;animation:eve-sparkle 1.4s ease-in-out infinite alternate}
+      @keyframes eve-sparkle{from{box-shadow:0 0 4px rgba(255,216,120,.35)}to{box-shadow:0 0 14px rgba(255,216,120,.9)}}
+      .eve-prog{height:6px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden;margin-bottom:8px}
+      .eve-prog i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#f59e0b,#ffd878,#fff3c4);transition:width .25s ease}
       .eve-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
       @media (max-width: 480px){.eve-list{grid-template-columns:minmax(0,1fr)}}
       .eve-item{appearance:none;display:flex;align-items:center;gap:6px;width:100%;box-sizing:border-box;padding:6px 8px;border-radius:10px;border:1px solid rgba(255,214,120,.3);
@@ -2841,10 +2942,17 @@ class NordpolSleigh extends HTMLElement {
       <div class="map"><svg id="svg" viewBox="0 0 360 180" preserveAspectRatio="none"></svg></div><div id="info"></div>
       <div class="evechk" id="evechk" hidden></div>
       <div class="demobar"><button type="button" class="demobtn" id="demobtn">${t.sl_btn_demo}</button></div></div></ha-card>`;
-    const demo=()=>{ this._demo=!this._demo; this._demoStart=Date.now(); this._tick(); };
+    const demo=()=>{ this._demo=!this._demo; this._eveForce=false; this._rooftopAlerted=false; this._demoStart=Date.now(); this._tick(); };
     longPress(r.getElementById("hd"),900,demo); keyAct(r.getElementById("hd"), null, demo);
     r.getElementById("demobtn").addEventListener("click",()=>{ demo(); this.dispatchEvent(new CustomEvent("nordpol-sfx",{detail:{type:this._demo?"sleigh":"tap"},bubbles:true,composed:true})); });
     if(this._hass||this._c.home&&typeof this._c.home==="object"){ this._makeRoute(); this._drawBase(); }
+  }
+  startEvePreview(){
+    if(!this._route) this._makeRoute();
+    if(!this.shadowRoot.querySelector("#svg line")) this._drawBase();
+    this._demo=true; this._eveForce=true; this._rooftopAlerted=false; this._eveKey=null;
+    this._demoStart=Date.now()-27000;
+    this._tick();
   }
   _xy(lat,lon){ return [lon+180, 90-lat]; }
   _path(pts){ let d=""; for(let i=0;i<pts.length;i++){ const [la,lo]=pts[i];
@@ -2889,9 +2997,9 @@ class NordpolSleigh extends HTMLElement {
     const today=new Date(w.getFullYear(),w.getMonth(),w.getDate());
     const target=new Date(eventYear(w,this._c),mo,dd);
     const nights=Math.round((target-today)/86400000);
-    const show = mode==="on" || (mode==="auto" && !after && (nights<=2 || !!this._demo));
+    const show = !!this._eveForce || mode==="on" || (mode==="auto" && !after && (nights<=2 || !!this._demo));
     if(!show){
-      if(this._eveKey!=="hidden"){ this._eveKey="hidden"; box.hidden=true; box.innerHTML=""; }
+      if(this._eveKey!=="hidden"){ this._eveKey="hidden"; box.hidden=true; box.classList.remove("all-done"); box.innerHTML=""; }
       return;
     }
     const sk=this._eveStorageKey(now);
@@ -2900,21 +3008,36 @@ class NordpolSleigh extends HTMLElement {
     const key=sk+"|"+items.map((_,i)=>state[i]?1:0).join("");
     if(this._eveKey===key && !box.hidden) return;
     this._eveKey=key;
-    const allDone=items.length>0 && items.every((_,i)=>state[i]);
+    const doneCount=items.filter((_,i)=>state[i]).length;
+    const totalCount=items.length;
+    const pct=totalCount>0?Math.round(doneCount*100/totalCount):0;
+    const allDone=totalCount>0 && doneCount===totalCount;
     box.hidden=false;
-    box.innerHTML=`<div class="eve-hd"><span>${this._t.eve_title}</span>${allDone?`<span class="eve-done">${this._t.eve_ready}</span>`:""}</div>
+    box.classList.toggle("all-done", allDone);
+    box.innerHTML=`<div class="eve-hd"><span>${this._t.eve_title}</span><span class="eve-meta"><span class="eve-count">${F(this._t.eve_prog,{done:doneCount,total:totalCount})}</span>${allDone?`<span class="eve-done">${this._t.eve_ready}</span>`:""}</span></div>
+      <div class="eve-prog" aria-hidden="true"><i style="width:${pct}%"></i></div>
       <div class="eve-list">${items.map((lbl,i)=>`<button type="button" class="eve-item${state[i]?" done":""}" data-ei="${i}" aria-pressed="${state[i]?"true":"false"}"><span>${state[i]?"✅":"⬜"}</span><span>${lbl}</span></button>`).join("")}</div>`;
     box.querySelectorAll(".eve-item").forEach(btn=>btn.addEventListener("click",()=>{
-      const idx=+btn.dataset.ei; const cur=this._readEveState(sk); cur[idx]=!cur[idx];
+      const idx=+btn.dataset.ei; const cur=this._readEveState(sk);
+      const prevAll=items.length>0 && items.every((_,i)=>cur[i]);
+      cur[idx]=!cur[idx];
+      const nextAll=items.length>0 && items.every((_,i)=>cur[i]);
       this._writeEveState(sk,cur); this._eveKey=null;
-      if(cur[idx]) this.dispatchEvent(new CustomEvent("nordpol-sfx",{detail:{type:"star"},bubbles:true,composed:true}));
+      if(cur[idx]){
+        if(!prevAll && nextAll){
+          Snow.flurry(3500);
+          this.dispatchEvent(new CustomEvent("nordpol-sfx",{detail:{type:"sleighbell"},bubbles:true,composed:true}));
+        } else {
+          this.dispatchEvent(new CustomEvent("nordpol-sfx",{detail:{type:"star"},bubbles:true,composed:true}));
+        }
+      }
       this._renderEveChecklist(new Date(), false);
     }));
   }
   _tick(){
     if(!this._route) return; const t=this._t, R=this._route; const now=new Date(); let min;
     const real=(now-this._base(now))/60000;
-    if(this._demo){ const el=(Date.now()-this._demoStart)/1000; min=this._demoMin(el); if(min>R[R.length-1].t+10){this._demo=false; min=undefined;} }
+    if(this._demo){ const el=(Date.now()-this._demoStart)/1000; min=this._demoMin(el); if(min>R[R.length-1].t+10){this._demo=false; this._eveForce=false; this._rooftopAlerted=false; min=undefined;} }
     else if(real>=Math.min(-this._homeOff*60,R[0].t-120) && real<=R[R.length-1].t+30) min=real;
     const sr=this.shadowRoot, info=sr.getElementById("info"), mode=sr.getElementById("mode"), sl=sr.getElementById("sl"); if(!sl) return;
     const db=sr.getElementById("demobtn"); if(db){ db.textContent=this._demo?this._tr.sl_btn_stop:this._tr.sl_btn_demo; db.classList.toggle("on",!!this._demo); db.setAttribute("aria-pressed",this._demo?"true":"false"); }
@@ -2947,7 +3070,42 @@ class NordpolSleigh extends HTMLElement {
     let eta; if(toHome>60) eta=F(t.sl_in_h,{h:Math.floor(toHome/60),m:Math.floor(toHome%60)}); else if(toHome>5) eta=F(t.sl_in_m,{m:Math.ceil(toHome)});
     else if(toHome>-20) eta=t.sl_now; else eta=t.sl_been;
     const speed = p.state==="fly" ? (8000+Math.round(Math.abs(Math.sin(min))*4000)).toLocaleString(this._tr.locale) : "0";
-    info.innerHTML=`<div class="big">${where}<br><span style="font-weight:500;font-size:.9em">${F(t.sl_gifts,{n:gifts.toLocaleString(this._tr.locale)})} · ${F(t.sl_speed,{s:speed})} · ${t.sl_rudolf}</span></div>
+    const distKm = this._distKm(p.lat, p.lon, this._homeLat, this._homeLon);
+    const distStr = Math.round(distKm).toLocaleString(this._tr.locale);
+    const nearRooftop = toHome<=30 && toHome>-15 && p.state!=="pre" && p.state!=="done";
+    if(nearRooftop){
+      if(!this._rooftopAlerted && this.isConnected && !inPicker(this)){
+        this._rooftopAlerted=true;
+        Snow.flurry(3500);
+        this.dispatchEvent(new CustomEvent("nordpol-sfx",{detail:{type:"sleighbell"},bubbles:true,composed:true}));
+      }
+    } else if(toHome>35 || toHome<=-15){
+      this._rooftopAlerted=false;
+    }
+    let altM = 0;
+    if(p.state==="fly"){
+      if(nearRooftop){
+        const frac=Math.min(1, Math.max(0, Math.abs(toHome)/30));
+        altM=Math.round(120 + frac*380);
+      } else {
+        altM=Math.round(9500 + 2200*Math.sin(min*0.45) + 400*Math.cos(min*1.1));
+      }
+    }
+    const altStr = altM.toLocaleString(this._tr.locale);
+    const rooftopBanner = nearRooftop
+      ? `<div class="rooftop-alert" role="status">${toHome<=3 ? F(t.sl_rooftop_over,{home:esc(this._homeName)}) : F(t.sl_rooftop_near,{home:esc(this._homeName),m:Math.ceil(toHome)})}</div>`
+      : "";
+    const recentStops = p.state==="pre" ? [] : (p.state==="done" ? R.slice(Math.max(1,R.length-4), R.length-1) : R.slice(Math.max(1,p.i-2), p.i+1)).reverse();
+    const recentHtml = recentStops.length
+      ? `<div class="recent-del">📦 ${F(t.sl_recent,{stops:recentStops.map(s=>esc(s.name)).join(" · ")})}</div>`
+      : "";
+    info.innerHTML=`${rooftopBanner}<div class="big">${where}<br><span style="font-weight:500;font-size:.9em">${F(t.sl_gifts,{n:gifts.toLocaleString(this._tr.locale)})} · ${F(t.sl_speed,{s:speed})} · ${t.sl_rudolf}</span></div>
+      <div class="tel-strip">
+        <div class="tel-cell"><div class="tel-k">${t.sl_tel_dist}</div><div class="tel-v">${distStr} km</div></div>
+        <div class="tel-cell"><div class="tel-k">${t.sl_tel_alt}</div><div class="tel-v">${altStr} m</div></div>
+        <div class="tel-cell"><div class="tel-k">${t.sl_tel_lead}</div><div class="tel-v">${t.sl_tel_nose}</div></div>
+      </div>
+      ${recentHtml}
       <div class="eta"><span>${F(t.sl_eta,{home:esc(this._homeName)})}</span><span>${eta}</span></div>`;
   }
   connectedCallback(){ this._iv=setInterval(()=>this._tick(),1000); this._fast=setInterval(()=>{ if(this._demo) this._tick(); },200); this._tick(); }

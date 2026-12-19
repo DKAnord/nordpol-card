@@ -124,7 +124,7 @@ const test = (group, name, fn) => TESTS.push({ group, name, fn });
 
 window.__runBehaviorTests = async function () {
   const want = (new URLSearchParams(location.search).get("groups") || "all").split(",");
-  const ALL = ["base", "width", "dst", "dates", "nice", "probes", "cycle", "live", "preview", "editor", "elf", "a11y", "mischief"];
+  const ALL = ["base", "width", "dst", "dates", "nice", "probes", "cycle", "live", "preview", "editor", "elf", "a11y", "mischief", "v29"];
   const groups = want.includes("all") ? ALL : want;
   const results = []; const ran = new Set();
   const ctx = {
@@ -528,14 +528,14 @@ test("probes", "default config (hosted clips): zero requests to /local and src =
   __setNow(instant("Europe/Copenhagen", 2026, 11, 10, 12, 0));
   const { el, log } = await camRun(camCfg(), 300);
   eq(log.filter(r => r.p.startsWith("/local/")).length, 0, "no /local probes (no 404s)");
-  ok(srcs(el).every((s, i) => s === `https://dkanord.github.io/nordpol-card/media/cam${i + 1}_day.mp4`), "all 4 tiles use the hosted day clip " + srcs(el).join(" "));
+  ok(srcs(el).every((s, i) => s === `https://dkanord.github.io/nordpol-card/media/cam${i + 1}_day.mp4?v=2.9.0`), "all 4 tiles use the hosted day clip " + srcs(el).join(" "));
 });
 test("probes", "custom remote_dir: zero 404s, every request succeeds", async ({ eq, ok }) => {
   __setNow(instant("Europe/Copenhagen", 2026, 11, 10, 19, 0));
   const { el, log } = await camRun(camCfg({ remote_dir: "/remote" }));
   eq(log.filter(r => r.p.startsWith("/local/")).length, 0, "no /local requests");
   ok(log.length > 0 && log.every(r => r.p.startsWith("/remote/cam")), "only /remote clip requests");
-  ok(srcs(el).every((s, i) => s.endsWith(`/remote/cam${i + 1}_evening.mp4`)), "evening clips");
+  ok(srcs(el).every((s, i) => s.endsWith(`/remote/cam${i + 1}_evening.mp4?v=2.9.0`)), "evening clips");
 });
 test("probes", "local files present: 1 HEAD per cam, local wins, no duplicate probes, recheck is bounded", async ({ eq, ok }) => {
   __setNow(instant("Europe/Copenhagen", 2026, 11, 10, 12, 0));
@@ -582,12 +582,12 @@ test("cycle", "view toggle switches 4-grid <-> 1-view cycle, cycles on ended, an
   const dots = [...el.shadowRoot.querySelectorAll(".cdot")];
   eq(dots.length, 4, "4 cycle indicator dots rendered");
   const activeVid = () => el.shadowRoot.querySelector(".cycstage video.active");
-  ok((activeVid().getAttribute("src") || "").endsWith("/remote/cycle1_day.mp4"), "cycle slot 0 loads cycle1_day.mp4");
+  ok((activeVid().getAttribute("src") || "").endsWith("/remote/cycle1_day.mp4?v=2.9.0"), "cycle slot 0 loads cycle1_day.mp4?v=2.9.0");
 
   for (const [step, wantNum] of [[1, 2], [2, 3], [3, 4], [4, 1]]) {
     activeVid().dispatchEvent(new Event("ended"));
     await sleep(60);
-    ok((activeVid().getAttribute("src") || "").endsWith(`/remote/cycle${wantNum}_day.mp4`), `ended step ${step} advances to cycle${wantNum}_day.mp4`);
+    ok((activeVid().getAttribute("src") || "").endsWith(`/remote/cycle${wantNum}_day.mp4?v=2.9.0`), `ended step ${step} advances to cycle${wantNum}_day.mp4?v=2.9.0`);
     ok(el.shadowRoot.querySelector(`.cdot[data-ci="${wantNum - 1}"]`).classList.contains("on"), `dot ${wantNum} active`);
   }
   el.shadowRoot.querySelector('.cdot[data-ci="2"]').click();
@@ -602,7 +602,7 @@ test("cycle", "view toggle switches 4-grid <-> 1-view cycle, cycles on ended, an
   const leg = mount("nordpol-cam-card", camCfg({ view: "cycle", remote_dir: "/remote-legacy" }), { hass: mkHA().makeHass() });
   await sleep(220);
   const legSrc = leg.shadowRoot.querySelector(".cycstage video.active").getAttribute("src") || "";
-  ok(legSrc.endsWith("/remote-legacy/cam1_day.mp4"), "cycle falls back to legacy cam1_day.mp4 when cycle1_day.mp4 404s (got " + legSrc + ")");
+  ok(new URL(legSrc, location.href).pathname.endsWith("/remote-legacy/cam1_day.mp4") && legSrc.includes("?v=2.9.0"), "cycle falls back to legacy cam1_day.mp4?v=2.9.0 when cycle1_day.mp4 404s (got " + legSrc + ")");
   cleanup();
   eq(__iv.size, beforeIv, "no leaked intervals after cycle card removal");
 });
@@ -1068,6 +1068,156 @@ test("mischief", "all 6 pranks, HA trigger, date-aware ticker, snow flurry, and 
   const heroF = mount("nordpol-hero-card", { language: "en", snow: false }, { ha });
   heroF._applySnow();
   window.Snow_test_done = false;
+  __setNow(RealDate.now());
+});
+
+/* v2.9.0: cam_elf_peek.mp4 resolution, v2 mailroom cue, Christmas Eve Magic Mode & 14-lang sleigh parity */
+test("v29", "cam_elf_peek resolution order, SVG fallback, letter_cue v2 parity, sleigh haversine/telemetry/rooftop/checklist & 14-lang parity", async ({ eq, ok }) => {
+  localStorage.clear();
+  const ha = mkHA({ lists: { "todo.nordpol_nice_list": [kid("k1", "Freja", 85, 75, "👧")] } });
+  __setNow(Date.parse("2026-12-18T12:00:00+01:00"));
+
+  // 1a. Explicit elf_peek_clip override wins over local and remote
+  const cOv = mount("nordpol-cam-card", camCfg({ elf_peek_clip: "/remote/custom_peek.mp4", prefer_files: true, file_dir: "/local/present", remote_dir: "/remote" }), { ha });
+  await sleep(40);
+  cOv.applyCamPrank("cam_peek", "Pip", () => {});
+  await sleep(30);
+  const ovVid = cOv.shadowRoot.querySelector(".elf-peek-wrap video");
+  ok(!!ovVid && ovVid.getAttribute("src") === "/remote/custom_peek.mp4", "explicit elf_peek_clip override used directly");
+
+  // 1b. Local prefer_files probes /local/present/cam_elf_peek.mp4?v=2.9.0
+  await reqlog(true);
+  const cLoc = mount("nordpol-cam-card", camCfg({ prefer_files: true, file_dir: "/local/present", remote_dir: "/remote" }), { ha });
+  await sleep(40);
+  await reqlog(true);
+  cLoc.applyCamPrank("cam_peek", "Pip", () => {});
+  await sleep(60);
+  const locReqs = await reqlog(true);
+  ok(locReqs.some(r => r.m === "HEAD" && r.p === "/local/present/cam_elf_peek.mp4"), "local prefer_files HEAD-probes cam_elf_peek.mp4");
+  const locVid = cLoc.shadowRoot.querySelector(".elf-peek-wrap video");
+  ok(!!locVid && (locVid.getAttribute("src") || "").includes("/local/present/cam_elf_peek.mp4?v=2.9.0"), "local cam_elf_peek.mp4?v=2.9.0 selected when present");
+
+  // 1c. Remote default (prefer_files: false, remote: true) uses remote cam_elf_peek.mp4?v=2.9.0 with 0 /local probes
+  const cRem = mount("nordpol-cam-card", camCfg({ prefer_files: false, remote: true, remote_dir: "/remote" }), { ha });
+  await sleep(40);
+  await reqlog(true);
+  cRem.applyCamPrank("cam_peek", "Pip", () => {});
+  await sleep(40);
+  const remReqs = await reqlog(true);
+  eq(remReqs.filter(r => r.p.startsWith("/local/")).length, 0, "remote cam_peek makes 0 /local requests");
+  const remVid = cRem.shadowRoot.querySelector(".elf-peek-wrap video");
+  ok(!!remVid && (remVid.getAttribute("src") || "").includes("/remote/cam_elf_peek.mp4?v=2.9.0"), "remote cam_elf_peek.mp4?v=2.9.0 selected");
+
+  // 1d. Remote 404 falls back cleanly to inline SVG elf
+  const cMiss = mount("nordpol-cam-card", camCfg({ prefer_files: false, remote: true, remote_dir: "/remote-legacy" }), { ha });
+  await sleep(40);
+  cMiss.applyCamPrank("cam_peek", "Pip", () => {});
+  await sleep(120);
+  const missVid = cMiss.shadowRoot.querySelector(".elf-peek-wrap video");
+  if (missVid) missVid.dispatchEvent(new Event("error"));
+  await sleep(20);
+  ok(!!cMiss.shadowRoot.querySelector(".elf-peek-wrap .elf-peek-svg"), "cam_peek falls back to SVG on missing remote clip");
+
+  // 2. mailroom_letter.mp4 default letter_cue coordinates match v2 STYLE_BIBLE.md
+  cRem.triggerLetter({ child: "Freja", text: "A wooden train" });
+  await sleep(850);
+  const ltrStage = cRem.shadowRoot.querySelector(".letter-stage");
+  ok(!!ltrStage, "letter-stage created for v2 cue check");
+  const stStyle = ltrStage.getAttribute("style") || "";
+  for (const tok of ["--lx:52%", "--ly:83%", "--lw:36%", "--lrot:-0.4deg", "--ltilt:19deg"]) {
+    ok(stStyle.includes(tok), `letter_cue style includes ${tok}`);
+  }
+  cRem._clearLetter(true);
+
+  // 3. NordpolSleigh haversine distance math
+  const sleigh = mount("nordpol-sleigh-card", {
+    language: "en",
+    eta: "23:59",
+    eve_checklist: "off",
+    home: { name: "Copenhagen", lat: 55.6761, lon: 12.5683, tz: "Europe/Copenhagen" }
+  }, { ha });
+  eq(Math.round(sleigh._distKm(55.6761, 12.5683, 55.6761, 12.5683)), 0, "haversine identical point is 0 km");
+  const cphLon = sleigh._distKm(55.6761, 12.5683, 51.5074, -0.1278);
+  ok(Math.abs(cphLon - 956) < 15, `haversine Copenhagen-London ≈ 956 km (got ${Math.round(cphLon)})`);
+
+  // 4. Rooftop proximity alert, telemetry strip, recent deliveries & sleighbell dedup
+  const sfxLog = [];
+  sleigh.addEventListener("nordpol-sfx", e => sfxLog.push(e.detail && e.detail.type));
+  // Far away (dec 24 morning relative to base) -> no rooftop banner, but telemetry strip visible during flight
+  const baseMs = sleigh._base(new Date());
+  const homeT = sleigh._homeT;
+  __setNow(baseMs + (homeT - 90) * 60000);
+  sleigh._tick();
+  eq(sleigh.shadowRoot.querySelectorAll(".rooftop-alert").length, 0, "no rooftop banner at 90 min out");
+  eq(sleigh.shadowRoot.querySelectorAll(".tel-strip .tel-cell").length, 3, "3 telemetry cells rendered during flight");
+  ok(sleigh.shadowRoot.querySelector(".tel-strip").textContent.includes("km"), "telemetry strip displays km");
+  ok(sleigh.shadowRoot.querySelector(".tel-strip").textContent.includes("m"), "telemetry strip displays altitude m");
+  ok(sleigh.shadowRoot.querySelector(".tel-strip").textContent.includes("100%"), "telemetry strip displays Rudolph 100%");
+  ok(!!sleigh.shadowRoot.querySelector(".recent-del"), "recent deliveries ticker rendered during flight");
+
+  // Approach window (toHome = 12) -> golden banner + sleighbell + snow flurry ONCE
+  sfxLog.length = 0;
+  __setNow(baseMs + (homeT - 12) * 60000);
+  sleigh._tick();
+  const nearText = sleigh.shadowRoot.querySelector(".rooftop-alert")?.textContent || "";
+  ok(nearText.includes("Copenhagen") && nearText.includes("12"), `rooftop approach banner mentions home & min (${nearText})`);
+  eq(sfxLog.filter(x => x === "sleighbell").length, 1, "sleighbell fired once on rooftop approach");
+  ok(snowCanvases() >= 1, "rooftop alert triggers celebratory snow flurry");
+
+  // Second tick inside approach window must NOT re-fire sleighbell
+  __setNow(baseMs + (homeT - 2) * 60000);
+  sleigh._tick();
+  const overText = sleigh.shadowRoot.querySelector(".rooftop-alert")?.textContent || "";
+  ok(overText.toLowerCase().includes("overhead") && overText.includes("Copenhagen"), `overhead banner shown at 2 min (${overText})`);
+  eq(sfxLog.filter(x => x === "sleighbell").length, 1, "sleighbell does not re-fire while remaining in window");
+
+  // Exiting window resets alert flag
+  __setNow(baseMs + (homeT + 25) * 60000);
+  sleigh._tick();
+  eq(sleigh.shadowRoot.querySelectorAll(".rooftop-alert").length, 0, "rooftop banner clears after leaving window");
+  eq(sleigh._rooftopAlerted, false, "_rooftopAlerted resets after leaving window");
+
+  // 5. startEvePreview forces Eve checklist open even when eve_checklist is "off"
+  __setNow(Date.parse("2026-12-18T12:00:00+01:00"));
+  sleigh.startEvePreview();
+  eq(sleigh._demo, true, "startEvePreview activates demo flight");
+  eq(sleigh.shadowRoot.getElementById("evechk").hidden, false, "startEvePreview reveals Eve checklist even when off");
+
+  // 6. Eve checklist golden progress meter & final-box celebration
+  sfxLog.length = 0;
+  const chkBtns = () => [...sleigh.shadowRoot.querySelectorAll(".eve-item")];
+  eq(sleigh.shadowRoot.querySelector(".eve-count").textContent, "0/4 done", "initial eve progress is 0/4 done");
+  chkBtns()[0].click();
+  chkBtns()[1].click();
+  chkBtns()[2].click();
+  eq(sleigh.shadowRoot.querySelector(".eve-count").textContent, "3/4 done", "3/4 eve progress updates");
+  eq(sleigh.shadowRoot.querySelector(".eve-prog i").style.width, "75%", "progress bar width is 75%");
+  eq(sfxLog.filter(x => x === "star").length, 3, "non-final checks play star chime");
+  eq(sfxLog.filter(x => x === "sleighbell").length, 0, "sleighbell not played before final check");
+  chkBtns()[3].click();
+  ok(sleigh.shadowRoot.getElementById("evechk").classList.contains("all-done"), "eve checklist gets all-done glow class");
+  ok(!!sleigh.shadowRoot.querySelector(".eve-done"), "all-done celebration badge rendered");
+  eq(sleigh.shadowRoot.querySelector(".eve-prog i").style.width, "100%", "progress bar width is 100%");
+  eq(sfxLog.filter(x => x === "sleighbell").length, 1, "final check dispatches sleighbell chime");
+
+  // 7. Render sleigh rooftop approach + checklist in all 14 languages (no undefined/null leaks)
+  for (const lg of LANGS) {
+    const sc = mount("nordpol-sleigh-card", {
+      language: lg,
+      eta: "23:59",
+      eve_checklist: "on",
+      home: { name: "TestCity", lat: 55.68, lon: 12.57, tz: "Europe/Copenhagen" }
+    }, { ha });
+    const bm = sc._base(new Date());
+    __setNow(bm + (sc._homeT - 10) * 60000);
+    sc._tick();
+    const txt = sc.shadowRoot.getElementById("info").textContent + " " + sc.shadowRoot.getElementById("evechk").textContent;
+    ok(!!sc.shadowRoot.querySelector(".rooftop-alert"), `rooftop alert rendered in ${lg}`);
+    ok(!!sc.shadowRoot.querySelector(".tel-strip"), `telemetry strip rendered in ${lg}`);
+    ok(!!sc.shadowRoot.querySelector(".eve-count"), `eve progress counter rendered in ${lg}`);
+    ok(!/\bundefined\b|\bnull\b|\[object/i.test(txt), `no undefined/null/[object leak in ${lg}`);
+    ok(!/[{](home|m|stops|done|total)[}]/.test(txt), `no raw template placeholder in ${lg}`);
+  }
   __setNow(RealDate.now());
 });
 </script>

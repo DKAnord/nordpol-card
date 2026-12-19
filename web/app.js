@@ -450,6 +450,23 @@
       if (hd) hd.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
     }
 
+    function launchEvePreview() {
+      closeDrawer();
+      clickBoardTab(0);
+      const sleighCard = board.shadowRoot && board.shadowRoot.querySelector("nordpol-sleigh-card");
+      if (sleighCard && typeof sleighCard.startEvePreview === "function") {
+        sleighCard.startEvePreview();
+        const eveEl = sleighCard.shadowRoot && sleighCard.shadowRoot.getElementById("evechk");
+        if (eveEl && !eveEl.hidden && typeof eveEl.scrollIntoView === "function") {
+          const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          eveEl.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "nearest" });
+        }
+      } else {
+        launchTestFlight();
+      }
+      audio.play("sleighbell");
+    }
+
     function unlockParentMode() {
       closeDrawer();
       clickBoardTab(1);
@@ -932,6 +949,7 @@
           <section class="np-sec">
             <h3 class="np-sec-title">${escapeHtml(L.sec_actions)}</h3>
             <div class="np-btn-grid">
+              <button type="button" class="np-btn np-btn-gold" id="np-eve-preview" style="grid-column:1/-1">🎅 ${escapeHtml(L.btn_eve_preview)}</button>
               <button type="button" class="np-btn np-btn-festive" id="np-test-flight">✈️ ${escapeHtml(L.btn_test_flight)}</button>
               <button type="button" class="np-btn np-btn-primary" id="np-parent-mode">🔓 ${escapeHtml(L.btn_parent_mode)}</button>
               <button type="button" class="np-btn" id="np-trigger-prank">🧝 ${escapeHtml(L.btn_trigger_prank)}</button>
@@ -1079,6 +1097,7 @@
       });
       updateFullscreenBtn();
 
+      $("np-eve-preview").addEventListener("click", launchEvePreview);
       $("np-test-flight").addEventListener("click", launchTestFlight);
       $("np-parent-mode").addEventListener("click", unlockParentMode);
       $("np-trigger-prank").addEventListener("click", () => {
@@ -1249,7 +1268,8 @@
       openDrawer,
       closeDrawer,
       refreshBoard,
-      updateSettings
+      updateSettings,
+      launchEvePreview
     };
     window.__NORDPOL_WEB_API__ = api;
     if (typeof opts.onReady === "function") opts.onReady(api);

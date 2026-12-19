@@ -49,6 +49,14 @@
           [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(c, f, i * 0.055, 0.22, 0.06, "triangle"));
         } else if (kind === "sleigh") {
           [1174.66, 1479.98, 1760.0, 2349.32].forEach((f, i) => tone(c, f, i * 0.05, 0.26, 0.045, "sine"));
+        } else if (kind === "sleighbell") {
+          // Warm sparkling sleigh-bell jingle (two crisp harmonic shakes)
+          [0, 0.22].forEach(off => {
+            [2093.0, 2637.02, 3135.96, 3520.0, 4186.01].forEach((f, i) => {
+              tone(c, f, off + i * 0.028, 0.22, 0.028, i % 2 === 0 ? "sine" : "triangle");
+            });
+          });
+          tone(c, 1567.98, 0.44, 0.34, 0.032, "sine");
         } else if (kind === "stamp") {
           tone(c, 185.0, 0, 0.12, 0.09, "triangle");
           tone(c, 880.0, 0.07, 0.26, 0.065, "sine");

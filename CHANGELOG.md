@@ -2,6 +2,16 @@
 
 All notable changes to Nordpol Card are documented here. Dates are in Europe/Copenhagen.
 
+## 2.9.0 – 2026-12-19
+
+- **v2 Cinema Media Parity & `cam_elf_peek.mp4` Auto-Wire (`dist/nordpol-card.js`, `web/sw.js`):** Bumped `VER` to `"2.9.0"` and added `?v=2.9.0` cache-busting to remote `cam*.mp4` / `cycle*.mp4` / `cam_elf_peek.mp4` / `mailroom_letter*.mp4` URLs so browsers and HA pick up the newly rendered v2 clips immediately. Upgraded `NordpolCams.applyCamPrank("cam_peek")` resolution order: (1) explicit `elf_peek_clip` override, (2) local `${dir}/cam_elf_peek.mp4?v=2.9.0` when local clips are enabled (HEAD-probed and cached), (3) remote `${rdir}/cam_elf_peek.mp4?v=2.9.0` when `remote !== false`, (4) instant graceful fallback to inline SVG elf on error or `prefers-reduced-motion`. Verified `mailroom_letter.mp4` default `letter_cue` (`start: 9.0, stampAt: 14.8, end: 17.0, x: 52, y: 83, w: 36, rot: -0.4, tilt: 19`) matches the 24.0s v2 spec. Bumped service worker cache to `nordpol-shell-v13`.
+- **Christmas Eve Magic Mode ("Juleaften Special", ALL 14 languages):**
+  - Added haversine distance calculation (`_distKm`), Live Flight Telemetry Strip (Distance in `km`, Altitude in `m`, Rudolph's nose `100%`), and Recent Deliveries mini-ticker (`sl_recent`) during flight/demo mode in `NordpolSleigh`.
+  - Added shimmering golden Rooftop Proximity Magic Alert (`toHome <= 30 && toHome > -15`, switching copy at `toHome <= 3` overhead), dispatching `"sleighbell"` SFX + triggering `Snow.flurry()` once per approach (resets after exiting the window).
+  - Upgraded Eve Checklist with a golden progress bar (`done/total`) and celebratory `.all-done` shimmer + `Snow.flurry()` + `"sleighbell"` chime on checking the final box.
+  - Added zero-asset `"sleighbell"` Web Audio synthesis in `web/audio.js` and a 1-click **"Christmas Eve Preview"** Quick Action (`#np-eve-preview` / `startEvePreview()`) in `web/app.js` across all 14 languages (`en`, `da`, `fr`, `de`, `es`, `sv`, `nb`, `nl`, `fi`, `pl`, `it`, `pt`, `cs`, `hu`), XSS-safe (`T`/`esc()`).
+- **Deploy Checklist & Tests (`docs/V2_MEDIA_DEPLOY.md`, `tests/`):** Documented the verified 14-clip `media/nordpol-videos.zip` manifest and post-approval commands for `gh-pages`, `main`/tag `v2.9.0`, and Home Assistant deployment; expanded `tests/behavior.html`, `tests/escaping.html`, and `tests/web.html` with `v29` resolution, haversine, rooftop alert, Eve checklist celebration, XSS, and 14-language rendering coverage.
+
 ## 2.8.0 – 2026-12-11
 
 - **Mischievous Elf ("Drillenisse") Prank Engine (`mischief`, `mischief_trigger`):** Today's elf occasionally peeks out from the board edge to pull one of 6 harmless, tap-to-catch visual pranks across all 14 languages: Snowball Splat on a cam (tap 3× to wipe), Upside-Down Cam flip, Countdown `999` sabotage, visual-only Fake Nice List entry (never modifies `todo.*`), Sticker Bomb + tilted cams, and CCTV Lens Peek (plays optional `cam_elf_peek.mp4` or falls back to an animated SVG elf + breath-fog lens). Includes `off`/`rare`/`normal`/`cheeky` scheduling, 1s long-press on the Elf tab, `input_button.nordpol_elf_prank` in `helpers/nordpol_package.yaml`, and a daily caught counter.

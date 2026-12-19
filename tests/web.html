@@ -602,7 +602,25 @@ window.__runWebTests = async () => {
   assert(fullCfg.mischief === "cheeky" && fullCfg.sleigh.eve_checklist === "on" && fullCfg.hero.show_ticker === false && fullCfg.hero.atmosphere === false,
     "Web Settings persists mischief, eve_checklist, show_ticker, and atmosphere into board config");
 
-  // Quick Actions: Trigger Elf Prank & Snow Flurry
+  // Quick Actions: Christmas Eve Preview, Trigger Elf Prank & Snow Flurry
+  const evePreviewBtn = doc.getElementById("np-eve-preview");
+  assert(!!evePreviewBtn, "Christmas Eve Preview button exists in Quick Actions");
+  evePreviewBtn.click();
+  await sleep(40);
+  const sleighPreview = api.board.shadowRoot.querySelector("nordpol-sleigh-card");
+  assert(sleighPreview._demo === true && !sleighPreview.shadowRoot.getElementById("evechk").hidden,
+    "Christmas Eve Preview starts test flight and displays Eve checklist");
+  assert(typeof w.NordpolWebAudio.createAudio().play === "function", "NordpolWebAudio ready");
+  const testAudio = w.NordpolWebAudio.createAudio();
+  testAudio.setEnabled(true);
+  testAudio.play("sleighbell");
+  testAudio.setEnabled(false);
+  // Stop demo cleanly before continuing
+  sleighPreview.shadowRoot.getElementById("demobtn").click();
+  await sleep(20);
+  doc.getElementById("np-settings-btn").click();
+  await sleep(20);
+
   doc.getElementById("np-trigger-prank").click();
   await sleep(30);
   assert(api.board.shadowRoot.querySelectorAll(".elf-peeker").length === 1, "Quick Action triggers elf prank");

@@ -45,7 +45,7 @@ Create a dedicated **Local To-do** list named **`Nordpol nice list`** (`todo.nor
 2. Click **+ Add Card** → choose **Nordpol: tablet board**.
 3. Pick your **Language**, **Sleigh ETA**, and **Nice list** to-do entity in the visual editor and click **Save**.
 
-All 25 North Pole cam videos (`12` 4-grid cams + `12` 25s 1-view cycle clips + `mailroom_letter.mp4`) and your Home Assistant location & time zone work automatically out of the box.
+All North Pole cam videos (`12` 4-grid cams + `12` 25s 1-view cycle clips + `mailroom_letter.mp4` + optional `cam_elf_peek.mp4` prank cameo) and your Home Assistant location & time zone work automatically out of the box.
 
 > [!TIP]
 > **Quick & parent controls:**
