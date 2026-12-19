@@ -3,7 +3,7 @@
    Cam clips stream from CAM_REMOTE_DIR (GitHub Pages) by default. Your own /local/nordpol clips are used with
    cams.prefer_files: true (local first) or cams.remote: false (local only, never contacts github.io). */
 (() => {
-const VER = "2.9.0";
+const VER = "2.9.1";
 const REPO_URL = "https://github.com/DKAnord/nordpol-card";
 /* === Camera periods (override in card config: periods / file_dir). Each period starts at "from" (local time). === */
 const CAM_PERIODS = [
@@ -1662,6 +1662,7 @@ class NordpolCams extends HTMLElement {
     this._clearLetter(true);
     this._closeFull(false);
     this._closeLetterModal(false);
+    this._pauseVideos();
     clearTimeout(this._blipT); this._blipT=null;
     const r = this.shadowRoot || this.attachShadow({mode:"open"}); r.innerHTML="";
     css(r, BASE_CSS + `
@@ -2313,6 +2314,14 @@ class NordpolCams extends HTMLElement {
     m.addEventListener("click",()=>close(true)); document.addEventListener("keydown",onKey,true); m.focus&&m.focus();
     this._clock();
   }
+  _pauseVideos(){
+    const all=[...(this._vids||[]), ...(this._cycVids||[])];
+    all.forEach(v=>{ try{ v&&v.pause&&v.pause(); }catch(e){} });
+  }
+  _resumeVideos(){
+    const active=this._isCycle() ? (this._cycVids && this._cycVids[this._cycSlot] ? [this._cycVids[this._cycSlot]] : []) : (this._vids||[]);
+    active.forEach(v=>{ const p=v&&v.play&&v.play(); p&&p.catch&&p.catch(()=>{}); });
+  }
   connectedCallback(){
     clearInterval(this._iv); clearInterval(this._nv); clearInterval(this._gv); clearInterval(this._pv);
     this._iv=setInterval(()=>this._clock(),1000);
@@ -2321,11 +2330,17 @@ class NordpolCams extends HTMLElement {
     this._pv=setInterval(()=>this._update(false),30000);
     this._nv=setInterval(()=>this._noise(),80);
     this._gv=setInterval(()=>this._glitch(), 7000+Math.random()*5000);
-    (this._vids||[]).forEach(v=>{const p=v.play&&v.play(); p&&p.catch&&p.catch(()=>{});});
+    this._resumeVideos();
+    if(!this._onVis){
+      this._onVis=()=>{ if(!document.hidden && this.isConnected){ this._clock(); this._resumeVideos(); } };
+      document.addEventListener("visibilitychange", this._onVis);
+    }
   }
   disconnectedCallback(){
     clearInterval(this._iv); clearInterval(this._nv); clearInterval(this._gv); clearInterval(this._pv);
     clearTimeout(this._blipT); this._blipT=null;
+    if(this._onVis){ document.removeEventListener("visibilitychange", this._onVis); this._onVis=null; }
+    this._pauseVideos();
     this.clearCamPrank();
     this._clearLetter(true);
     this._closeFull(false);
@@ -2947,8 +2962,9 @@ class NordpolSleigh extends HTMLElement {
       :host(.tab) .eta{font-size:clamp(14px,1.5vw,18.5px);padding:9px 13px;margin-top:10px}
       :host(.tab) .news{font-size:clamp(12.5px,1.15vw,15px);margin-top:8px;line-height:1.45}
     `);
+    this._lastInfoHtml=null; this._lastRooftopHtml=null;
     r.innerHTML+=`<ha-card class="np"><div class="hd" id="hd">${this._c.title?esc(this._c.title):t.sl_title}<small id="mode">${t.sl_radar}</small></div><div class="bd">
-      <div class="map"><svg id="svg" viewBox="0 0 360 180" preserveAspectRatio="none"></svg></div><div id="info"></div>
+      <div class="map"><svg id="svg" viewBox="0 0 360 180" preserveAspectRatio="none"></svg></div><div id="info"><div id="rooftop-slot"></div><div id="info-body"></div></div>
       <div class="evechk" id="evechk" hidden></div>
       <div class="demobar"><button type="button" class="demobtn" id="demobtn">${t.sl_btn_demo}</button></div></div></ha-card>`;
     const demo=()=>{ this._demo=!this._demo; this._eveForce=false; this._rooftopAlerted=false; this._demoStart=Date.now(); this._tick(); };
@@ -3048,7 +3064,7 @@ class NordpolSleigh extends HTMLElement {
     const real=(now-this._base(now))/60000;
     if(this._demo){ const el=(Date.now()-this._demoStart)/1000; min=this._demoMin(el); if(min>R[R.length-1].t+10){this._demo=false; this._eveForce=false; this._rooftopAlerted=false; min=undefined;} }
     else if(real>=Math.min(-this._homeOff*60,R[0].t-120) && real<=R[R.length-1].t+30) min=real;
-    const sr=this.shadowRoot, info=sr.getElementById("info"), mode=sr.getElementById("mode"), sl=sr.getElementById("sl"); if(!sl) return;
+    const sr=this.shadowRoot, info=sr.getElementById("info"), slot=sr.getElementById("rooftop-slot"), body=sr.getElementById("info-body"), mode=sr.getElementById("mode"), sl=sr.getElementById("sl"); if(!sl||!info||!slot||!body) return;
     const db=sr.getElementById("demobtn"); if(db){ db.textContent=this._demo?this._tr.sl_btn_stop:this._tr.sl_btn_demo; db.classList.toggle("on",!!this._demo); db.setAttribute("aria-pressed",this._demo?"true":"false"); }
     const afterAll = min===undefined && real>R[R.length-1].t+30;
     this._renderEveChecklist(now, afterAll);
@@ -3061,8 +3077,10 @@ class NordpolSleigh extends HTMLElement {
       const rows=after?t.sl_after_rows.map(k=>[k,100]):t.sl_rows.map((k,i)=>[k,V[i]]);
       const news=t.sl_news[(now.getDate()*24+now.getHours())%t.sl_news.length];
       const [x,y]=this._xy(R[0].lat,R[0].lon); sl.setAttribute("transform",`translate(${x},${y})`); sr.getElementById("done").setAttribute("d","");
-      info.innerHTML=`<div class="st">${rows.map(([k,v])=>`<div class="row"><span>${k}</span><div class="pb"><i style="width:${v}%"></i></div><b>${v}%</b></div>`).join("")}</div>
+      if(slot.firstChild){ slot.innerHTML=""; this._lastRooftopHtml=null; }
+      const parkedHtml=`<div class="st">${rows.map(([k,v])=>`<div class="row"><span>${k}</span><div class="pb"><i style="width:${v}%"></i></div><b>${v}%</b></div>`).join("")}</div>
         <div class="big">${after?t.sl_after:`🛠️ ${news}`}</div>${after?"":`<div class="news">${F(t.sl_parked,{home:esc(this._homeName),eta:esc(this._c.eta),date:esc(this._dlabel())})}</div>`}`;
+      if(parkedHtml!==this._lastInfoHtml){ this._lastInfoHtml=parkedHtml; body.innerHTML=parkedHtml; }
       return;
     }
     const p=this._pos(min); mode.textContent=this._demo?this._tr.sl_demo_mode:F(this._tr.sl_live,{date:this._dlabel()});
@@ -3101,14 +3119,17 @@ class NordpolSleigh extends HTMLElement {
       }
     }
     const altStr = altM.toLocaleString(this._tr.locale);
-    const rooftopBanner = nearRooftop
-      ? `<div class="rooftop-alert" role="status">${toHome<=3 ? F(t.sl_rooftop_over,{home:esc(this._homeName)}) : F(t.sl_rooftop_near,{home:esc(this._homeName),m:Math.ceil(toHome)})}</div>`
-      : "";
+    if(nearRooftop){
+      const rHtml=toHome<=3 ? F(t.sl_rooftop_over,{home:esc(this._homeName)}) : F(t.sl_rooftop_near,{home:esc(this._homeName),m:Math.ceil(toHome)});
+      let rEl=slot.firstElementChild;
+      if(!rEl){ rEl=document.createElement("div"); rEl.className="rooftop-alert"; rEl.setAttribute("role","status"); slot.appendChild(rEl); }
+      if(rHtml!==this._lastRooftopHtml){ this._lastRooftopHtml=rHtml; rEl.innerHTML=rHtml; }
+    } else if(slot.firstChild){ slot.innerHTML=""; this._lastRooftopHtml=null; }
     const recentStops = p.state==="pre" ? [] : (p.state==="done" ? R.slice(Math.max(1,R.length-4), R.length-1) : R.slice(Math.max(1,p.i-2), p.i+1)).reverse();
     const recentHtml = recentStops.length
       ? `<div class="recent-del">📦 ${F(t.sl_recent,{stops:recentStops.map(s=>esc(s.name)).join(" · ")})}</div>`
       : "";
-    info.innerHTML=`${rooftopBanner}<div class="big">${where}<br><span style="font-weight:500;font-size:.9em">${F(t.sl_gifts,{n:gifts.toLocaleString(this._tr.locale)})} · ${F(t.sl_speed,{s:speed})} · ${t.sl_rudolf}</span></div>
+    const bodyHtml=`<div class="big">${where}<br><span style="font-weight:500;font-size:.9em">${F(t.sl_gifts,{n:gifts.toLocaleString(this._tr.locale)})} · ${F(t.sl_speed,{s:speed})} · ${t.sl_rudolf}</span></div>
       <div class="tel-strip">
         <div class="tel-cell"><div class="tel-k">${t.sl_tel_dist}</div><div class="tel-v">${distStr} km</div></div>
         <div class="tel-cell"><div class="tel-k">${t.sl_tel_alt}</div><div class="tel-v">${altStr} m</div></div>
@@ -3116,8 +3137,9 @@ class NordpolSleigh extends HTMLElement {
       </div>
       ${recentHtml}
       <div class="eta"><span>${F(t.sl_eta,{home:esc(this._homeName)})}</span><span>${eta}</span></div>`;
+    if(bodyHtml!==this._lastInfoHtml){ this._lastInfoHtml=bodyHtml; body.innerHTML=bodyHtml; }
   }
-  connectedCallback(){ this._iv=setInterval(()=>this._tick(),1000); this._fast=setInterval(()=>{ if(this._demo) this._tick(); },200); this._tick(); }
+  connectedCallback(){ clearInterval(this._iv); clearInterval(this._fast); this._iv=setInterval(()=>this._tick(),1000); this._fast=setInterval(()=>{ if(this._demo) this._tick(); },200); this._tick(); }
   disconnectedCallback(){ clearInterval(this._iv); clearInterval(this._fast); }
 }
 

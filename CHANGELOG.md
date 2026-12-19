@@ -2,6 +2,13 @@
 
 All notable changes to Nordpol Card are documented here. Dates are in Europe/Copenhagen.
 
+## 2.9.1 – 2026-12-19
+
+- **Modal & Listener Cleanup (PR #3):** Added `_closeFull()` and `_closeLetterModal()` cleanup hooks on `NordpolCams` (`_build()`, `disconnectedCallback()`, and reopen paths) to eliminate document-level modal, interval, and capture-phase `keydown` leaks, guarding focus restoration with `isConnected`.
+- **Tablet Wake Resume & Video Lifecycle (`NordpolCams`):** Added `_pauseVideos()` / `_resumeVideos()` (supporting both 4-view grid and 1-view cycle modes), cleared existing timers before re-arming in `connectedCallback()`, and registered a single `visibilitychange` listener (removed on disconnect) so wall tablets recover video playback and clock ticks smoothly after sleep.
+- **Smooth Rooftop Shimmer & Zero-Churn Sleigh Updates (`NordpolSleigh`):** Split `#info` into `#rooftop-slot` and `#info-body` with last-HTML guards so `.rooftop-alert` keeps its DOM node across ticks (preventing `rooftop-glow` animation resets and screen-reader re-announcements), identical parked/flight ticks avoid DOM churn, and `connectedCallback()` clears existing intervals before re-arming.
+- **CI Media Integrity & SW Cache:** Added `cam_elf_peek.mp4` to `.github/workflows/pages.yml`'s 26-clip integrity guard and bumped `web/sw.js` cache to `nordpol-shell-v14`.
+
 ## 2.9.0 – 2026-12-19
 
 - **v2 Cinema Media Parity & `cam_elf_peek.mp4` Auto-Wire (`dist/nordpol-card.js`, `web/sw.js`):** Bumped `VER` to `"2.9.0"` and added `?v=2.9.0` cache-busting to remote `cam*.mp4` / `cycle*.mp4` / `cam_elf_peek.mp4` / `mailroom_letter*.mp4` URLs so browsers and HA pick up the newly rendered v2 clips immediately. Upgraded `NordpolCams.applyCamPrank("cam_peek")` resolution order: (1) explicit `elf_peek_clip` override, (2) local `${dir}/cam_elf_peek.mp4?v=2.9.0` when local clips are enabled (HEAD-probed and cached), (3) remote `${rdir}/cam_elf_peek.mp4?v=2.9.0` when `remote !== false`, (4) instant graceful fallback to inline SVG elf on error or `prefers-reduced-motion`. Verified `mailroom_letter.mp4` default `letter_cue` (`start: 9.0, stampAt: 14.8, end: 17.0, x: 52, y: 83, w: 36, rot: -0.4, tilt: 19`) matches the 24.0s v2 spec. Bumped service worker cache to `nordpol-shell-v13`.

@@ -46,7 +46,7 @@ jobs:
           cp src/docs/screenshot-sleigh.png site/og-preview.png
           touch site/.nojekyll
 
-      - name: Assert all 25 media clips remain intact
+      - name: Assert all 26 media clips remain intact
         run: |
           for cam in 1 2 3 4; do
             for per in morning day evening; do
@@ -55,6 +55,7 @@ jobs:
             done
           done
           test -s "site/media/mailroom_letter.mp4"
+          test -s "site/media/cam_elf_peek.mp4"
 
       - name: Commit and push gh-pages
         working-directory: site
