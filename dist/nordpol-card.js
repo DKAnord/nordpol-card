@@ -47,7 +47,7 @@ const I18N = {
   periods:{morning:"🌅 morgen", day:"☀️ dag", evening:"🌙 aften", morgen:"🌅 morgen", dag:"☀️ dag", aften:"🌙 aften"},
   nice_title:"⭐ Artig-listen", nice_sub:"Julemandens notesbog", parent:"🔓 Forældre-tilstand (lukker selv efter {t})",
   why:"Hvad skete der? (fx hjalp med at dække bord)", log_title:"📜 Nisseloggen", no_log:"Ingen notater endnu…", hold:"🔒 hold på overskriften i 1 sek.",
-  hold_pin:"🔒 hold 1 sek. · PIN", pin_title:"🔒 Forældre-PIN", pin_wrong:"Forkert PIN – prøv igen", pin_ph:"Indtast PIN", pin_unlock:"Lås op",
+  hold_pin:"🔒 hold 1 sek. · PIN", pin_title:"🔒 Forældre-PIN", pin_wrong:"Forkert PIN – prøv igen", pin_ph:"Indtast PIN", pin_unlock:"Lås op", pin_back:"Slet",
   lv:["Uh-oh… kul i sokken? 🪨","Nisserne holder øje 👀","Næsten artig 🙂","Artig ⭐","SUPER-artig 🌟"],
   reset:"🔄 Nulstil artig-listen", reset_q:"Nulstil artig-listen?", reset_txt:"Alle børn sættes til deres startpoint, og nisseloggen starter forfra.",
   yes_reset:"Ja, nulstil", cancel:"Annullér", new_start:"Ny start – nisserne holder øje! 👀",
@@ -101,7 +101,7 @@ const I18N = {
   sl_news:["Nisserne lakerer de sidste træheste 🐴","Rudolf øver landinger på hustage 🏠","Mor Julemand tester nye pebernødder 🍪",
    "Kanen får nye bjælder monteret 🔔","Nissebanden sorterer ønskesedler 📜","Gavepapir: 4.812 km rullet ud 🎁",
    "Julemanden prøver sin nye røde dragt 🎅","Rensdyrene får ekstra havre 🌾","Nisse-radaren kalibreres 📡","Slæde-GPS opdateres med nye veje 🗺️"],
-  sl_btn_demo:"✈️ Prøvetur", sl_btn_stop:"⏹ Stop prøvetur", cam_conn:"Forbinder…", elf_prog:"⭐ {done}/24", elf_today:"I dag",
+  sl_btn_demo:"✈️ Prøvetur", sl_btn_stop:"⏹ Stop prøvetur", cam_conn:"Forbinder…", elf_prog:"⭐ {done}/24", elf_today:"I dag", elf_prev:"Forrige dag", elf_next:"Næste dag",
   tab_sleigh:"Kanen", tab_nice:"Artig", tab_elf:"Nissen", cam_view_grid:"4-delt gitter", cam_view_cycle:"1-delt cyklus", cam_letter_btn:"Send et brev til julemanden", cam_letter_title:"📮 Brev til julemanden", cam_letter_name:"Dit navn", cam_letter_name_ph:"Valgfrit (fx Freja)", cam_letter_msg:"Kære julemand…", cam_letter_msg_ph:"Skriv dit juleønske…", cam_letter_send:"Send til postrummet", cam_letter_item:"Brev fra {name} ({time})", cam_letter_item_anon:"Brev til julemanden ({time})", cam_letter_incoming:"📮 NYT BREV · POSTRUMMET", cam_letter_reading:"✨ Nisserne læser dit brev…", cam_letter_dear:"Kære julemand,", cam_letter_from:"— {name}", cam_letter_approved:"★ MODTAGET · NORDPOLEN ★", cam_letter_back:"Tilbage",
   prank_snowball:"❄️ {elf} kastede en snebold på {cam}! Tryk 3× for at tørre den væk!",
   prank_flip:"🙃 Hov! {elf} vendte {cam} på hovedet!",
@@ -140,7 +140,7 @@ const I18N = {
   periods:{morning:"🌅 morgon", day:"☀️ dag", evening:"🌙 kväll", morgen:"🌅 morgon", dag:"☀️ dag", aften:"🌙 kväll"},
   nice_title:"⭐ Snällistan", nice_sub:"Tomtens anteckningsbok", parent:"🔓 Föräldraläge (stängs efter {t})",
   why:"Vad hände? (t.ex. hjälpte till att duka)", log_title:"📜 Nisseloggbok", no_log:"Inga anteckningar än…", hold:"🔒 håll på rubriken i 1 sek.",
-  hold_pin:"🔒 håll 1 sek. · PIN", pin_title:"🔒 Föräldra-PIN", pin_wrong:"Fel PIN – försök igen", pin_ph:"Ange PIN", pin_unlock:"Lås upp",
+  hold_pin:"🔒 håll 1 sek. · PIN", pin_title:"🔒 Föräldra-PIN", pin_wrong:"Fel PIN – försök igen", pin_ph:"Ange PIN", pin_unlock:"Lås upp", pin_back:"Radera",
   lv:["Oj då… kol i strumpan? 🪨","Nissarna håller koll 👀","Nästan snäll 🙂","Snäll ⭐","SUPERsnäll 🌟"],
   reset:"🔄 Nollställ snällistan", reset_q:"Nollställa snällistan?", reset_txt:"Alla barn får tillbaka sin startpoäng och nisseloggen börjar om.",
   yes_reset:"Ja, nollställ", cancel:"Avbryt", new_start:"Nystart – nissarna håller koll! 👀",
@@ -194,7 +194,7 @@ const I18N = {
   sl_news:["Nissarna målar de sista dalahästarna 🐴","Rudolf övar landningar på hustak 🏠","Tomtemor provbakar nya pepparkakor 🍪",
    "Släden får nya bjällror monterade 🔔","Nissarna sorterar önskelistor 📜","Presentpapper: 4 812 km utrullat 🎁",
    "Tomten provar sin nya röda dräkt 🎅","Renarna får extra havre 🌾","Nisseradarn kalibreras 📡","Slädens GPS får nya kartor 🗺️"],
-  sl_btn_demo:"✈️ Provtur", sl_btn_stop:"⏹ Stoppa provtur", cam_conn:"Ansluter…", elf_prog:"⭐ {done}/24", elf_today:"I dag",
+  sl_btn_demo:"✈️ Provtur", sl_btn_stop:"⏹ Stoppa provtur", cam_conn:"Ansluter…", elf_prog:"⭐ {done}/24", elf_today:"I dag", elf_prev:"Föregående dag", elf_next:"Nästa dag",
   tab_sleigh:"Släden", tab_nice:"Snäll", tab_elf:"Nissen", cam_view_grid:"4-rutnätsvy", cam_view_cycle:"1-vycykel", cam_letter_btn:"Skicka ett brev till tomten", cam_letter_title:"📮 Brev till tomten", cam_letter_name:"Ditt namn", cam_letter_name_ph:"Valfritt (t.ex. Maja)", cam_letter_msg:"Kära tomte…", cam_letter_msg_ph:"Skriv din julönskan…", cam_letter_send:"Skicka till postrummet", cam_letter_item:"Brev från {name} ({time})", cam_letter_item_anon:"Brev till tomten ({time})", cam_letter_incoming:"📮 INKOMMANDE BREV · POSTRUMMET", cam_letter_reading:"✨ Nissarna läser ditt brev…", cam_letter_dear:"Kära tomte,", cam_letter_from:"— {name}", cam_letter_approved:"★ MOTTAGET · NORDPOLEN ★", cam_letter_back:"Tillbaka",
   prank_snowball:"❄️ {elf} kastade en snöboll på {cam}! Tryck 3× för att torka bort!",
   prank_flip:"🙃 Hoppsan! {elf} vände {cam} upp och ner!",
@@ -233,7 +233,7 @@ const I18N = {
   periods:{morning:"🌅 morning", day:"☀️ day", evening:"🌙 evening", morgen:"🌅 morning", dag:"☀️ day", aften:"🌙 evening"},
   nice_title:"⭐ Nice list", nice_sub:"Santa's notebook", parent:"🔓 Parent mode (closes after {t})",
   why:"What happened? (e.g. helped set the table)", log_title:"📜 Elf log", no_log:"No notes yet…", hold:"🔒 hold the title for 1 sec.",
-  hold_pin:"🔒 hold 1 sec. · PIN", pin_title:"🔒 Parent PIN", pin_wrong:"Wrong PIN – try again", pin_ph:"Enter PIN", pin_unlock:"Unlock",
+  hold_pin:"🔒 hold 1 sec. · PIN", pin_title:"🔒 Parent PIN", pin_wrong:"Wrong PIN – try again", pin_ph:"Enter PIN", pin_unlock:"Unlock", pin_back:"Backspace",
   lv:["Uh-oh… coal in the stocking? 🪨","The elves are watching 👀","Almost nice 🙂","Nice ⭐","SUPER nice 🌟"],
   reset:"🔄 Reset nice list", reset_q:"Reset the nice list?", reset_txt:"Every child goes back to their starting score and the elf log starts over.",
   yes_reset:"Yes, reset", cancel:"Cancel", new_start:"Fresh start – the elves are watching! 👀",
@@ -287,7 +287,7 @@ const I18N = {
   sl_news:["The elves are painting the last rocking horses 🐴","Rudolph is practising rooftop landings 🏠","Mrs. Claus is testing new cookies 🍪",
    "New bells are fitted to the sleigh 🔔","The elves are sorting wish lists 📜","Wrapping paper: 4,812 km rolled out 🎁",
    "Santa is trying on his new red suit 🎅","The reindeer get extra oats 🌾","The elf radar is being calibrated 📡","Sleigh GPS is getting new maps 🗺️"],
-  sl_btn_demo:"✈️ Test flight", sl_btn_stop:"⏹ Stop test flight", cam_conn:"Connecting…", elf_prog:"⭐ {done}/24", elf_today:"Today",
+  sl_btn_demo:"✈️ Test flight", sl_btn_stop:"⏹ Stop test flight", cam_conn:"Connecting…", elf_prog:"⭐ {done}/24", elf_today:"Today", elf_prev:"Previous day", elf_next:"Next day",
   tab_sleigh:"Sleigh", tab_nice:"Nice list", tab_elf:"Elf", cam_view_grid:"4-view grid", cam_view_cycle:"1-view cycle", cam_letter_btn:"Send a letter to Santa", cam_letter_title:"📮 Letter to Santa", cam_letter_name:"Your name", cam_letter_name_ph:"Optional (e.g. Ella)", cam_letter_msg:"Dear Santa…", cam_letter_msg_ph:"Write your Christmas wish…", cam_letter_send:"Send to Mailroom", cam_letter_item:"Letter from {name} ({time})", cam_letter_item_anon:"Letter to Santa ({time})", cam_letter_incoming:"📮 INCOMING LETTER · MAILROOM", cam_letter_reading:"✨ Elves are reading your letter…", cam_letter_dear:"Dear Santa,", cam_letter_from:"— {name}", cam_letter_approved:"★ RECEIVED · NORTH POLE ★", cam_letter_back:"Back",
   prank_snowball:"❄️ {elf} threw a snowball at {cam}! Tap 3× to wipe it off!",
   prank_flip:"🙃 Oops! {elf} flipped {cam} upside down!",
@@ -326,7 +326,7 @@ const I18N = {
   periods:{morning:"🌅 matin", day:"☀️ journée", evening:"🌙 soir", morgen:"🌅 matin", dag:"☀️ journée", aften:"🌙 soir"},
   nice_title:"⭐ Liste des enfants sages", nice_sub:"Le carnet du Père Noël", parent:"🔓 Mode parents (se ferme après {t})",
   why:"Que s’est-il passé ? (ex. a aidé à mettre la table)", log_title:"📜 Journal des lutins", no_log:"Aucune note pour l’instant…", hold:"🔒 maintenir le titre 1 sec.",
-  hold_pin:"🔒 maintenir 1 s · PIN", pin_title:"🔒 Code PIN parents", pin_wrong:"Code PIN incorrect – réessayez", pin_ph:"Saisir le code PIN", pin_unlock:"Déverrouiller",
+  hold_pin:"🔒 maintenir 1 s · PIN", pin_title:"🔒 Code PIN parents", pin_wrong:"Code PIN incorrect – réessayez", pin_ph:"Saisir le code PIN", pin_unlock:"Déverrouiller", pin_back:"Effacer",
   lv:["Oups… du charbon dans la chaussette ? 🪨","Les lutins observent 👀","Presque sage 🙂","Sage ⭐","SUPER sage 🌟"],
   reset:"🔄 Réinitialiser la liste", reset_q:"Réinitialiser la liste des enfants sages ?", reset_txt:"Chaque enfant revient à son score de départ et le journal des lutins repart à zéro.",
   yes_reset:"Oui, réinitialiser", cancel:"Annuler", new_start:"Nouveau départ – les lutins observent ! 👀",
@@ -380,7 +380,7 @@ const I18N = {
   sl_news:["Les lutins peignent les derniers chevaux à bascule 🐴","Rodolphe s’entraîne aux atterrissages sur les toits 🏠","Mère Noël teste de nouveaux biscuits 🍪",
    "De nouveaux grelots sont posés sur le traîneau 🔔","Les lutins trient les listes de souhaits 📜","Papier cadeau : 4 812 km déroulés 🎁",
    "Le Père Noël essaie son nouveau costume rouge 🎅","Les rennes ont droit à une ration extra d’avoine 🌾","Le radar des lutins est en cours de calibrage 📡","Le GPS du traîneau met ses cartes à jour 🗺️"],
-  sl_btn_demo:"✈️ Vol d’essai", sl_btn_stop:"⏹ Arrêter le vol", cam_conn:"Connexion…", elf_prog:"⭐ {done}/24", elf_today:"Aujourd’hui",
+  sl_btn_demo:"✈️ Vol d’essai", sl_btn_stop:"⏹ Arrêter le vol", cam_conn:"Connexion…", elf_prog:"⭐ {done}/24", elf_today:"Aujourd’hui", elf_prev:"Jour précédent", elf_next:"Jour suivant",
   tab_sleigh:"Traîneau", tab_nice:"Sages", tab_elf:"Lutin", cam_view_grid:"Grille 4 vues", cam_view_cycle:"Cycle 1 vue", cam_letter_btn:"Envoyer une lettre au Père Noël", cam_letter_title:"📮 Lettre au Père Noël", cam_letter_name:"Ton prénom", cam_letter_name_ph:"Optionnel (ex. Léa)", cam_letter_msg:"Cher Père Noël…", cam_letter_msg_ph:"Écris ton vœu de Noël…", cam_letter_send:"Envoyer au tri postal", cam_letter_item:"Lettre de {name} ({time})", cam_letter_item_anon:"Lettre au Père Noël ({time})", cam_letter_incoming:"📮 LETTRE REÇUE · TRI POSTAL", cam_letter_reading:"✨ Les lutins lisent ta lettre…", cam_letter_dear:"Cher Père Noël,", cam_letter_from:"— {name}", cam_letter_approved:"★ REÇU · PÔLE NORD ★", cam_letter_back:"Retour",
   prank_snowball:"❄️ {elf} a lancé une boule de neige sur {cam} ! Touchez 3× pour essuyer !",
   prank_flip:"🙃 Oups ! {elf} a retourné {cam} à l’envers !",
@@ -419,7 +419,7 @@ const I18N = {
   periods:{morning:"🌅 Morgen", day:"☀️ Tag", evening:"🌙 Abend", morgen:"🌅 Morgen", dag:"☀️ Tag", aften:"🌙 Abend"},
   nice_title:"⭐ Artig-Liste", nice_sub:"Notizbuch des Weihnachtsmanns", parent:"🔓 Elternmodus (schließt nach {t})",
   why:"Was ist passiert? (z. B. beim Tischdecken geholfen)", log_title:"📜 Wichtel-Logbuch", no_log:"Noch keine Einträge…", hold:"🔒 Titel 1 Sek. gedrückt halten",
-  hold_pin:"🔒 1 Sek. halten · PIN", pin_title:"🔒 Eltern-PIN", pin_wrong:"Falsche PIN – nochmal versuchen", pin_ph:"PIN eingeben", pin_unlock:"Entsperren",
+  hold_pin:"🔒 1 Sek. halten · PIN", pin_title:"🔒 Eltern-PIN", pin_wrong:"Falsche PIN – nochmal versuchen", pin_ph:"PIN eingeben", pin_unlock:"Entsperren", pin_back:"Löschen",
   lv:["Oh-oh… Kohle im Stiefel? 🪨","Die Wichtel schauen zu 👀","Fast artig 🙂","Artig ⭐","SUPER artig 🌟"],
   reset:"🔄 Liste zurücksetzen", reset_q:"Artig-Liste zurücksetzen?", reset_txt:"Alle Kinder werden auf ihren Startwert zurückgesetzt und das Wichtel-Logbuch beginnt von vorn.",
   yes_reset:"Ja, zurücksetzen", cancel:"Abbrechen", new_start:"Neustart – die Wichtel schauen zu! 👀",
@@ -473,7 +473,7 @@ const I18N = {
   sl_news:["Die Wichtel lackieren die letzten Schaukelpferde 🐴","Rudolf übt Landungen auf Hausdächern 🏠","Die Weihnachtsfrau testet neue Plätzchen 🍪",
    "Neue Glöckchen werden am Schlitten montiert 🔔","Die Wichtel sortieren Wunschzettel 📜","Geschenkpapier: 4.812 km ausgerollt 🎁",
    "Der Weihnachtsmann probiert seinen neuen roten Mantel 🎅","Die Rentiere bekommen extra Hafer 🌾","Das Wichtel-Radar wird kalibriert 📡","Das Schlitten-Navi lädt neue Karten 🗺️"],
-  sl_btn_demo:"✈️ Testflug", sl_btn_stop:"⏹ Testflug stoppen", cam_conn:"Verbinde…", elf_prog:"⭐ {done}/24", elf_today:"Heute",
+  sl_btn_demo:"✈️ Testflug", sl_btn_stop:"⏹ Testflug stoppen", cam_conn:"Verbinde…", elf_prog:"⭐ {done}/24", elf_today:"Heute", elf_prev:"Vorheriger Tag", elf_next:"Nächster Tag",
   tab_sleigh:"Schlitten", tab_nice:"Artig", tab_elf:"Wichtel", cam_view_grid:"4-fach-Gitter", cam_view_cycle:"1-Ansicht-Zyklus", cam_letter_btn:"Brief an den Weihnachtsmann senden", cam_letter_title:"📮 Brief an den Weihnachtsmann", cam_letter_name:"Dein Name", cam_letter_name_ph:"Optional (z. B. Mia)", cam_letter_msg:"Lieber Weihnachtsmann…", cam_letter_msg_ph:"Schreib deinen Weihnachtswunsch…", cam_letter_send:"An die Poststelle senden", cam_letter_item:"Brief von {name} ({time})", cam_letter_item_anon:"Brief an den Weihnachtsmann ({time})", cam_letter_incoming:"📮 NEUER BRIEF · POSTSTELLE", cam_letter_reading:"✨ Die Wichtel lesen deinen Brief…", cam_letter_dear:"Lieber Weihnachtsmann,", cam_letter_from:"— {name}", cam_letter_approved:"★ ERHALTEN · NORDPOL ★", cam_letter_back:"Zurück",
   prank_snowball:"❄️ {elf} hat einen Schneeball auf {cam} geworfen! 3× tippen zum Abwischen!",
   prank_flip:"🙃 Ups! {elf} hat {cam} auf den Kopf gestellt!",
@@ -512,7 +512,7 @@ const I18N = {
   periods:{morning:"🌅 mañana", day:"☀️ día", evening:"🌙 noche", morgen:"🌅 mañana", dag:"☀️ día", aften:"🌙 noche"},
   nice_title:"⭐ Lista de niños buenos", nice_sub:"El cuaderno de Papá Noel", parent:"🔓 Modo padres (se cierra en {t})",
   why:"¿Qué pasó? (p. ej. ayudó a poner la mesa)", log_title:"📜 Diario de los elfos", no_log:"Aún no hay notas…", hold:"🔒 mantén pulsado el título 1 seg.",
-  hold_pin:"🔒 mantén 1 s · PIN", pin_title:"🔒 PIN de padres", pin_wrong:"PIN incorrecto – inténtalo de nuevo", pin_ph:"Introduce el PIN", pin_unlock:"Desbloquear",
+  hold_pin:"🔒 mantén 1 s · PIN", pin_title:"🔒 PIN de padres", pin_wrong:"PIN incorrecto – inténtalo de nuevo", pin_ph:"Introduce el PIN", pin_unlock:"Desbloquear", pin_back:"Borrar",
   lv:["Uy… ¿carbón en el calcetín? 🪨","Los elfos están mirando 👀","Casi bueno 🙂","Bueno ⭐","¡SÚPER bueno! 🌟"],
   reset:"🔄 Reiniciar lista", reset_q:"¿Reiniciar la lista de niños buenos?", reset_txt:"Todos los niños volverán a su puntuación inicial y el diario de los elfos empezará de cero.",
   yes_reset:"Sí, reiniciar", cancel:"Cancelar", new_start:"¡Nuevo comienzo – los elfos están mirando! 👀",
@@ -566,7 +566,7 @@ const I18N = {
   sl_news:["Los elfos están pintando los últimos caballitos de madera 🐴","Rodolfo practica aterrizajes en los tejados 🏠","Mamá Noel prueba nuevas galletas 🍪",
    "Colocan cascabeles nuevos en el trineo 🔔","Los elfos ordenan las cartas de deseos 📜","Papel de regalo: 4.812 km desenrollados 🎁",
    "Papá Noel se prueba su traje rojo nuevo 🎅","Los renos reciben avena extra 🌾","Calibrando el radar de los elfos 📡","El GPS del trineo descarga nuevos mapas 🗺️"],
-  sl_btn_demo:"✈️ Vuelo de prueba", sl_btn_stop:"⏹ Detener vuelo", cam_conn:"Conectando…", elf_prog:"⭐ {done}/24", elf_today:"Hoy",
+  sl_btn_demo:"✈️ Vuelo de prueba", sl_btn_stop:"⏹ Detener vuelo", cam_conn:"Conectando…", elf_prog:"⭐ {done}/24", elf_today:"Hoy", elf_prev:"Día anterior", elf_next:"Día siguiente",
   tab_sleigh:"Trineo", tab_nice:"Lista", tab_elf:"Elfo", cam_view_grid:"Cuadrícula 4 vistas", cam_view_cycle:"Ciclo 1 vista", cam_letter_btn:"Enviar una carta a Papá Noel", cam_letter_title:"📮 Carta a Papá Noel", cam_letter_name:"Tu nombre", cam_letter_name_ph:"Opcional (p. ej. Lucía)", cam_letter_msg:"Querido Papá Noel…", cam_letter_msg_ph:"Escribe tu deseo de Navidad…", cam_letter_send:"Enviar a la sala postal", cam_letter_item:"Carta de {name} ({time})", cam_letter_item_anon:"Carta a Papá Noel ({time})", cam_letter_incoming:"📮 CARTA ENTRANTE · CORREO", cam_letter_reading:"✨ Los elfos leen tu carta…", cam_letter_dear:"Querido Papá Noel,", cam_letter_from:"— {name}", cam_letter_approved:"★ RECIBIDA · POLO NORTE ★", cam_letter_back:"Volver",
   prank_snowball:"❄️ ¡{elf} lanzó una bola de nieve a {cam}! ¡Toca 3× para limpiarla!",
   prank_flip:"🙃 ¡Ups! ¡{elf} puso {cam} boca abajo!",
@@ -605,7 +605,7 @@ const I18N = {
   periods:{morning:"🌅 morgen",day:"☀️ dag",evening:"🌙 kveld",morgen:"🌅 morgen",dag:"☀️ dag",aften:"🌙 kveld"},
   nice_title:"⭐ Snillelisten", nice_sub:"Julenissens notatbok", parent:"🔓 Foreldremodus (lukkes etter {t})",
   why:"Hva skjedde? (f.eks. hjalp til med å dekke bordet)", log_title:"📜 Nisselogg", no_log:"Ingen notater ennå…", hold:"🔒 hold inne tittelen i 1 sek.",
-  hold_pin:"🔒 hold 1 sek. · PIN", pin_title:"🔒 Foreldre-PIN", pin_wrong:"Feil PIN – prøv igjen", pin_ph:"Skriv inn PIN", pin_unlock:"Lås opp",
+  hold_pin:"🔒 hold 1 sek. · PIN", pin_title:"🔒 Foreldre-PIN", pin_wrong:"Feil PIN – prøv igjen", pin_ph:"Skriv inn PIN", pin_unlock:"Lås opp", pin_back:"Slett",
   lv:["Uh-oh… kull i strømpen? 🪨","Nissene holder øye 👀","Nesten snill 🙂","Snill ⭐","SUPER-snill 🌟"],
   reset:"🔄 Nullstill snillelisten", reset_q:"Nullstille snillelisten?",
   reset_txt:"Hvert barn settes tilbake til startpoengsummen, og nisselogen starter på nytt.",
@@ -632,7 +632,7 @@ const I18N = {
   sl_gifts:"🎁 Gaver levert: {n} millioner", sl_speed:"⚡ Fart: {s} km/s", sl_rudolf:"🦌 Rudolf: lyser sterkt", sl_eta:"🏠 Ankomst {home}",
   sl_hint:"hold inne tittelen for en prøveflukt ✈️", sl_np:"Nordpolen", sl_home:"Hjem",
   sl_news:["Nissene lakker de siste gyngehestene 🐴","Rudolf øver på taklandinger 🏠","Mor Julenisse tester nye pepperkaker 🍪","Fjøsnissen får en skål risengrøt – mandelen er gjemt 🍚","Nissene sorterer ønskelister 📜","Gavepapir: 4 812 km rullet ut 🎁","Julenissen prøver den nye røde drakten 🎅","Reinen får ekstra havre 🌾","Noen øver på å gå julebukk med sang og masker 🐐","Slede-GPS-en får nye kart 🗺️"],
-  sl_btn_demo:"✈️ Prøvetur", sl_btn_stop:"⏹ Stopp prøvetur", cam_conn:"Kobler til…", elf_prog:"⭐ {done}/24", elf_today:"I dag",
+  sl_btn_demo:"✈️ Prøvetur", sl_btn_stop:"⏹ Stopp prøvetur", cam_conn:"Kobler til…", elf_prog:"⭐ {done}/24", elf_today:"I dag", elf_prev:"Forrige dag", elf_next:"Neste dag",
   tab_sleigh:"Slede", tab_nice:"Snill", tab_elf:"Nissen", cam_view_grid:"4-rutenett", cam_view_cycle:"1-visningssyklus", cam_letter_btn:"Send et brev til julenissen", cam_letter_title:"📮 Brev til julenissen", cam_letter_name:"Ditt navn", cam_letter_name_ph:"Valgfritt (f.eks. Nora)", cam_letter_msg:"Kjære julenisse…", cam_letter_msg_ph:"Skriv juleønsket ditt…", cam_letter_send:"Send til postrommet", cam_letter_item:"Brev fra {name} ({time})", cam_letter_item_anon:"Brev til julenissen ({time})", cam_letter_incoming:"📮 NYTT BREV · POSTROMMET", cam_letter_reading:"✨ Nissene leser brevet ditt…", cam_letter_dear:"Kjære julenisse,", cam_letter_from:"— {name}", cam_letter_approved:"★ MOTTATT · NORDPOLEN ★", cam_letter_back:"Tilbake",
   prank_snowball:"❄️ {elf} kastet en snøball på {cam}! Trykk 3× for å tørke den bort!",
   prank_flip:"🙃 Oisann! {elf} snudde {cam} opp ned!",
@@ -671,7 +671,7 @@ const I18N = {
   periods:{morning:"🌅 ochtend",day:"☀️ dag",evening:"🌙 avond",morgen:"🌅 ochtend",dag:"☀️ dag",aften:"🌙 avond"},
   nice_title:"⭐ Lieve lijst", nice_sub:"Het notitieboek van de Kerstman", parent:"🔓 Oudermodus (sluit na {t})",
   why:"Wat gebeurde er? (bijv. hielp de tafel te dekken)", log_title:"📜 Elfenlogboek", no_log:"Nog geen aantekeningen…", hold:"🔒 houd de titel 1 sec. ingedrukt.",
-  hold_pin:"🔒 houd 1 sec. · PIN", pin_title:"🔒 Ouder-PIN", pin_wrong:"Verkeerde PIN – probeer opnieuw", pin_ph:"Voer PIN in", pin_unlock:"Ontgrendelen",
+  hold_pin:"🔒 houd 1 sec. · PIN", pin_title:"🔒 Ouder-PIN", pin_wrong:"Verkeerde PIN – probeer opnieuw", pin_ph:"Voer PIN in", pin_unlock:"Ontgrendelen", pin_back:"Wissen",
   lv:["Uh-oh… kool in de sok? 🪨","De elfen kijken mee 👀","Bijna lief 🙂","Lief ⭐","SUPER lief 🌟"],
   reset:"🔄 Lieve lijst resetten", reset_q:"De lieve lijst resetten?",
   reset_txt:"Elk kind gaat terug naar de startscore en het elfenlogboek begint opnieuw.",
@@ -698,7 +698,7 @@ const I18N = {
   sl_gifts:"🎁 Cadeaus bezorgd: {n} miljoen", sl_speed:"⚡ Snelheid: {s} km/s", sl_rudolf:"🦌 Rudolf: schijnt helder", sl_eta:"🏠 Aankomst {home}",
   sl_hint:"houd de titel ingedrukt voor een proefvlucht ✈️", sl_np:"Noordpool", sl_home:"Thuis",
   sl_news:["De elfen lakken de laatste hobbelpaarden 🐴","Rudolf oefent landingen op daken 🏠","Mevrouw Kerstman proeft een plakje kerststol 🍞","Er komen nieuwe bellen aan de arrenslee 🔔","De elfen sorteren verlanglijstjes 📜","Inpakpapier: 4.812 km uitgerold 🎁","De Kerstman past zijn nieuwe rode pak 🎅","De rendieren krijgen extra haver 🌾","De oliebollenpan staat al klaar voor oud en nieuw 🍩","De GPS van de arrenslee krijgt nieuwe kaarten 🗺️"],
-  sl_btn_demo:"✈️ Testvlucht", sl_btn_stop:"⏹ Stop testvlucht", cam_conn:"Verbinden…", elf_prog:"⭐ {done}/24", elf_today:"Vandaag",
+  sl_btn_demo:"✈️ Testvlucht", sl_btn_stop:"⏹ Stop testvlucht", cam_conn:"Verbinden…", elf_prog:"⭐ {done}/24", elf_today:"Vandaag", elf_prev:"Vorige dag", elf_next:"Volgende dag",
   tab_sleigh:"Slee", tab_nice:"Lief", tab_elf:"Elf", cam_view_grid:"4-vaksraster", cam_view_cycle:"1-beeldcyclus", cam_letter_btn:"Stuur een brief naar de Kerstman", cam_letter_title:"📮 Brief aan de Kerstman", cam_letter_name:"Je naam", cam_letter_name_ph:"Optioneel (bijv. Emma)", cam_letter_msg:"Lieve Kerstman…", cam_letter_msg_ph:"Schrijf je kerstwens…", cam_letter_send:"Stuur naar de postkamer", cam_letter_item:"Brief van {name} ({time})", cam_letter_item_anon:"Brief aan de Kerstman ({time})", cam_letter_incoming:"📮 NIEUWE BRIEF · POSTKAMER", cam_letter_reading:"✨ De elfen lezen je brief…", cam_letter_dear:"Lieve Kerstman,", cam_letter_from:"— {name}", cam_letter_approved:"★ ONTVANGEN · NOORDPOOL ★", cam_letter_back:"Terug",
   prank_snowball:"❄️ {elf} gooide een sneeuwbal op {cam}! Tik 3× om schoon te vegen!",
   prank_flip:"🙃 Oeps! {elf} zette {cam} ondersteboven!",
@@ -737,7 +737,7 @@ const I18N = {
   periods:{morning:"🌅 aamu",day:"☀️ päivä",evening:"🌙 ilta",morgen:"🌅 aamu",dag:"☀️ päivä",aften:"🌙 ilta"},
   nice_title:"⭐ Kilttilista", nice_sub:"Joulupukin muistikirja", parent:"🔓 Vanhempien tila (sulkeutuu {t} kuluttua)",
   why:"Mitä tapahtui? (esim. auttoi kattamaan pöydän)", log_title:"📜 Tonttuloki", no_log:"Ei merkintöjä vielä…", hold:"🔒 pidä otsikkoa painettuna 1 s.",
-  hold_pin:"🔒 pidä 1 s · PIN", pin_title:"🔒 Vanhempien PIN", pin_wrong:"Väärä PIN – yritä uudelleen", pin_ph:"Syötä PIN", pin_unlock:"Avaa",
+  hold_pin:"🔒 pidä 1 s · PIN", pin_title:"🔒 Vanhempien PIN", pin_wrong:"Väärä PIN – yritä uudelleen", pin_ph:"Syötä PIN", pin_unlock:"Avaa", pin_back:"Poista",
   lv:["Voi ei… kiviä sukkaan? 🪨","Tontut tarkkailevat 👀","Melkein kiltti 🙂","Kiltti ⭐","SUPER-kiltti 🌟"],
   reset:"🔄 Nollaa kilttilista", reset_q:"Nollataanko kilttilista?",
   reset_txt:"Jokainen lapsi palaa aloituspisteisiin, ja tonttuloki alkaa alusta.",
@@ -764,7 +764,7 @@ const I18N = {
   sl_gifts:"🎁 Lahjoja toimitettu: {n} miljoonaa", sl_speed:"⚡ Nopeus: {s} km/s", sl_rudolf:"🦌 Rudolf: loistaa kirkkaasti", sl_eta:"🏠 Saapuminen {home}",
   sl_hint:"pidä otsikkoa pohjassa koelentoa varten ✈️", sl_np:"Pohjoisnapa", sl_home:"Koti",
   sl_news:["Tontut maalaavat viimeisiä keinuhevosia 🐴","Rudolf harjoittelee laskeutumista katoille 🏠","Joulumuori testailee uusia pipareita 🍪","Joulupukki tarkistaa reittinsä Korvatunturilla 🗺️","Tontut järjestävät toivelistoja 📜","Paketointipaperia: 4 812 km rullattuna 🎁","Joulupukki sovittaa uutta punaista nuttuaan 🎅","Joulupuuro porisee ja manteli on piilossa 🍚","Joulusauna lämpenee 🔥","Reen GPS saa uudet kartat 🗺️"],
-  sl_btn_demo:"✈️ Koelento", sl_btn_stop:"⏹ Pysäytä koelento", cam_conn:"Yhdistetään…", elf_prog:"⭐ {done}/24", elf_today:"Tänään",
+  sl_btn_demo:"✈️ Koelento", sl_btn_stop:"⏹ Pysäytä koelento", cam_conn:"Yhdistetään…", elf_prog:"⭐ {done}/24", elf_today:"Tänään", elf_prev:"Edellinen päivä", elf_next:"Seuraava päivä",
   tab_sleigh:"Reki", tab_nice:"Kiltti", tab_elf:"Tonttu", cam_view_grid:"4 ruudun ruudukko", cam_view_cycle:"1 kuvan kierto", cam_letter_btn:"Lähetä kirje joulupukille", cam_letter_title:"📮 Kirje joulupukille", cam_letter_name:"Nimesi", cam_letter_name_ph:"Valinnainen (esim. Aino)", cam_letter_msg:"Rakas joulupukki…", cam_letter_msg_ph:"Kirjoita joulutoiveesi…", cam_letter_send:"Lähetä postihuoneeseen", cam_letter_item:"Kirje lähettäjältä {name} ({time})", cam_letter_item_anon:"Kirje joulupukille ({time})", cam_letter_incoming:"📮 SAAPUVA KIRJE · POSTIHUONE", cam_letter_reading:"✨ Tontut lukevat kirjettäsi…", cam_letter_dear:"Rakas joulupukki,", cam_letter_from:"— {name}", cam_letter_approved:"★ VASTAANOTETTU · POHJOISNAPA ★", cam_letter_back:"Takaisin",
   prank_snowball:"❄️ {elf} heitti lumipallon kameraan {cam}! Napauta 3× pyyhkiäksesi!",
   prank_flip:"🙃 Hups! {elf} käänsi kameran {cam} ylösalaisin!",
@@ -803,7 +803,7 @@ const I18N = {
   periods:{morning:"🌅 poranek",day:"☀️ dzień",evening:"🌙 wieczór",morgen:"🌅 poranek",dag:"☀️ dzień",aften:"🌙 wieczór"},
   nice_title:"⭐ Lista grzecznych", nice_sub:"Notatnik Świętego Mikołaja", parent:"🔓 Tryb rodzica (zamyka się po {t})",
   why:"Co się stało? (np. pomógł nakryć do stołu)", log_title:"📜 Dziennik elfów", no_log:"Na razie brak notatek…", hold:"🔒 przytrzymaj tytuł przez 1 s.",
-  hold_pin:"🔒 przytrzymaj 1 s · PIN", pin_title:"🔒 PIN rodzica", pin_wrong:"Błędny PIN – spróbuj ponownie", pin_ph:"Wpisz PIN", pin_unlock:"Odblokuj",
+  hold_pin:"🔒 przytrzymaj 1 s · PIN", pin_title:"🔒 PIN rodzica", pin_wrong:"Błędny PIN – spróbuj ponownie", pin_ph:"Wpisz PIN", pin_unlock:"Odblokuj", pin_back:"Usuń",
   lv:["Ojej… węgiel w skarpecie? 🪨","Elfy patrzą 👀","Prawie grzeczny 🙂","Grzeczny ⭐","SUPER-grzeczny 🌟"],
   reset:"🔄 Resetuj listę grzecznych", reset_q:"Zresetować listę grzecznych?",
   reset_txt:"Każde dziecko wraca do swojej punktacji startowej, a dziennik elfów zaczyna się od nowa.",
@@ -830,7 +830,7 @@ const I18N = {
   sl_gifts:"🎁 Doręczone prezenty: {n} mln", sl_speed:"⚡ Prędkość: {s} km/s", sl_rudolf:"🦌 Rudolf: świeci jasno", sl_eta:"🏠 Przyjazd {home}",
   sl_hint:"przytrzymaj tytuł, aby zrobić lot próbny ✈️", sl_np:"Biegun Północny", sl_home:"Dom",
   sl_news:["Elfy malują ostatnie koniki na biegunach 🐴","Rudolf ćwiczy lądowania na dachach 🏠","W kuchni pachnie pierogami na Wigilię 🥟","Elfy przygotowują opłatki do składania życzeń ✨","Elfy sortują listy z życzeniami 📜","Papier do pakowania: 4 812 km rozwinięte 🎁","Święty Mikołaj przymierza nowy czerwony strój 🎅","Renifery dostają dodatkowy owies 🌾","Wolne miejsce przy wigilijnym stole jest już nakryte 🍽️","GPS sań pobiera nowe mapy 🗺️"],
-  sl_btn_demo:"✈️ Lot próbny", sl_btn_stop:"⏹ Zatrzymaj lot", cam_conn:"Łączenie…", elf_prog:"⭐ {done}/24", elf_today:"Dzisiaj",
+  sl_btn_demo:"✈️ Lot próbny", sl_btn_stop:"⏹ Zatrzymaj lot", cam_conn:"Łączenie…", elf_prog:"⭐ {done}/24", elf_today:"Dzisiaj", elf_prev:"Poprzedni dzień", elf_next:"Następny dzień",
   tab_sleigh:"Sanie", tab_nice:"Grzeczni", tab_elf:"Elf", cam_view_grid:"Siatka 4 widoków", cam_view_cycle:"Cykl 1 widoku", cam_letter_btn:"Wyślij list do Świętego Mikołaja", cam_letter_title:"📮 List do Świętego Mikołaja", cam_letter_name:"Twoje imię", cam_letter_name_ph:"Opcjonalnie (np. Zuzia)", cam_letter_msg:"Drogi Święty Mikołaju…", cam_letter_msg_ph:"Napisz swoje świąteczne życzenie…", cam_letter_send:"Wyślij na pocztę", cam_letter_item:"List od {name} ({time})", cam_letter_item_anon:"List do Świętego Mikołaja ({time})", cam_letter_incoming:"📮 NOWY LIST · POCZTA ELFÓW", cam_letter_reading:"✨ Elfy czytają Twój list…", cam_letter_dear:"Drogi Święty Mikołaju,", cam_letter_from:"— {name}", cam_letter_approved:"★ ODEBRANO · BIEGUN PÓŁNOCNY ★", cam_letter_back:"Wstecz",
   prank_snowball:"❄️ {elf} rzucił śnieżką w {cam}! Stuknij 3×, żeby wytrzeć!",
   prank_flip:"🙃 Ups! {elf} obrócił {cam} do góry nogami!",
@@ -869,7 +869,7 @@ const I18N = {
   periods:{morning:"🌅 mattina",day:"☀️ giorno",evening:"🌙 sera",morgen:"🌅 mattina",dag:"☀️ giorno",aften:"🌙 sera"},
   nice_title:"⭐ Lista dei buoni", nice_sub:"Il taccuino di Babbo Natale", parent:"🔓 Modalità genitori (si chiude dopo {t})",
   why:"Cos'è successo? (es. ha aiutato a apparecchiare)", log_title:"📜 Diario degli elfi", no_log:"Ancora nessuna nota…", hold:"🔒 tieni premuto il titolo per 1 sec.",
-  hold_pin:"🔒 tieni 1 sec. · PIN", pin_title:"🔒 PIN genitori", pin_wrong:"PIN errato – riprova", pin_ph:"Inserisci PIN", pin_unlock:"Sblocca",
+  hold_pin:"🔒 tieni 1 sec. · PIN", pin_title:"🔒 PIN genitori", pin_wrong:"PIN errato – riprova", pin_ph:"Inserisci PIN", pin_unlock:"Sblocca", pin_back:"Cancella",
   lv:["Uh-oh… carbone nella calza? 🪨","Gli elfi stanno guardando 👀","Quasi buono 🙂","Buono ⭐","SUPER buono 🌟"],
   reset:"🔄 Reimposta la lista dei buoni", reset_q:"Reimpostare la lista dei buoni?",
   reset_txt:"Ogni bambino torna al punteggio iniziale e il diario degli elfi riparte da capo.",
@@ -896,7 +896,7 @@ const I18N = {
   sl_gifts:"🎁 Regali consegnati: {n} milioni", sl_speed:"⚡ Velocità: {s} km/s", sl_rudolf:"🦌 Rudolf: brilla intensamente", sl_eta:"🏠 Arrivo {home}",
   sl_hint:"tieni premuto il titolo per un volo di prova ✈️", sl_np:"Polo Nord", sl_home:"Casa",
   sl_news:["Gli elfi stanno dipingendo gli ultimi cavallini a dondolo 🐴","Rudolf si allena agli atterraggi sui tetti 🏠","Mamma Natale prova il panettone appena sfornato 🍞","Gli elfi stanno preparando il presepe 🏡","Gli elfi ordinano le liste dei desideri 📜","Carta da regalo: 4.812 km srotolati 🎁","Babbo Natale prova il suo nuovo vestito rosso 🎅","Le renne ricevono avena extra 🌾","La Befana controlla la scopa per l'Epifania 🧹","Il GPS della slitta scarica nuove mappe 🗺️"],
-  sl_btn_demo:"✈️ Volo di prova", sl_btn_stop:"⏹ Ferma volo", cam_conn:"Connessione…", elf_prog:"⭐ {done}/24", elf_today:"Oggi",
+  sl_btn_demo:"✈️ Volo di prova", sl_btn_stop:"⏹ Ferma volo", cam_conn:"Connessione…", elf_prog:"⭐ {done}/24", elf_today:"Oggi", elf_prev:"Giorno precedente", elf_next:"Giorno successivo",
   tab_sleigh:"Slitta", tab_nice:"Buoni", tab_elf:"Elfo", cam_view_grid:"Griglia 4 viste", cam_view_cycle:"Ciclo 1 vista", cam_letter_btn:"Invia una lettera a Babbo Natale", cam_letter_title:"📮 Lettera a Babbo Natale", cam_letter_name:"Il tuo nome", cam_letter_name_ph:"Facoltativo (es. Sofia)", cam_letter_msg:"Caro Babbo Natale…", cam_letter_msg_ph:"Scrivi il tuo desiderio di Natale…", cam_letter_send:"Invia all’ufficio postale", cam_letter_item:"Lettera da {name} ({time})", cam_letter_item_anon:"Lettera a Babbo Natale ({time})", cam_letter_incoming:"📮 NUOVA LETTERA · POSTA", cam_letter_reading:"✨ Gli elfi leggono la tua lettera…", cam_letter_dear:"Caro Babbo Natale,", cam_letter_from:"— {name}", cam_letter_approved:"★ RICEVUTA · POLO NORD ★", cam_letter_back:"Indietro",
   prank_snowball:"❄️ {elf} ha lanciato una palla di neve su {cam}! Tocca 3× per pulire!",
   prank_flip:"🙃 Ops! {elf} ha capovolto {cam}!",
@@ -935,7 +935,7 @@ const I18N = {
   periods:{morning:"🌅 manhã",day:"☀️ dia",evening:"🌙 noite",morgen:"🌅 manhã",dag:"☀️ dia",aften:"🌙 noite"},
   nice_title:"⭐ Lista dos bem-comportados", nice_sub:"O caderno do Pai Natal", parent:"🔓 Modo dos pais (fecha após {t})",
   why:"O que aconteceu? (p. ex. ajudou a pôr a mesa)", log_title:"📜 Diário dos elfos", no_log:"Ainda não há notas…", hold:"🔒 mantém o título premido durante 1 s.",
-  hold_pin:"🔒 premir 1 s · PIN", pin_title:"🔒 PIN dos pais", pin_wrong:"PIN incorreto – tente novamente", pin_ph:"Introduza o PIN", pin_unlock:"Desbloquear",
+  hold_pin:"🔒 premir 1 s · PIN", pin_title:"🔒 PIN dos pais", pin_wrong:"PIN incorreto – tente novamente", pin_ph:"Introduza o PIN", pin_unlock:"Desbloquear", pin_back:"Apagar",
   lv:["Uh-oh… carvão na meia? 🪨","Os elfos estão a ver 👀","Quase bem-comportado 🙂","Bem-comportado ⭐","SUPER bem-comportado 🌟"],
   reset:"🔄 Repor a lista dos bem-comportados", reset_q:"Repor a lista dos bem-comportados?",
   reset_txt:"Cada criança volta à pontuação inicial e o diário dos elfos recomeça.",
@@ -962,7 +962,7 @@ const I18N = {
   sl_gifts:"🎁 Presentes entregues: {n} milhões", sl_speed:"⚡ Velocidade: {s} km/s", sl_rudolf:"🦌 Rudolf: a brilhar intensamente", sl_eta:"🏠 Chegada {home}",
   sl_hint:"mantém o título premido para um voo de teste ✈️", sl_np:"Polo Norte", sl_home:"Casa",
   sl_news:["Os elfos estão a pintar os últimos cavalos de baloiço 🐴","O Rudolf está a treinar aterragens nos telhados 🏠","A Senhora Natal prova o bolo-rei 👑","Os elfos estão a montar o presépio 🏡","Os elfos estão a ordenar as listas de desejos 📜","Papel de embrulho: 4 812 km desenrolados 🎁","O Pai Natal está a experimentar o fato vermelho novo 🎅","As renas recebem aveia extra 🌾","O bacalhau da Consoada já está a demolhar 🐟","O GPS do trenó está a receber mapas novos 🗺️"],
-  sl_btn_demo:"✈️ Voo de teste", sl_btn_stop:"⏹ Parar voo", cam_conn:"A ligar…", elf_prog:"⭐ {done}/24", elf_today:"Hoje",
+  sl_btn_demo:"✈️ Voo de teste", sl_btn_stop:"⏹ Parar voo", cam_conn:"A ligar…", elf_prog:"⭐ {done}/24", elf_today:"Hoje", elf_prev:"Dia anterior", elf_next:"Dia seguinte",
   tab_sleigh:"Trenó", tab_nice:"Bons", tab_elf:"Elfo", cam_view_grid:"Grelha de 4 vistas", cam_view_cycle:"Ciclo de 1 vista", cam_letter_btn:"Enviar uma carta ao Pai Natal", cam_letter_title:"📮 Carta ao Pai Natal", cam_letter_name:"O teu nome", cam_letter_name_ph:"Opcional (ex. Maria)", cam_letter_msg:"Querido Pai Natal…", cam_letter_msg_ph:"Escreve o teu desejo de Natal…", cam_letter_send:"Enviar para os correios", cam_letter_item:"Carta de {name} ({time})", cam_letter_item_anon:"Carta ao Pai Natal ({time})", cam_letter_incoming:"📮 CARTA RECEBIDA · CORREIOS", cam_letter_reading:"✨ Os elfos estão a ler a tua carta…", cam_letter_dear:"Querido Pai Natal,", cam_letter_from:"— {name}", cam_letter_approved:"★ RECEBIDA · POLO NORTE ★", cam_letter_back:"Voltar",
   prank_snowball:"❄️ {elf} atirou uma bola de neve a {cam}! Toca 3× para limpar!",
   prank_flip:"🙃 Ops! {elf} virou {cam} ao contrário!",
@@ -1001,7 +1001,7 @@ const I18N = {
   periods:{morning:"🌅 ráno",day:"☀️ den",evening:"🌙 večer",morgen:"🌅 ráno",dag:"☀️ den",aften:"🌙 večer"},
   nice_title:"⭐ Seznam hodných", nice_sub:"Ježíškův zápisník", parent:"🔓 Režim rodičů (zavře se po {t})",
   why:"Co se stalo? (např. pomohl prostřít stůl)", log_title:"📜 Elfí deník", no_log:"Zatím žádné poznámky…", hold:"🔒 podržte titulek 1 s.",
-  hold_pin:"🔒 podržte 1 s · PIN", pin_title:"🔒 Rodičovský PIN", pin_wrong:"Špatný PIN – zkuste to znovu", pin_ph:"Zadejte PIN", pin_unlock:"Odemknout",
+  hold_pin:"🔒 podržte 1 s · PIN", pin_title:"🔒 Rodičovský PIN", pin_wrong:"Špatný PIN – zkuste to znovu", pin_ph:"Zadejte PIN", pin_unlock:"Odemknout", pin_back:"Smazat",
   lv:["Ouha… uhlí v punčoše? 🪨","Elfové se dívají 👀","Skoro hodný 🙂","Hodný ⭐","SUPER hodný 🌟"],
   reset:"🔄 Resetovat seznam hodných", reset_q:"Resetovat seznam hodných?",
   reset_txt:"Každé dítě se vrátí na svou startovní bodovou hodnotu a elfí deník začne znovu.",
@@ -1028,7 +1028,7 @@ const I18N = {
   sl_gifts:"🎁 Doručené dárky: {n} milionů", sl_speed:"⚡ Rychlost: {s} km/s", sl_rudolf:"🦌 Rudolf: jasně září", sl_eta:"🏠 Příjezd {home}",
   sl_hint:"podržte titulek pro zkušební let ✈️", sl_np:"Severní pól", sl_home:"Domov",
   sl_news:["Elfové natírají poslední houpací koníky 🐴","Rudolf cvičí přistání na střechy 🏠","Peče se poslední várka vánočního cukroví 🍪","Kapr už plave ve vaně 🐟","Elfové třídí seznamy přání 📜","Balicí papír: 4 812 km rozvinuto 🎁","Ježíšek chystá dárky pod stromeček 🎁","Sobi dostávají extra oves 🌾","Formičky na lití olova jsou nachystané ✨","GPS saní stahuje nové mapy 🗺️"],
-  sl_btn_demo:"✈️ Zkušební let", sl_btn_stop:"⏹ Zastavit let", cam_conn:"Připojování…", elf_prog:"⭐ {done}/24", elf_today:"Dnes",
+  sl_btn_demo:"✈️ Zkušební let", sl_btn_stop:"⏹ Zastavit let", cam_conn:"Připojování…", elf_prog:"⭐ {done}/24", elf_today:"Dnes", elf_prev:"Předchozí den", elf_next:"Další den",
   tab_sleigh:"Saně", tab_nice:"Hodní", tab_elf:"Elf", cam_view_grid:"Mřížka 4 pohledů", cam_view_cycle:"Cyklus 1 pohledu", cam_letter_btn:"Poslat dopis Ježíškovi", cam_letter_title:"📮 Dopis Ježíškovi", cam_letter_name:"Tvé jméno", cam_letter_name_ph:"Volitelné (např. Eliška)", cam_letter_msg:"Milý Ježíšku…", cam_letter_msg_ph:"Napiš své vánoční přání…", cam_letter_send:"Poslat na poštu", cam_letter_item:"Dopis od {name} ({time})", cam_letter_item_anon:"Dopis Ježíškovi ({time})", cam_letter_incoming:"📮 PŘÍCHOZÍ DOPIS · POŠTA", cam_letter_reading:"✨ Elfové čtou tvůj dopis…", cam_letter_dear:"Milý Ježíšku,", cam_letter_from:"— {name}", cam_letter_approved:"★ PŘIJATO · SEVERNÍ PÓL ★", cam_letter_back:"Zpět",
   prank_snowball:"❄️ {elf} hodil sněhovou kouli na {cam}! Klepni 3× a utři to!",
   prank_flip:"🙃 Jejda! {elf} otočil {cam} vzhůru nohama!",
@@ -1067,7 +1067,7 @@ const I18N = {
   periods:{morning:"🌅 reggel",day:"☀️ nappal",evening:"🌙 este",morgen:"🌅 reggel",dag:"☀️ nappal",aften:"🌙 este"},
   nice_title:"⭐ Jók listája", nice_sub:"A Mikulás aranykönyve", parent:"🔓 Szülői mód ({t} után bezárul)",
   why:"Mi történt? (pl. segített megteríteni)", log_title:"📜 Manónapló", no_log:"Még nincs bejegyzés…", hold:"🔒 tartsd lenyomva a címet 1 mp-ig.",
-  hold_pin:"🔒 tartsd 1 mp-ig · PIN", pin_title:"🔒 Szülői PIN", pin_wrong:"Hibás PIN – próbáld újra", pin_ph:"Add meg a PIN-kódot", pin_unlock:"Feloldás",
+  hold_pin:"🔒 tartsd 1 mp-ig · PIN", pin_title:"🔒 Szülői PIN", pin_wrong:"Hibás PIN – próbáld újra", pin_ph:"Add meg a PIN-kódot", pin_unlock:"Feloldás", pin_back:"Törlés",
   lv:["Jaj… virgács a csizmában? 🪵","A manók figyelnek 👀","Majdnem jó 🙂","Jó ⭐","SZUPER jó 🌟"],
   reset:"🔄 Lista visszaállítása", reset_q:"Visszaállítod a jók listáját?",
   reset_txt:"Minden gyerek visszakapja a kezdő pontszámát, és a manónapló elölről kezdődik.",
@@ -1094,7 +1094,7 @@ const I18N = {
   sl_gifts:"🎁 Kiszállított ajándék: {n} millió", sl_speed:"⚡ Sebesség: {s} km/s", sl_rudolf:"🦌 Rudolf: fényesen ragyog", sl_eta:"🏠 Érkezés: {home}",
   sl_hint:"tartsd lenyomva a címet egy próbarepüléshez ✈️", sl_np:"Északi-sark", sl_home:"Otthon",
   sl_news:["A manók festik az utolsó hintalovakat 🐴","Rudolf a háztetőkre szállást gyakorolja 🏠","Sül a bejgli – mákos és diós is 🥮","Szaloncukrot kötöznek a fenyőágakra 🍬","A manók válogatják a kívánságlistákat 📜","Csomagolópapír: 4 812 km legöngyölítve 🎁","Fő a halászlé a szentesti vacsorához 🐟","A rénszarvasok extra zabot kapnak 🌾","A manók kürtőskalácsot kóstolnak a budapesti adventi vásárban 🎪","A szán GPS-e új térképeket tölt le 🗺️"],
-  sl_btn_demo:"✈️ Próbarepülés", sl_btn_stop:"⏹ Megállítás", cam_conn:"Csatlakozás…", elf_prog:"⭐ {done}/24", elf_today:"Ma",
+  sl_btn_demo:"✈️ Próbarepülés", sl_btn_stop:"⏹ Megállítás", cam_conn:"Csatlakozás…", elf_prog:"⭐ {done}/24", elf_today:"Ma", elf_prev:"Előző nap", elf_next:"Következő nap",
   tab_sleigh:"Szán", tab_nice:"Jók", tab_elf:"Manó", cam_view_grid:"4 nézetes rács", cam_view_cycle:"1 nézetes váltás", cam_letter_btn:"Levél küldése a Mikulásnak", cam_letter_title:"📮 Levél a Mikulásnak", cam_letter_name:"A neved", cam_letter_name_ph:"Opcionális (pl. Hanna)", cam_letter_msg:"Kedves Mikulás…", cam_letter_msg_ph:"Írd meg a karácsonyi kívánságodat…", cam_letter_send:"Küldés a postázóba", cam_letter_item:"Levél: {name} ({time})", cam_letter_item_anon:"Levél a Mikulásnak ({time})", cam_letter_incoming:"📮 BEÉRKEZŐ LEVÉL · POSTÁZÓ", cam_letter_reading:"✨ A manók olvassák a leveled…", cam_letter_dear:"Kedves Mikulás,", cam_letter_from:"— {name}", cam_letter_approved:"★ ÁTVÉVE · ÉSZAKI-SARK ★", cam_letter_back:"Vissza",
   prank_snowball:"❄️ {elf} hógolyót dobott erre: {cam}! Koppints 3× a letörléshez!",
   prank_flip:"🙃 Hoppá! {elf} fejre állította ezt: {cam}!",
@@ -1346,6 +1346,17 @@ function keyAct(el, label, fn, role){
   if(!el) return; el.tabIndex=0; el.setAttribute("role",role||"button"); if(label) el.setAttribute("aria-label",label);
   el.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); fn(e); } });
 }
+function trapTab(e, box){
+  if(e.key!=="Tab" || !box) return;
+  const els=[...box.querySelectorAll('button:not([disabled]),input:not([disabled]),textarea:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(x=>x.offsetParent!==null||x.getClientRects().length>0);
+  if(!els.length){ e.preventDefault(); return; }
+  const root=box.getRootNode&&box.getRootNode();
+  const ae=(root&&root.activeElement)||document.activeElement;
+  const cur=(e.target && e.target!==box && els.includes(e.target))?e.target:ae;
+  const i=els.indexOf(cur);
+  if(e.shiftKey){ if(i<=0){ e.preventDefault(); els[els.length-1].focus(); } }
+  else { if(i<0 || i===els.length-1){ e.preventDefault(); els[0].focus(); } }
+}
 function longPress(el, ms, fn){
   let t=null;
   const stop=()=>{if(t){clearTimeout(t);t=null} el.classList.remove("holding");};
@@ -1458,7 +1469,8 @@ class NordpolHero extends HTMLElement {
   get preview(){ return !!this._preview; }
   _applySnow(){ const want=this.isConnected && !!this._c && this._c.snow!==false && !this._preview && !inPicker(this) && !reducedMotion();
     if(want && !this._snow){ Snow.start(); this._snow=true; } else if(!want && this._snow){ Snow.stop(); this._snow=false; } }
-  set hass(h){ const first=!this._hass; this._hass=h; if(first) this._tick(); }
+  set hass(h){ const prev=this._hass, pc=prev&&prev.config||{}, hc=h&&h.config||{}; this._hass=h; if(!this._c) return;
+    if(!prev || pc.time_zone!==hc.time_zone || pc.location_name!==hc.location_name) this._tick(); }
   getCardSize(){ return 4; }
   getGridOptions(){ return {columns:"full", rows:"auto"}; }
   triggerFlurry(){ Snow.flurry(3500); this.dispatchEvent(new CustomEvent("nordpol-sfx",{detail:{type:"flurry"},bubbles:true,composed:true})); }
@@ -1538,7 +1550,7 @@ class NordpolHero extends HTMLElement {
     :host(.compact) .k{font-size:clamp(9px,1.05vw,14px);letter-spacing:1px}
     :host(.compact) .sl{margin-top:8px;padding:6px 14px;font-size:clamp(13px,1.4vw,18.5px);line-height:1.2;text-align:center;max-width:100%;box-sizing:border-box}
     :host(.compact) .tree{display:none}
-    @media (max-width: 600px){:host(.compact) .hero{flex-direction:column;text-align:center;gap:10px;padding:18px 14px 14px}
+    @container (max-width: 600px){:host(.compact) .hero{flex-direction:column;text-align:center;gap:10px;padding:18px 14px 14px}
       :host(.compact) .tick{white-space:normal;text-align:center}
       :host(.compact) #body{align-self:stretch} :host(.compact) .u{min-width:0;flex:0 1 98px} :host(.compact) .v{font-size:clamp(22px,9cqi,52px)} :host(.compact) .k{font-size:clamp(8px,2.6cqi,12px)}}
     .party{font-size:clamp(28px,6vw,52px);font-family:${FONT_X};color:#ffd878;margin-top:14px}
@@ -1548,16 +1560,21 @@ class NordpolHero extends HTMLElement {
       <div class="hero"><div><div class="t" id="htitle" title="${esc(this._tr.flurry_tip)}">${esc(this._c.title)}</div><div class="st">${esc(this._c.subtitle)}</div><div class="tick" id="tick" hidden></div></div>
       <div id="body"></div></div><div class="tree tl" aria-hidden="true">🎄</div><div class="tree tr" aria-hidden="true">🎁</div></ha-card>`;
     this._body = r.getElementById("body");
-    r.getElementById("htitle").addEventListener("click",()=>this.triggerFlurry());
-    r.getElementById("body").addEventListener("click",e=>{
-      const sl=e.target.closest("#sl"); if(!sl) return;
+    const htitle=r.getElementById("htitle");
+    htitle.addEventListener("click",()=>this.triggerFlurry());
+    keyAct(htitle, null, ()=>this.triggerFlurry());
+    this._activateSl=()=>{
       if(this._prankCountdown){ const fn=this._prankCountdown.onCaught; this.clearCountdownPrank(); fn&&fn(); return; }
       this.triggerFlurry();
+    };
+    r.getElementById("body").addEventListener("click",e=>{
+      const sl=e.target.closest("#sl"); if(!sl) return;
+      this._activateSl();
     });
     this._tick();
   }
   _tick(){
-    if(this._prankCountdown) return;
+    if(!this._c || this._prankCountdown) return;
     const tz=this._c.time_zone||(this._hass&&this._hass.config&&this._hass.config.time_zone), nowMs=Date.now(), now=nowInTz(tz,new Date(nowMs));
     const T=xmasTarget(now,this._c,tz), t=T.wall, L=this._t, TR=this._tr; let ms = T.ms - nowMs;
     const today = new Date(now.getFullYear(),now.getMonth(),now.getDate());
@@ -1596,7 +1613,7 @@ class NordpolHero extends HTMLElement {
         <div class="u"><div class="v" id="h"></div><div class="k">${L.u_h}</div></div>
         <div class="u"><div class="v" id="m"></div><div class="k">${L.u_m}</div></div>
         <div class="u"><div class="v" id="s"></div><div class="k">${L.u_s}</div></div></div>
-        <div class="sl" id="sl" title="${esc(TR.flurry_tip)}"></div>`; this._built=true; }
+        <div class="sl" id="sl" title="${esc(TR.flurry_tip)}"></div>`; keyAct(this.shadowRoot.getElementById("sl"), null, ()=>this._activateSl&&this._activateSl()); this._built=true; }
     const g=id=>this.shadowRoot.getElementById(id);
     g("d").textContent=d; g("h").textContent=pad(h); g("m").textContent=pad(m); g("s").textContent=pad(s);
     const al=`${d} ${L.u_d}, ${h} ${L.u_h}, ${m} ${L.u_m}`; const cdEl=this.shadowRoot.querySelector(".cd"); if(cdEl && cdEl.getAttribute("aria-label")!==al) cdEl.setAttribute("aria-label",al);
@@ -1654,7 +1671,8 @@ class NordpolCams extends HTMLElement {
     clearTimeout(this._blipT); this._blipT=null;
     this._build();
   }
-  set hass(h){ const first=!this._hass; this._hass=h; if(first){ this._clock(); this._update(true); } }
+  set hass(h){ const prev=this._hass, pc=prev&&prev.config||{}, hc=h&&h.config||{}; this._hass=h; if(!this._c) return;
+    if(!prev || pc.time_zone!==hc.time_zone){ this._clock(); this._update(true); } }
   getCardSize(){ return 6; }
   getGridOptions(){ return {columns:"full", rows:"auto"}; }
   _build(){
@@ -1664,6 +1682,7 @@ class NordpolCams extends HTMLElement {
     this._closeLetterModal(false);
     this._pauseVideos();
     clearTimeout(this._blipT); this._blipT=null;
+    if(this._glitchTs){ this._glitchTs.forEach(id=>clearTimeout(id)); this._glitchTs.clear(); }
     const r = this.shadowRoot || this.attachShadow({mode:"open"}); r.innerHTML="";
     css(r, BASE_CSS + `
     .np{container-type:inline-size}
@@ -1671,13 +1690,14 @@ class NordpolCams extends HTMLElement {
     .hdt{min-width:0;overflow-wrap:anywhere}
     .hdctl{display:inline-flex;align-items:center;gap:5px;flex-shrink:0}
     .hdb{appearance:none;font:700 12px/1 system-ui,sans-serif;color:#fff8e7;background:rgba(255,255,255,.1);
-       border:1px solid rgba(255,214,120,.45);border-radius:999px;padding:5px 8px;min-height:28px;cursor:pointer;
-       display:inline-flex;align-items:center;gap:4px;white-space:nowrap;transition:background .15s,border-color .15s}
+       border:1px solid rgba(255,214,120,.45);border-radius:999px;padding:5px 9px;min-height:32px;min-width:32px;cursor:pointer;
+       display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;transition:background .15s,border-color .15s}
     .hdb:hover{background:rgba(255,255,255,.18);border-color:#ffd878}
     .hdb.on{background:rgba(214,32,47,.48);border-color:#ffd878}
     @container (max-width: 480px){.hd{font-size:clamp(18px,6.2cqi,24px);padding:14px 12px 6px}.hd small{margin-left:0;flex-basis:100%;white-space:normal}}
     .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
     .grid.one{grid-template-columns:1fr}
+    .grid.cycwrap{position:relative;container-type:inline-size}
     .grid.ltr-hidden{display:none}
     .ltr-wrap{width:100%}
     .tile{position:relative;aspect-ratio:16/9;container-type:inline-size;border-radius:10px;overflow:hidden;background:#000;cursor:pointer;
@@ -1695,22 +1715,22 @@ class NordpolCams extends HTMLElement {
     @keyframes bl{50%{opacity:0}}
     .clk{position:absolute;top:6px;right:8px}
     .lab{position:absolute;bottom:6px;left:8px;right:26px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .cycstage .lab{right:126px}
+    .cycstage .lab{right:180px}
     .exp{position:absolute;bottom:6px;right:8px;opacity:0;transition:opacity .18s ease;font-size:1.05em;line-height:1}
     @container (max-width: 220px){.exp{display:none}.lab{right:8px}}
     @media (hover: hover){.tile[data-i]:hover{border-color:#ffd878;box-shadow:0 0 0 1px rgba(255,216,120,.5),0 6px 18px rgba(0,0,0,.7)}.tile[data-i]:hover .exp{opacity:.9}}
-    .cycdots{position:absolute;bottom:6px;right:28px;z-index:4;display:flex;align-items:center;gap:5px;padding:3px 6px;border-radius:999px;
+    .cycdots{position:absolute;bottom:4px;right:28px;z-index:4;display:flex;align-items:center;gap:4px;padding:2px 4px;border-radius:999px;
        background:rgba(5,11,31,.62);border:1px solid rgba(255,214,120,.36)}
-    .cdot{appearance:none;width:16px;height:16px;padding:0;border-radius:50%;border:1px solid rgba(255,248,231,.55);background:rgba(255,255,255,.16);
-       color:#fff8e7;font:700 9px/1 system-ui,sans-serif;cursor:pointer;display:grid;place-items:center;transition:transform .15s,background .15s,border-color .15s}
-    .cdot.on{background:#ffd878;color:#081026;border-color:#fff8e7;transform:scale(1.12)}
-    @container (max-width: 340px){.cycstage .lab{right:26px}.cycdots{bottom:24px;right:8px}}
+    .cdot{appearance:none;width:32px;height:32px;padding:0;border-radius:50%;border:1px solid rgba(255,248,231,.55);background:rgba(255,255,255,.16);
+       color:#fff8e7;font:700 11px/1 system-ui,sans-serif;cursor:pointer;display:grid;place-items:center;transition:transform .15s,background .15s,border-color .15s}
+    .cdot.on{background:#ffd878;color:#081026;border-color:#fff8e7;transform:scale(1.06)}
+    @container (max-width: 420px){.cycstage .lab{right:26px}.cycdots{bottom:26px;right:8px}}
     .buf{display:none;position:absolute;inset:0;z-index:2;align-items:center;justify-content:center;pointer-events:none;font-size:clamp(11px,3.2cqi,14px);font-weight:700;color:#cfe8d8;
        background:radial-gradient(circle at 50% 50%,rgba(20,38,78,.72),rgba(5,11,31,.88))}
     .buf span{padding:4px 10px;border-radius:999px;background:rgba(0,0,0,.45);border:1px solid rgba(255,214,120,.3)}
     .tile[data-kind=file]:not(.ready) .buf{display:flex}
     .lost{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;
-       font-family:"Courier New",monospace;font-weight:700;color:#fff;text-shadow:0 0 6px #000;font-size:clamp(12px,2.6vw,18px);letter-spacing:2px}
+       font-family:"Courier New",monospace;font-weight:700;color:#fff;text-shadow:0 0 6px #000;font-size:clamp(9px,8cqi,18px);letter-spacing:clamp(.5px,.6cqi,2px)}
     .lost span{background:rgba(0,0,0,.6);padding:3px 8px;border-radius:4px}
     .gl{display:none}.tile.glitch .gl{display:flex}.tile.glitch video{filter:grayscale(1) blur(2px) contrast(2)}
     .tile[data-kind=none] .gl{display:flex}.tile[data-kind=none] video{display:none}
@@ -1793,13 +1813,13 @@ class NordpolCams extends HTMLElement {
     if(isCyc){
       const idx=this._cycIdx; const cur=cams[idx]||{};
       const dots=cams.map((c,i)=>`<button type="button" class="cdot${i===idx?" on":""}" data-ci="${i}" aria-label="${esc(c.label||("CAM "+(i+1)))}" aria-current="${i===idx?"true":"false"}">${i+1}</button>`).join("");
-      bodyHtml=`<div class="grid one"><div class="tile cycstage" data-i="${idx}">
+      bodyHtml=`<div class="grid one cycwrap"><div class="tile cycstage" data-i="${idx}">
         <video class="va active" muted playsinline autoplay preload="auto"></video>
         <video class="vb" muted playsinline preload="auto"></video>
         <div class="buf"><span>📡 ${L.cam_conn}</span></div>
         <canvas class="gl" width="96" height="72"></canvas><div class="lost gl"><span>${L.cam_lost}</span><span class="rs">${L.cam_restore}</span></div>
         <div class="scan"></div><div class="ov"><div class="rec"><i class="dot"></i>REC</div><div class="clk"></div><div class="lab">${esc(cur.label||("CAM "+(idx+1)))}</div><span class="exp" aria-hidden="true">⛶</span></div><i class="mini"></i>
-        <div class="cycdots" role="group" aria-label="${esc(this._tr.cam_view_cycle)}">${dots}</div></div></div>`;
+        </div><div class="cycdots" role="group" aria-label="${esc(this._tr.cam_view_cycle)}">${dots}</div></div>`;
     } else {
       const tiles = cams.map((c,i)=>`<div class="tile" data-i="${i}"><video muted playsinline loop autoplay preload="auto"></video>
         <div class="buf"><span>📡 ${L.cam_conn}</span></div>
@@ -1815,12 +1835,14 @@ class NordpolCams extends HTMLElement {
       <div class="foot">${this._c.footer!=null?esc(this._c.footer):L.cam_foot}</div></div></ha-card>`;
     const vb=r.getElementById("viewbtn");
     if(vb) vb.addEventListener("click",()=>{
+      const refoc=this.shadowRoot && this.shadowRoot.activeElement && this.shadowRoot.activeElement.id==="viewbtn";
       this._mode = this._isCycle() ? "grid" : "cycle";
       try{ localStorage.setItem("nordpol-cam-view", this._mode); }catch(e){}
       this.dispatchEvent(new CustomEvent("nordpol-cam-view",{detail:{view:this._mode},bubbles:true,composed:true}));
       this.dispatchEvent(new CustomEvent("nordpol-sfx",{detail:{type:"toggle"},bubbles:true,composed:true}));
       this._cycIdx=0; this._cycSlot=0; this._cycPreloaded=-1;
-      this._build(); this._clock(); this._update(true);
+      this._build(); this._clock();
+      if(refoc){ const nb=this.shadowRoot&&this.shadowRoot.getElementById("viewbtn"); nb&&nb.focus(); }
     });
     const lb=r.getElementById("ltrbtn");
     if(lb) lb.addEventListener("click",()=>{
@@ -1843,7 +1865,7 @@ class NordpolCams extends HTMLElement {
           if(slot===this._cycSlot) this._loadCycleSlot(slot, this._cycIdx, this._period(), true);
           else if(this._cycPreloaded>=0) this._loadCycleSlot(slot, this._cycPreloaded, this._period(), false); } });
       });
-      stage.querySelectorAll(".cdot").forEach(btn=>btn.addEventListener("click",e=>{ e.stopPropagation(); this._jumpCycle(+btn.dataset.ci); }));
+      r.querySelectorAll(".cdot").forEach(btn=>btn.addEventListener("click",e=>{ e.stopPropagation(); this._jumpCycle(+btn.dataset.ci); }));
       stage.addEventListener("click",()=>this._full(this._cycIdx));
       keyAct(stage, (cams[this._cycIdx]&&cams[this._cycIdx].label)||`Cam ${this._cycIdx+1}`, ()=>this._full(this._cycIdx));
     } else {
@@ -1863,8 +1885,9 @@ class NordpolCams extends HTMLElement {
   }
   /* overlay: "minimal" (default: REC, clock, label only) | true/"cctv" (+ scanlines, vignette, muted colours) | false/"off" */
   _ov(){ const o=this._c.overlay; if(o===false||o==="false"||o==="off") return false; if(o===true||o==="true"||o==="cctv") return true; return "minimal"; }
-  _now(){ return nowInTz(this._c.time_zone||(this._hass&&this._hass.config&&this._hass.config.time_zone)); }
-  _periods(){ const P=(this._c.periods||CAM_PERIODS).map(p=>{const [h,m]=String(p.from).split(":").map(Number); return {name:p.name,min:h*60+(m||0)};}).sort((a,b)=>a.min-b.min); return P; }
+  _now(){ if(!this._c) return new Date(); return nowInTz(this._c.time_zone||(this._hass&&this._hass.config&&this._hass.config.time_zone)); }
+  _periods(){ const raw=(Array.isArray(this._c&&this._c.periods)&&this._c.periods.length)?this._c.periods:CAM_PERIODS;
+    return raw.map(p=>{const [h,m]=String(p.from).split(":").map(Number); return {name:p.name,min:(Number.isFinite(h)?h:0)*60+(Number.isFinite(m)?m:0)};}).sort((a,b)=>a.min-b.min); }
   _period(now=this._now()){ const P=this._periods(); const m=now.getHours()*60+now.getMinutes(); let cur=P[P.length-1];
     for(const p of P) if(m>=p.min) cur=p; return cur.name; }
   _fallback(i){ const c=this._c.cams[i]; if(!c||!c.src) return ""; if(!this._blob) this._blob={}; if(this._blob[i]) return this._blob[i];
@@ -1878,10 +1901,19 @@ class NordpolCams extends HTMLElement {
      default hosted-clip setup makes no /local requests and no 404s in the console. */
   _localOn(){ const c=this._c; if(c.prefer_files===false) return false;
     return c.prefer_files===true || !!c.file_dir || c.remote===false || (c.cams||[]).some(x=>x&&x.file); }
+  _abortProbes(){ if(this._probeCtrs){ for(const ac of this._probeCtrs){ try{ ac.abort(); }catch(e){} } this._probeCtrs.clear(); } this._inflight={}; }
   async _probe(url){ const e=this._exists[url]; if(e && Date.now()-e.t < CAM_RECHECK_MIN*60000) return e.ok;
     const fl=this._inflight=this._inflight||{}; if(fl[url]) return fl[url];      /* never probe the same URL twice at once */
-    return fl[url]=(async()=>{ let ok=false; try{ const r=await fetch(url,{method:"HEAD",cache:"no-store"}); ok=r.ok && /^video\//i.test(r.headers.get("content-type")||""); }catch(err){ ok=false; }
-      this._exists[url]={ok,t:Date.now()}; delete fl[url]; return ok; })(); }
+    const ac=typeof AbortController==="function"?new AbortController():null;
+    if(ac){ this._probeCtrs=this._probeCtrs||new Set(); this._probeCtrs.add(ac); }
+    const p=(async()=>{ let ok=false, aborted=false;
+      try{ const r=await fetch(url, ac?{method:"HEAD",cache:"no-store",signal:ac.signal}:{method:"HEAD",cache:"no-store"});
+        ok=r.ok && /^video\//i.test(r.headers.get("content-type")||""); }
+      catch(err){ if(ac && ac.signal.aborted) aborted=true; ok=false; }
+      finally{ if(ac && this._probeCtrs) this._probeCtrs.delete(ac); if(this._inflight && this._inflight[url]===p) delete this._inflight[url]; }
+      if(!aborted) this._exists[url]={ok,t:Date.now()};
+      return ok; })();
+    return fl[url]=p; }
   _setVidSrc(v,src,kind,url,play,tile){ if(!v||!src) return;
     if(v.dataset.src!==src){ v.dataset.src=src; v.dataset.kind=kind; v.dataset.url=url||""; v.src=src; }
     if(play){ const p=v.play&&v.play(); p&&p.catch&&p.catch(()=>{}); }
@@ -1934,7 +1966,7 @@ class NordpolCams extends HTMLElement {
     const lbl=(cams[nextIdx]&&cams[nextIdx].label)||("CAM "+(nextIdx+1));
     stage.setAttribute("aria-label",lbl);
     const lab=stage.querySelector(".lab"); if(lab) lab.textContent=lbl;
-    stage.querySelectorAll(".cdot").forEach((b,bi)=>{ const on=bi===nextIdx; b.classList.toggle("on",on); b.setAttribute("aria-current",on?"true":"false"); });
+    this.shadowRoot.querySelectorAll(".cdot").forEach((b,bi)=>{ const on=bi===nextIdx; b.classList.toggle("on",on); b.setAttribute("aria-current",on?"true":"false"); });
     if(this._c.glitch && !reducedMotion()){ clearTimeout(this._blipT); stage.classList.add("blip"); this._blipT=setTimeout(()=>stage.classList.remove("blip"),180); }
     if(needLoad){
       this._loadCycleSlot(nextSlot, nextIdx, this._per||this._period(), true);
@@ -1960,11 +1992,14 @@ class NordpolCams extends HTMLElement {
       await this._loadCycleSlot(this._cycSlot, this._cycIdx, per, !this._ltr);
     } else {
       /* order: local file for the period → same cam's other periods → explicit src → hosted release clip (remote!==false) → "signal lost" */
-      await Promise.all(this._vids.map(async (v,i)=>{
+      const vids=this._vids;
+      await Promise.all(vids.map(async (v,i)=>{
         const res=await this._resolveCamSrc(i,per,false);
+        if(!this.isConnected || this._vids!==vids) return;
         if(res.kind==="none") this._setNone(i); else this._setSrc(i,res.src,res.kind,res.url);
       }));
     }
+    if(!this.isConnected || !this.shadowRoot) return;
     const pl=this.shadowRoot.querySelector(".per"); if(pl) pl.textContent=(this._c.period_labels||this._tr.periods)[per]||per; }
   _closeLetterModal(restore){ if(this._closeLtr) this._closeLtr(!!restore); else if(this._ltrModal){ this._ltrModal.remove(); this._ltrModal=null; } }
   _openLetterModal(){
@@ -1975,7 +2010,7 @@ class NordpolCams extends HTMLElement {
       box-shadow:0 16px 48px rgba(0,0,0,.85);color:#fff8e7;font-family:system-ui,sans-serif;overflow:hidden">
       <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid rgba(255,214,120,.25)">
         <strong style="font-size:16px;color:#ffd878">${esc(TR.cam_letter_title)}</strong>
-        <button type="button" id="npl-x" aria-label="${esc(TR.cam_letter_back)}" style="appearance:none;width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,214,120,.4);background:rgba(255,255,255,.08);color:#fff8e7;cursor:pointer;font-weight:700">✕</button>
+        <button type="button" id="npl-x" aria-label="${esc(TR.cam_letter_back)}" style="appearance:none;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,214,120,.4);background:rgba(255,255,255,.08);color:#fff8e7;cursor:pointer;font-weight:700">✕</button>
       </div>
       <div style="padding:14px 16px;display:grid;gap:10px">
         <label style="display:grid;gap:4px;font-size:13px;font-weight:600">${esc(TR.cam_letter_name)}
@@ -1997,7 +2032,7 @@ class NordpolCams extends HTMLElement {
     const nameIn=m.querySelector("#npl-name"), msgIn=m.querySelector("#npl-msg");
     const close=(restore)=>{ document.removeEventListener("keydown",onKey,true); m.remove(); if(this._ltrModal===m){ this._ltrModal=null; this._closeLtr=null; } if(restore && backBtn && backBtn.isConnected && backBtn.focus) backBtn.focus(); };
     this._closeLtr=close;
-    const onKey=e=>{ if(e.key==="Escape"){ e.preventDefault(); e.stopPropagation(); close(true); } };
+    const onKey=e=>{ if(e.key==="Escape"){ e.preventDefault(); e.stopPropagation(); close(true); } else if(e.key==="Tab"){ trapTab(e, m); } };
     m.addEventListener("click",e=>{ if(e.target===m) close(true); });
     m.querySelector("#npl-x").addEventListener("click",()=>close(true));
     m.querySelector("#npl-cancel").addEventListener("click",()=>close(true));
@@ -2262,7 +2297,7 @@ class NordpolCams extends HTMLElement {
   }
   _showPreview(){ for(const t of this.shadowRoot.querySelectorAll(".tile[data-i]")) t.dataset.kind="preview"; this._noise(true); }
   _noise(once){
-    if (document.hidden) return;
+    if (document.hidden || !this._canv) return;
     if (!once && reducedMotion()){ if(this._noiseDone) return; this._noiseDone=true; }   /* reduced motion: one static frame */
     for (const cv of this._canv){
       if (cv.classList.contains("gl")){ const tl=cv.closest(".tile"); if(!(tl.classList.contains("glitch")||tl.classList.contains("blip")||tl.dataset.kind==="none"||(once&&tl.dataset.kind==="preview"))) continue; }
@@ -2273,16 +2308,19 @@ class NordpolCams extends HTMLElement {
     }
   }
   _clock(){
+    if(!this._c || !this.shadowRoot) return;
     const n=this._now(); const s=(this._c.date_format||"DD-MM-YYYY HH:mm:ss").replace(/YYYY|MM|DD|HH|mm|ss/g,k=>({YYYY:n.getFullYear(),MM:pad(n.getMonth()+1),DD:pad(n.getDate()),HH:pad(n.getHours()),mm:pad(n.getMinutes()),ss:pad(n.getSeconds())}[k]));
     this.shadowRoot.querySelectorAll(".clk").forEach(e=>e.textContent=s);
     if(this._fsClk) this._fsClk.textContent=s;
   }
   _glitch(){
-    if(!this._c.glitch || reducedMotion()) return; const tiles=[...this.shadowRoot.querySelectorAll(".tile[data-i][data-kind=embed]")];
-    if(tiles.length){ const t=tiles[Math.random()*tiles.length|0]; t.classList.add("glitch"); setTimeout(()=>t.classList.remove("glitch"), 900+Math.random()*900); }
+    if(!this._c || !this.shadowRoot || !this._c.glitch || reducedMotion()) return;
+    const ts=this._glitchTs=this._glitchTs||new Set();
+    const tiles=[...this.shadowRoot.querySelectorAll(".tile[data-i][data-kind=embed]")];
+    if(tiles.length){ const t=tiles[Math.random()*tiles.length|0]; t.classList.add("glitch"); const id=setTimeout(()=>{ ts.delete(id); t.classList.remove("glitch"); }, 900+Math.random()*900); ts.add(id); }
     /* real files: only a short, faint flicker (~every 30–45 s) */
     const real=[...this.shadowRoot.querySelectorAll(".tile[data-i][data-kind=file]")];
-    if(real.length && Math.random()<0.25){ const t=real[Math.random()*real.length|0]; t.classList.add("blip"); setTimeout(()=>t.classList.remove("blip"), 250+Math.random()*200); }
+    if(real.length && Math.random()<0.25){ const t=real[Math.random()*real.length|0]; t.classList.add("blip"); const id=setTimeout(()=>{ ts.delete(id); t.classList.remove("blip"); }, 250+Math.random()*200); ts.add(id); }
   }
   _closeFull(restore){ if(this._closeFs) this._closeFs(!!restore); }
   _full(i){
@@ -2339,6 +2377,8 @@ class NordpolCams extends HTMLElement {
   disconnectedCallback(){
     clearInterval(this._iv); clearInterval(this._nv); clearInterval(this._gv); clearInterval(this._pv);
     clearTimeout(this._blipT); this._blipT=null;
+    if(this._glitchTs){ this._glitchTs.forEach(id=>clearTimeout(id)); this._glitchTs.clear(); }
+    this._abortProbes();
     if(this._onVis){ document.removeEventListener("visibilitychange", this._onVis); this._onVis=null; }
     this._pauseVideos();
     this.clearCamPrank();
@@ -2379,30 +2419,34 @@ class NordpolNice extends HTMLElement {
       computeHelper: mkHelper()
     };
   }
-  setConfig(c){ const prev=this._c ? this._store() : undefined;
-    this._closePin && this._closePin();
+  setConfig(c){ const prev=this._c ? this._store() : undefined, prevLog=this._c ? this._c.log_entity : undefined;
+    this._closePin && this._closePin(false);
+    this._closeDlg && this._closeDlg(false);
     this._c=Object.assign({store:null, log_entity:null, default_start:75, log_lines:4, pin:null, show_percent:false, lock_after:120}, c||{}); this._t=T(this._c); this._tr=TRaw(this._c);
     this._parent=false; this._built=false; this._edit=false;
+    if(prevLog!==undefined && prevLog!==this._c.log_entity) this._logMem=null;
     /* a different to-do list (e.g. picked in the editor) → drop the old subscription and load the new one */
     if(prev!==undefined && prev!==this._store()){ this._pend={}; this._logMem=null; this._logMade=false; this._retry(); return; }
-    if(this._hass) this._render(); }
+    if(this._hass){ this._render(); this._sub(); } }
   _store(){
+    if(!this._c) return null;
     if(this._c.store) return this._c.store;
-    return this._hass && this._hass.states["todo.nordpol_nice_list"] ? "todo.nordpol_nice_list" : null;
+    return this._hass && this._hass.states && this._hass.states["todo.nordpol_nice_list"] ? "todo.nordpol_nice_list" : null;
   }
-  set hass(h){ const old=this._hass; this._hass=h; this._sub();
-    if(this._logMem && this._c.log_entity){ const st=h.states[this._c.log_entity]; if(st && st.state===this._logMem.lines.join(" • ")) this._logMem=null; }
-    if(!old) this._render(); else if(this._c.log_entity && old.states[this._c.log_entity]!==h.states[this._c.log_entity]) this._renderLog(); }
+  set hass(h){ const old=this._hass; this._hass=h; if(!this._c) return; this._sub();
+    const le=this._c.log_entity, ns=h&&h.states&&le?h.states[le]:undefined, os=old&&old.states&&le?old.states[le]:undefined;
+    if(this._logMem && le && ns && ns.state===this._logMem.lines.join(" • ")) this._logMem=null;
+    if(!old) this._render(); else if(le && os!==ns) this._renderLog(); }
   getCardSize(){ return 5; }
   getGridOptions(){ return {columns:"full", rows:"auto"}; }
-  connectedCallback(){ this._sub(); }
-  disconnectedCallback(){ this._closePin(); clearTimeout(this._pt); clearTimeout(this._lt); this._gen=(this._gen||0)+1; this._fbBusy=false; const u=this._unsub; this._unsub=null; this._subbed=false; if(typeof u==="function") try{u()}catch(e){} }
+  connectedCallback(){ if(this._c) this._sub(); }
+  disconnectedCallback(){ this._closeParent(); clearTimeout(this._pt); this._pt=null; clearTimeout(this._lt); this._lt=null; clearTimeout(this._editT); this._editT=null; this._gen=(this._gen||0)+1; this._fbBusy=false; const u=this._unsub; this._unsub=null; this._subbed=false; if(typeof u==="function") try{u()}catch(e){} }
   /* Load order: live subscription (todo/item/subscribe) → one-shot todo/item/list → todo.get_items service.
      None of these need admin. If nothing arrives within 6 s we fall back, and any final failure is shown in the card. */
   async _sub(){
     const st=this._store();
     if(this._subbed || !this._hass || !st || !this.isConnected || Date.now()<(this._nextTry||0)) return;
-    if(!this._hass.states[st]){ if(!this._err){ this._fail(F(this._tr.load_err,{store:st, err:this._tr.no_entity})); } return; }
+    if(!this._hass.states || !this._hass.states[st]){ if(!this._err){ this._fail(F(this._tr.load_err,{store:st, err:this._tr.no_entity})); } return; }
     this._subbed=true;
     const gen=this._gen=(this._gen||0)+1; const live=()=>gen===this._gen && this.isConnected;
     clearTimeout(this._lt); this._lt=setTimeout(()=>{ if(live() && !this._items) this._fallback(gen); }, 6000);
@@ -2413,14 +2457,21 @@ class NordpolNice extends HTMLElement {
     }catch(e){ if(live()) this._fallback(gen, e); }
   }
   async _fallback(gen, firstErr){
-    if(this._fbBusy) return; this._fbBusy=true; let err=firstErr;
-    try{ const st=this._store(); if(!st){this._fbBusy=false;return;}
-    const r=await this._hass.callWS({type:"todo/item/list", entity_id:st}); if(gen===this._gen){ this._gotItems(r&&r.items); } this._fbBusy=false; return; }
-    catch(e){ err=e; }
-    try{ const r=await this._hass.callService("todo","get_items",{},{entity_id:st},false,true);
-      const resp=(r&&r.response)||{}; const it=(resp[st]||{}).items; if(Array.isArray(it)){ if(gen===this._gen) this._gotItems(it); this._fbBusy=false; return; } }
-    catch(e){ err=e; }
-    this._fbBusy=false; if(gen!==this._gen) return; this._subbed=false; this._nextTry=Date.now()+30000;
+    if(this._fbBusy || gen!==this._gen || !this.isConnected) return; this._fbBusy=true; let err=firstErr;
+    const live=()=>gen===this._gen && this.isConnected;
+    const st=this._store(); if(!st || !this._hass){ if(gen===this._gen) this._fbBusy=false; return; }
+    try{
+      const r=await this._hass.callWS({type:"todo/item/list", entity_id:st});
+      if(live()) this._gotItems(r&&r.items);
+      if(gen===this._gen) this._fbBusy=false; return;
+    }catch(e){ err=e; }
+    if(!live()){ if(gen===this._gen) this._fbBusy=false; return; }
+    try{
+      const r=await this._hass.callService("todo","get_items",{},{entity_id:st},false,true);
+      const resp=(r&&r.response)||{}; const it=(resp[st]||{}).items;
+      if(Array.isArray(it)){ if(live()) this._gotItems(it); if(gen===this._gen) this._fbBusy=false; return; }
+    }catch(e){ err=e; }
+    if(gen!==this._gen) return; this._fbBusy=false; if(!this.isConnected) return; this._subbed=false; this._nextTry=Date.now()+30000;
     if(!this._items) this._fail(F(this._tr.load_err,{store:st, err:String((err&&(err.message||err.code))||err||"timeout")}));
   }
   _gotItems(items){ clearTimeout(this._lt); this._nextTry=0; this._items=Array.isArray(items)?items:[]; this._err=null;
@@ -2441,12 +2492,12 @@ class NordpolNice extends HTMLElement {
     return this._saveKid(k,{score}).catch(err=>{ if(P[k.uid]&&P[k.uid].score===score) delete P[k.uid]; this._fail(String((err&&err.message)||err)); }); }
   _svc(s,data){ const p=this._hass.callService("todo", s, data, {entity_id:this._store()});
     // Without a live subscription (fallback mode) re-read the list after every change so the card stays current.
-    p.then(()=>{ if(!this._unsub){ this._subbed=false; this._nextTry=0; const g=this._gen=(this._gen||0)+1; this._subbed=true; this._fallback(g); } }).catch(()=>{});
+    p.then(()=>{ if(!this.isConnected || !this._hass) return; if(!this._unsub){ this._subbed=false; this._nextTry=0; const g=this._gen=(this._gen||0)+1; this._subbed=true; this._fallback(g); } }).catch(()=>{});
     return p; }
   _saveKid(k,patch){ const d=Object.assign({}, k.d, {emoji:k.emoji, score:k.score, start:k.start}, patch||{}); return this._svc("update_item", {item:k.uid, description:JSON.stringify(d)}); }
   _logLines(){
     if(this._logMem && Date.now()-this._logMem.t<10000) return this._logMem.lines.slice();
-    if(this._c.log_entity){ const s=this._hass&&this._hass.states[this._c.log_entity]; const v=s&&s.state; return v&&!["unknown","unavailable",""].includes(v)?v.split(" • "):[]; }
+    if(this._c.log_entity){ const s=this._hass&&this._hass.states&&this._hass.states[this._c.log_entity]; const v=s&&s.state; return v&&!["unknown","unavailable",""].includes(v)?v.split(" • "):[]; }
     const it=(this._items||[]).find(i=>i.summary===LOG_ITEM); return it&&it.description?it.description.split("\n").filter(Boolean):[]; }
   /* Log lines are kept locally and written one at a time (each write sends the newest text), so quick taps never
      overwrite each other and the "📜 log" to-do item is created only once. */
@@ -2457,17 +2508,18 @@ class NordpolNice extends HTMLElement {
     return this._logQ; }
   async _writeLog(){
     const lines=(this._logMem&&this._logMem.lines)||this._logLines();
-    if(this._c.log_entity){ const s=this._hass.states[this._c.log_entity]; const max=(s&&s.attributes&&s.attributes.max)||255;
+    if(this._c.log_entity){ const s=this._hass&&this._hass.states&&this._hass.states[this._c.log_entity]; const max=(s&&s.attributes&&s.attributes.max)||255;
       const v=Array.from(lines.join(" • ")).slice(0,max).join(""); return this._hass.callService("input_text","set_value",{value:v},{entity_id:this._c.log_entity}); }
     const desc=lines.slice(0,30).join("\n"); const it=(this._items||[]).find(i=>i.summary===LOG_ITEM);
     if(it) return this._svc("update_item",{item:it.uid, description:desc});
     if(this._logMade) return this._svc("update_item",{item:LOG_ITEM, description:desc});
     await this._svc("add_item",{item:LOG_ITEM, description:desc}); this._logMade=true;
+    if(!this.isConnected || !this._hass) return;
     return this._svc("update_item",{item:LOG_ITEM, status:"completed"}); }
   _level(v){ const L=this._t.lv; return v>=90?[L[4],"#7ef0a8"]:v>=70?[L[3],"#b6f07e"]:v>=45?[L[2],"#ffd878"]:v>=25?[L[1],"#ffad5a"]:[L[0],"#ff5a64"]; }
-  _av(e){ return /^(\/|https?:)/.test(e) ? `<img src="${esc(e)}" alt="">` : esc(e); }
+  _av(e){ const s=String(e||"").trim(); return /^(?:\/(?!\/)|https?:\/\/)/i.test(s) ? `<img src="${esc(s)}" alt="">` : esc(e); }
   _render(){
-    if(!this._hass) return; const t=this._t; const r=this.shadowRoot||this.attachShadow({mode:"open"});
+    if(!this._hass || !this._c) return; const t=this._t; const r=this.shadowRoot||this.attachShadow({mode:"open"});
     if(!this._built){ r.innerHTML=""; css(r, BASE_CSS+`
       .kid{display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:center;padding:10px 0;border-bottom:1px dashed rgba(255,214,120,.25)}
       .kid.elf-fake{cursor:pointer;padding:10px 8px;margin-bottom:4px;border-radius:12px;background:linear-gradient(135deg,rgba(255,216,120,.2),rgba(214,32,47,.16));border:1.5px dashed #ffd878}
@@ -2498,7 +2550,7 @@ class NordpolNice extends HTMLElement {
       .hd[role=button]{cursor:pointer;position:relative}
       .hd[role=button]::after{content:"";position:absolute;left:18px;right:18px;bottom:0;height:2px;border-radius:2px;background:#ffd878;transform:scaleX(0);transform-origin:left;opacity:0}
       .hd[role=button].holding::after{opacity:1;transform:scaleX(1);transition:transform .9s linear}
-      .hint{position:relative;overflow:hidden;align-self:flex-start;margin-top:auto;padding:6px 12px;border-radius:999px;font-size:clamp(11.5px,1.05vw,13.5px);opacity:.85;cursor:pointer;
+      .hint{position:relative;overflow:hidden;align-self:flex-start;margin-top:auto;padding:6px 12px;min-height:32px;display:inline-flex;align-items:center;border-radius:999px;font-size:clamp(11.5px,1.05vw,13.5px);opacity:.85;cursor:pointer;
         border:1px solid rgba(255,214,120,.38);background:rgba(255,255,255,.06);max-width:100%;box-sizing:border-box;user-select:none;-webkit-user-select:none}
       .hint:hover{opacity:1;border-color:#ffd878}
       .hint::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,216,120,.35),rgba(214,32,47,.4));transform:scaleX(0);transform-origin:left;pointer-events:none}
@@ -2550,14 +2602,14 @@ class NordpolNice extends HTMLElement {
       `);
       r.innerHTML+=`<ha-card class="np"><div class="hd" id="hd">${this._c.title?esc(this._c.title):t.nice_title}<small>${t.nice_sub}</small></div><div class="bd" id="bd">
         <div class="pm">${F(t.parent,{t:this._lockLabel(t)})}</div>
-        <div class="why"><input id="why" maxlength="60" placeholder="${t.why}"></div>
+        <div class="why"><input id="why" maxlength="60" placeholder="${t.why}" aria-label="${esc(this._tr.why)}"></div>
         <div class="tools"><button class="ed" id="ed">${t.edit}</button><button id="rst">${t.reset}</button></div>
         <div class="edit" id="edit"></div>
         <div id="kids"></div>
         <div class="err" id="err"></div>
         <button class="addk" id="addk">${t.add_kid}</button>
         <div class="log"><b>${t.log_title}</b><div id="log"></div></div><div class="hint" id="holdpill">${this._pin()?t.hold_pin:t.hold}</div></div>
-        <div class="dlg" id="dlg"><div><p id="dq"></p><button class="yes" id="yes"></button><button class="no" id="no">${t.cancel}</button></div></div>
+        <div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dq" tabindex="-1"><div><p id="dq"></p><button class="yes" id="yes"></button><button class="no" id="no">${t.cancel}</button></div></div>
         <div class="dlg pindlg" id="pindlg" role="dialog" aria-modal="true" aria-labelledby="pint" tabindex="-1"><div>
           <div class="pint" id="pint">${t.pin_title}</div>
           <div class="pindots" id="pindots" aria-hidden="true"></div>
@@ -2566,10 +2618,10 @@ class NordpolNice extends HTMLElement {
             <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button>
             <button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button>
             <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button>
-            <button type="button" class="pinc" data-k="c">${t.cancel}</button><button type="button" data-k="0">0</button><button type="button" class="pinb" data-k="b" aria-label="Backspace">⌫</button>
+            <button type="button" class="pinc" data-k="c">${t.cancel}</button><button type="button" data-k="0">0</button><button type="button" class="pinb" data-k="b" aria-label="${esc(this._tr.pin_back)}">⌫</button>
           </div>
           <div class="pintxt" id="pintxt">
-            <input id="pinI" type="password" autocomplete="off" placeholder="${t.pin_ph}">
+            <input id="pinI" type="password" autocomplete="off" placeholder="${t.pin_ph}" aria-label="${esc(this._tr.pin_ph)}">
             <div class="pinact"><button type="button" class="sv" id="pinok">${t.pin_unlock}</button><button type="button" class="no" id="pinx">${t.cancel}</button></div>
           </div>
         </div></div></ha-card>`;
@@ -2584,13 +2636,14 @@ class NordpolNice extends HTMLElement {
       $("ed").addEventListener("click",()=>{ this._edit=!this._edit; $("edit").classList.toggle("on",this._edit); $("bd").classList.toggle("editing",this._edit); $("ed").textContent=this._edit?this._tr.edit_done:this._tr.edit; this._renderEdit(true); this._armTimer(); });
       $("rst").addEventListener("click",()=>{ this._confirm(`<b>${t.reset_q}</b><br>${t.reset_txt}`, this._tr.yes_reset, async ()=>{
         for(const k of this._kids()) await this._setScore(k,k.start); this._log(this._tr.new_start, true); }); });
-      $("no").addEventListener("click",()=>$("dlg").classList.remove("on"));
-      $("yes").addEventListener("click",()=>{ $("dlg").classList.remove("on"); const f=this._onYes; this._onYes=null; f&&f(); this._armTimer(); });
-      $("pindlg").addEventListener("click",e=>{ if(e.target===$("pindlg")) this._closePin(); });
+      $("dlg").addEventListener("click",e=>{ if(e.target===$("dlg")) this._closeDlg(true); });
+      $("no").addEventListener("click",()=>this._closeDlg(true));
+      $("yes").addEventListener("click",()=>{ const f=this._onYes; this._closeDlg(false); f&&f(); this._armTimer(); });
+      $("pindlg").addEventListener("click",e=>{ if(e.target===$("pindlg")) this._closePin(true); });
       $("pinpad").addEventListener("click",e=>{ const b=e.target.closest("button[data-k]"); if(!b) return; const k=b.dataset.k;
-        if(k==="c") this._closePin(); else if(k==="b") this._pinBack(); else this._pinPush(k); });
+        if(k==="c") this._closePin(true); else if(k==="b") this._pinBack(); else this._pinPush(k); });
       $("pinok").addEventListener("click",()=>this._pinCheck($("pinI").value));
-      $("pinx").addEventListener("click",()=>this._closePin());
+      $("pinx").addEventListener("click",()=>this._closePin(true));
       $("pinI").addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); this._pinCheck($("pinI").value); } });
       $("edit").addEventListener("click",e=>this._editClick(e));
       $("addk").addEventListener("click",()=>this._openEdit());
@@ -2648,7 +2701,7 @@ class NordpolNice extends HTMLElement {
     this._pinBuf=this._pinBuf.slice(0,-1); const er=this.shadowRoot&&this.shadowRoot.getElementById("pinerr"); if(er) er.textContent="";
     this._pinDots(); }
   _pinCheck(val){ const r=this.shadowRoot; if(String(val)===this._pin()){ const fn=this._afterPin;
-      this._closePin(); this._unlockParent(); fn&&fn();
+      this._closePin(false); this._unlockParent(); fn&&fn();
       this.dispatchEvent(new CustomEvent("nordpol-sfx",{detail:{type:"toggle"},bubbles:true,composed:true})); return; }
     const er=r&&r.getElementById("pinerr"); if(er) er.textContent=this._tr.pin_wrong;
     if(navigator.vibrate) navigator.vibrate([30,40,30]);
@@ -2656,26 +2709,30 @@ class NordpolNice extends HTMLElement {
       const dots=r.getElementById("pindots"); dots&&dots.classList.add("bad"); this._pinBusy=true;
       clearTimeout(this._pinErrT); this._pinErrT=setTimeout(()=>{ this._pinBuf=""; this._pinBusy=false; dots&&dots.classList.remove("bad"); this._pinDots(); },550);
     }else{ const inp=r&&r.getElementById("pinI"); if(inp) try{ inp.focus(); inp.select(); }catch(e){} } }
-  _askPin(afterUnlock){ this._closePin(); const r=this.shadowRoot, p=this._pin();
+  _askPin(afterUnlock){ this._closePin(false); const r=this.shadowRoot, p=this._pin();
     const dlg=r&&r.getElementById("pindlg"); if(!p || !dlg){ this._unlockParent(); afterUnlock&&afterUnlock(); return; }
+    this._pinOpener=(r&&r.activeElement)||document.activeElement;
     const card=r.querySelector("ha-card"); card&&card.classList.add("pin-open");
     this._afterPin=afterUnlock||null; const dots=r.getElementById("pindots"), er=r.getElementById("pinerr"), inp=r.getElementById("pinI");
     const isNum=/^\d+$/.test(p); dlg.classList.toggle("alpha", !isNum); if(er) er.textContent="";
     if(isNum){ dots.innerHTML=Array.from({length:p.length},()=>"<span></span>").join(""); }
     else{ dots.innerHTML=""; inp.value=""; }
     this._pinKey=e=>{ if(e.ctrlKey||e.metaKey||e.altKey) return;
-      if(e.key==="Escape"){ e.preventDefault(); this._closePin(); return; }
+      if(e.key==="Escape"){ e.preventDefault(); this._closePin(true); return; }
+      if(e.key==="Tab"){ trapTab(e, dlg); return; }
       if(isNum){ if(/^\d$/.test(e.key)){ e.preventDefault(); this._pinPush(e.key); }
         else if(e.key==="Backspace"){ e.preventDefault(); this._pinBack(); } } };
     window.addEventListener("keydown", this._pinKey);
     dlg.classList.add("on");
     try{ if(isNum) dlg.focus(); else inp.focus(); const box=dlg.firstElementChild; box&&box.scrollIntoView&&box.scrollIntoView({block:"nearest",inline:"nearest"}); }catch(e){} }
-  _closePin(){ clearTimeout(this._pinErrT); this._pinErrT=null; this._pinBusy=false; this._pinBuf=""; this._afterPin=null;
+  _closePin(restore){ clearTimeout(this._pinErrT); this._pinErrT=null; this._pinBusy=false; this._pinBuf=""; this._afterPin=null;
+    const op=this._pinOpener; this._pinOpener=null;
     if(this._pinKey){ window.removeEventListener("keydown", this._pinKey); this._pinKey=null; }
     const r=this.shadowRoot; if(!r) return;
     const card=r.querySelector("ha-card"); card&&card.classList.remove("pin-open");
     const dlg=r.getElementById("pindlg"), dots=r.getElementById("pindots");
-    dlg&&dlg.classList.remove("on"); dots&&dots.classList.remove("bad"); }
+    dlg&&dlg.classList.remove("on"); dots&&dots.classList.remove("bad");
+    if(restore && op && op.isConnected && op.focus) try{ op.focus(); }catch(e){} }
   _enterEdit(){ const r=this.shadowRoot; this._edit=true;
     r.getElementById("edit").classList.add("on"); r.getElementById("bd").classList.add("editing"); r.getElementById("ed").textContent=this._tr.edit_done; this._renderEdit(true); this._armTimer();
     const n=r.querySelector(".er.new .nmI"); if(n) try{ n.focus(); }catch(e){} }
@@ -2683,12 +2740,12 @@ class NordpolNice extends HTMLElement {
   _renderLog(){ const el=this.shadowRoot&&this.shadowRoot.getElementById("log"); if(!el) return; const L=this._logLines().slice(0,this._c.log_lines);
     el.innerHTML=(L.length?L:[this._tr.no_log]).map(l=>`✏️ ${esc(l)}`).join("<br>"); }
   _renderEdit(force){ const el=this.shadowRoot.getElementById("edit"); if(!el||!this._edit) return;
-    if(!force && el.contains(this.shadowRoot.activeElement)) return; const t=this._t;
+    if(!force && el.contains(this.shadowRoot.activeElement)) return; const t=this._t, tr=this._tr;
     el.innerHTML=`<div class="eh"><span>${t.e_emoji}</span><span>${t.e_name}</span><span>${t.e_start}</span><span></span></div>`+
-      this._kids().map(k=>`<div class="er" data-uid="${esc(k.uid)}"><input class="em" maxlength="120" value="${esc(k.emoji)}"><input class="nmI" maxlength="30" value="${esc(k.name)}">
-        <input class="stI" type="number" min="0" max="100" step="5" value="${k.start}"><button class="sv">${t.save}</button><button class="dl">${t.del}</button></div>`).join("")+
-      `<div class="er new"><input class="em" maxlength="120" value="🧒"><input class="nmI" maxlength="30" placeholder="${t.new_name}">
-        <input class="stI" type="number" min="0" max="100" step="5" value="${clamp100(this._c.default_start)}"><button class="ad">${t.add}</button></div>`; }
+      this._kids().map(k=>`<div class="er" data-uid="${esc(k.uid)}"><input class="em" maxlength="120" value="${esc(k.emoji)}" aria-label="${esc(tr.e_emoji)}"><input class="nmI" maxlength="30" value="${esc(k.name)}" aria-label="${esc(tr.e_name)}">
+        <input class="stI" type="number" min="0" max="100" step="5" value="${k.start}" aria-label="${esc(tr.e_start)}"><button class="sv">${t.save}</button><button class="dl">${t.del}</button></div>`).join("")+
+      `<div class="er new"><input class="em" maxlength="120" value="🧒" aria-label="${esc(tr.e_emoji)}"><input class="nmI" maxlength="30" placeholder="${t.new_name}" aria-label="${esc(tr.e_name)}">
+        <input class="stI" type="number" min="0" max="100" step="5" value="${clamp100(this._c.default_start)}" aria-label="${esc(tr.e_start)}"><button class="ad">${t.add}</button></div>`; }
   _editClick(e){ const b=e.target.closest("button"); if(!b) return; const row=b.closest(".er"); const t=this._t; this._armTimer();
     const em=row.querySelector(".em").value.trim()||"🧒", nm=row.querySelector(".nmI").value.trim(), st=clamp100(row.querySelector(".stI").value);
     if(b.classList.contains("ad")){ if(!nm){ const n=row.querySelector(".nmI"); n&&n.focus(); return; } this._pendingEdit=true;
@@ -2696,12 +2753,28 @@ class NordpolNice extends HTMLElement {
         .catch(err=>this._fail(String((err&&err.message)||err))); return; }
     const k=this._kids().find(x=>x.uid===row.dataset.uid); if(!k) return;
     if(b.classList.contains("sv")){ const d=Object.assign({},k.d,{emoji:em, start:st, score:k.score}); const data={item:k.uid, description:JSON.stringify(d)}; if(nm && nm!==k.name) data.rename=nm;
-      this._svc("update_item",data); b.textContent="✔"; setTimeout(()=>this._renderEdit(true),600); }
-    if(b.classList.contains("dl")) this._confirm(`<b>${F(t.del_q,{name:esc(k.name)})}</b><br>${F(t.del_txt,{name:esc(k.name)})}`, this._tr.yes_del, ()=>this._svc("remove_item",{item:[k.uid]}).then(()=>setTimeout(()=>this._renderEdit(true),300)));
+      this._svc("update_item",data).catch(err=>this._fail(String((err&&err.message)||err))); b.textContent="✔"; clearTimeout(this._editT); this._editT=setTimeout(()=>{ this._editT=null; if(this.isConnected) this._renderEdit(true); },600); }
+    if(b.classList.contains("dl")) this._confirm(`<b>${F(t.del_q,{name:esc(k.name)})}</b><br>${F(t.del_txt,{name:esc(k.name)})}`, this._tr.yes_del, ()=>this._svc("remove_item",{item:[k.uid]}).then(()=>{ clearTimeout(this._editT); this._editT=setTimeout(()=>{ this._editT=null; if(this.isConnected) this._renderEdit(true); },300); }));
   }
-  _confirm(html, yes, fn){ const r=this.shadowRoot; r.getElementById("dq").innerHTML=html; r.getElementById("yes").textContent=yes; this._onYes=fn; r.getElementById("dlg").classList.add("on"); this._armTimer(); }
-  _closeParent(){ this._closePin(); const r=this.shadowRoot; this._parent=false; this._edit=false; r.getElementById("bd").classList.remove("parent"); r.getElementById("dlg").classList.remove("on");
-    r.getElementById("edit").classList.remove("on"); r.getElementById("bd").classList.remove("editing"); r.getElementById("ed").textContent=this._tr.edit; }
+  _closeDlg(restore){ const op=this._dlgOpener; this._dlgOpener=null; this._onYes=null;
+    if(this._dlgKey){ window.removeEventListener("keydown", this._dlgKey); this._dlgKey=null; }
+    const dlg=this.shadowRoot&&this.shadowRoot.getElementById("dlg"); if(dlg) dlg.classList.remove("on");
+    if(restore && op && op.isConnected && op.focus) try{ op.focus(); }catch(e){} }
+  _confirm(html, yes, fn){ this._closeDlg(false); const r=this.shadowRoot, dlg=r&&r.getElementById("dlg"); if(!dlg) return;
+    this._dlgOpener=r.activeElement||document.activeElement;
+    r.getElementById("dq").innerHTML=html; r.getElementById("yes").textContent=yes; this._onYes=fn;
+    this._dlgKey=e=>{ if(e.ctrlKey||e.metaKey||e.altKey) return;
+      if(e.key==="Escape"){ e.preventDefault(); this._closeDlg(true); return; }
+      if(e.key==="Tab"){ trapTab(e, dlg); } };
+    window.addEventListener("keydown", this._dlgKey);
+    dlg.classList.add("on"); this._armTimer();
+    const no=r.getElementById("no"); try{ (no||dlg).focus(); }catch(e){} }
+  _closeParent(){ this._closePin(false); this._closeDlg(false); this._parent=false; this._edit=false;
+    const r=this.shadowRoot; if(!r) return;
+    const bd=r.getElementById("bd"), ed=r.getElementById("edit"), edb=r.getElementById("ed");
+    if(bd){ bd.classList.remove("parent"); bd.classList.remove("editing"); }
+    if(ed) ed.classList.remove("on");
+    if(edb && this._tr) edb.textContent=this._tr.edit; }
   _armTimer(){ clearTimeout(this._pt); this._pt=setTimeout(()=>this._closeParent(), this._lockAfter()*1000); }
   _unlockParent(){ this._parent=true; this.shadowRoot.getElementById("bd").classList.add("parent"); this._armTimer(); if(navigator.vibrate) navigator.vibrate(40); }
   _toggleParent(){ if(this._parent){ this._closeParent(); return; } if(this._pin()){ this._askPin(); return; } this._unlockParent(); }
@@ -2734,7 +2807,9 @@ class NordpolElf extends HTMLElement {
     const v=st&&st.state!=null?String(st.state).trim():"";
     return v&&!["unknown","unavailable"].includes(v.toLowerCase())?st.state:null;
   }
-  _now(){ return nowInTz(this._c.time_zone||(this._hass&&this._hass.config&&this._hass.config.time_zone)); }
+  _now(){ if(!this._c) return new Date(); return nowInTz(this._c.time_zone||(this._hass&&this._hass.config&&this._hass.config.time_zone)); }
+  _getTask(k){ try{ return localStorage.getItem(k)==="1"; }catch(e){ return false; } }
+  _setTask(k,v){ try{ localStorage.setItem(k,v?"1":"0"); }catch(e){} }
   _list(){ const u=this._c&&this._c.elves; return (u&&u.length)?u.map(e=>Array.isArray(e)?e:[e.name,e.joke,e.task]):this._tr.elves; }
   /* advent day = days until the celebration date counted back from 24 (24 on the day itself, so Dec 1 = 1 with the default date) */
   _adv(n){ const [mo,d]=dateMD(this._c); const t=new Date(eventYear(n,this._c),mo,d); const today=new Date(n.getFullYear(),n.getMonth(),n.getDate());
@@ -2743,7 +2818,7 @@ class NordpolElf extends HTMLElement {
     const d=(!this._entityState() && a>=1 && a<=30 && this._selAdv!=null)?Math.max(1,Math.min(a,this._selAdv)):a;
     const i=(d>=1&&d<=30)?(d-1)%E.length:(n.getFullYear()*372+n.getMonth()*31+n.getDate())%E.length; return E[i].join("|"); }
   set hass(h){
-    const first=!this._hass; this._hass=h;
+    const first=!this._hass; this._hass=h; if(!this._c) return;
     const ent=this._entityState(h);
     const n=this._now();
     const srcKey=ent?"E:"+ent:`B:${n.getFullYear()}-${n.getMonth()}-${n.getDate()}`;
@@ -2756,7 +2831,9 @@ class NordpolElf extends HTMLElement {
   getCardSize(){ return 4; }
   getGridOptions(){ return {columns:"full", rows:"auto"}; }
   _render(s){
-    const r=this.shadowRoot||this.attachShadow({mode:"open"}); r.innerHTML="";
+    const r=this.shadowRoot||this.attachShadow({mode:"open"});
+    const fid=r.activeElement&&r.activeElement.id;
+    r.innerHTML="";
     css(r, BASE_CSS+`
       .scroll{position:relative;margin-top:4px;padding:16px 16px 14px;border-radius:14px;color:#3b2207;
         background:linear-gradient(180deg,#fff3d1,#f3dba4);box-shadow:inset 0 0 22px rgba(140,90,20,.35),0 6px 16px rgba(0,0,0,.4)}
@@ -2775,7 +2852,7 @@ class NordpolElf extends HTMLElement {
       .task{margin-top:14px;padding:10px 12px;border-radius:10px;background:#1c7a45;color:#fff;font-weight:700;display:flex;gap:8px;align-items:center;cursor:pointer}
       .task.done{background:#b8860b}
       .advbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;max-width:100%}
-      .advb,.advt{appearance:none;border:1px solid rgba(255,214,120,.45);background:rgba(255,255,255,.1);color:#fff8e7;border-radius:9px;min-height:30px;padding:4px 9px;font:700 13px system-ui,sans-serif;cursor:pointer;box-sizing:border-box;max-width:100%}
+      .advb,.advt{appearance:none;border:1px solid rgba(255,214,120,.45);background:rgba(255,255,255,.1);color:#fff8e7;border-radius:9px;min-height:32px;min-width:32px;padding:4px 9px;font:700 13px system-ui,sans-serif;cursor:pointer;box-sizing:border-box;max-width:100%;display:inline-flex;align-items:center;justify-content:center}
       .advb:hover:not(:disabled),.advt:hover{border-color:#ffd878;background:rgba(255,255,255,.18)}
       .advb:disabled{opacity:.35;cursor:default}
       .advlbl{font-size:clamp(12px,1.15vw,14px);font-weight:700;color:#ffd878}
@@ -2794,12 +2871,12 @@ class NordpolElf extends HTMLElement {
     /* one label format for every December day (elf_date), the locale's own format for other months (e.g. date: 01-07) */
     const dd=(vd>=1&&vd<=30)?(vn.getMonth()===11?F(L.elf_date,{d:vn.getDate()}):vn.toLocaleDateString(TR.locale,{day:"numeric",month:"long"})):L.elf_trial;
     const key="nordpol-task-"+vn.toDateString();
-    const done=localStorage.getItem(key)==="1";
+    const done=this._getTask(key);
     let advHtml="";
     if(hasAdv){
       let doneCount=0; const cap=Math.min(24,adv);
-      for(let i=1;i<=cap;i++){ const d0=new Date(n.getFullYear(),n.getMonth(),n.getDate()-(adv-i)); if(localStorage.getItem("nordpol-task-"+d0.toDateString())==="1") doneCount++; }
-      advHtml=`<div class="advbar"><button type="button" class="advb" id="advPrev" ${vd<=1?"disabled":""} aria-label="Previous day">◀</button><span class="advlbl">${dd}</span><button type="button" class="advb" id="advNext" ${vd>=adv?"disabled":""} aria-label="Next day">▶</button>${vd<adv?`<button type="button" class="advt" id="advToday">${L.elf_today}</button>`:""}<span class="advp">${F(L.elf_prog,{done:doneCount})}</span></div>`;
+      for(let i=1;i<=cap;i++){ const d0=new Date(n.getFullYear(),n.getMonth(),n.getDate()-(adv-i)); if(this._getTask("nordpol-task-"+d0.toDateString())) doneCount++; }
+      advHtml=`<div class="advbar"><button type="button" class="advb" id="advPrev" ${vd<=1?"disabled":""} aria-label="${esc(TR.elf_prev)}">◀</button><span class="advlbl">${dd}</span><button type="button" class="advb" id="advNext" ${vd>=adv?"disabled":""} aria-label="${esc(TR.elf_next)}">▶</button>${vd<adv?`<button type="button" class="advt" id="advToday">${L.elf_today}</button>`:""}<span class="advp">${F(L.elf_prog,{done:doneCount})}</span></div>`;
     }
     r.innerHTML+=`<ha-card class="np"><div class="hd">${esc(this._c.title)}<small>${dd}</small></div><div class="bd">${advHtml}<div class="scroll">
       <div class="who"><div class="elf">🧝</div><div><div class="n">${esc(name)}</div><div class="dt">${L.elf_duty}</div></div></div>
@@ -2809,13 +2886,22 @@ class NordpolElf extends HTMLElement {
     const an=r.getElementById("ans");
     const rev=()=>{ if(!an||an.classList.contains("show")) return; an.classList.add("show"); this.dispatchEvent(new CustomEvent("nordpol-sfx",{detail:{type:"reveal"},bubbles:true,composed:true})); };
     an&&an.addEventListener("click",rev); keyAct(an, TR.elf_tap, rev);
-    const t=r.getElementById("task"); const tog=()=>{ const d=localStorage.getItem(key)==="1"; localStorage.setItem(key,d?"0":"1"); if(!d) this.dispatchEvent(new CustomEvent("nordpol-sfx",{detail:{type:"star"},bubbles:true,composed:true})); this._render(this._entityState()||this._builtin()); const nt=r.getElementById("task"); nt&&nt.focus(); };
+    const t=r.getElementById("task"); const tog=()=>{ const d=this._getTask(key); this._setTask(key,!d); if(!d) this.dispatchEvent(new CustomEvent("nordpol-sfx",{detail:{type:"star"},bubbles:true,composed:true})); this._render(this._entityState()||this._builtin()); const nt=r.getElementById("task"); nt&&nt.focus(); };
     t&&t.addEventListener("click",tog); if(t){ keyAct(t, null, tog); t.setAttribute("aria-pressed", done?"true":"false"); }
     if(hasAdv){
       const ap=r.getElementById("advPrev"), ax=r.getElementById("advNext"), at=r.getElementById("advToday");
       ap&&ap.addEventListener("click",()=>{ this._selAdv=Math.max(1,vd-1); this._render(this._builtin()); });
       ax&&ax.addEventListener("click",()=>{ this._selAdv=Math.min(adv,vd+1); this._render(this._builtin()); });
       at&&at.addEventListener("click",()=>{ this._selAdv=null; this._render(this._builtin()); });
+    }
+    if(fid){
+      let nf=r.getElementById(fid);
+      if(!nf || nf.disabled){
+        const alt=fid==="advPrev"?"advNext":(fid==="advNext"||fid==="advToday")?"advPrev":null;
+        nf=alt?r.getElementById(alt):null;
+        if(nf && nf.disabled) nf=null;
+      }
+      if(nf && nf.focus) nf.focus();
     }
   }
 }
@@ -2847,7 +2933,7 @@ const STOP_NAMES = {
  cs: {"New Zealand":"Nový Zéland","Australia":"Austrálie","Japan":"Japonsko","China":"Čína","India":"Indie","Dubai":"Dubaj","Kenya":"Keňa","Greece":"Řecko","Italy":"Itálie","Germany":"Německo","England":"Anglie","Iceland":"Island","Brazil":"Brazílie","Mexico":"Mexiko","Hawaii":"Havaj","Fiji":"Fidži"},
  hu: {"New Zealand":"Új-Zéland","Australia":"Ausztrália","Japan":"Japán","China":"Kína","India":"India","Dubai":"Dubaj","Kenya":"Kenya","Greece":"Görögország","Italy":"Olaszország","Germany":"Németország","England":"Anglia","Iceland":"Izland","Brazil":"Brazília","Mexico":"Mexikó","Hawaii":"Hawaii","Fiji":"Fidzsi-szigetek"}
 };
-const hm = s => { const plus=/\+$/.test(s); const [h,m]=String(s).replace("+","").split(":").map(Number); return h*60+(m||0)+(plus?1440:0); };
+const hm = s => { const plus=/\+$/.test(s); const [h,m]=String(s||"0:0").replace("+","").split(":").map(Number); if(!Number.isFinite(h)) return 0; return h*60+(Number.isFinite(m)?m:0)+(plus?1440:0); };
 function tzOffsetH(tz, y, mo=11, dd=24){ if(!tz) return null; try{ const d=new Date(Date.UTC(y,mo,dd,12));
   const p=new Intl.DateTimeFormat("en-US",{timeZone:tz,hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"}).formatToParts(d).reduce((a,x)=>(a[x.type]=x.value,a),{});
   return Math.round((Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute)-d)/900000)/4; }catch(e){ return null; } }
@@ -2875,7 +2961,8 @@ class NordpolSleigh extends HTMLElement {
     };
   }
   setConfig(c){ this._c=Object.assign({eta:"23:59"}, c||{}); this._t=T(this._c); this._tr=TRaw(this._c); this._demo=false; this._eveForce=false; this._rooftopAlerted=false; this._route=null; this._eveKey=null; this._build(); }
-  set hass(h){ const first=!this._hass; this._hass=h; if(first){ this._makeRoute(); this._drawBase(); this._tick(); } }
+  set hass(h){ const prev=this._hass, pc=prev&&prev.config||{}, hc=h&&h.config||{}; this._hass=h; if(!this._c) return;
+    if(!prev || pc.time_zone!==hc.time_zone || pc.location_name!==hc.location_name || pc.latitude!==hc.latitude || pc.longitude!==hc.longitude){ this._makeRoute(); this._drawBase(); this._tick(); } }
   getCardSize(){ return 6; }
   getGridOptions(){ return {columns:"full", rows:"auto"}; }
   _distKm(lat1,lon1,lat2,lon2){
@@ -2883,11 +2970,11 @@ class NordpolSleigh extends HTMLElement {
     const a=Math.sin(dLat/2)**2 + Math.cos(lat1*r)*Math.cos(lat2*r)*Math.sin(dLon/2)**2;
     return 2*R*Math.atan2(Math.sqrt(a), Math.sqrt(Math.max(0,1-a)));
   }
-  _home(){ const c=this._c, hc=(this._hass&&this._hass.config)||{}; const h=typeof c.home==="object"&&c.home?c.home:{name:c.home};
+  _home(){ const c=this._c||{}, hc=(this._hass&&this._hass.config)||{}; const h=typeof c.home==="object"&&c.home?c.home:{name:c.home};
     const y=eventYear(this._wall(new Date()),c), [dmo,dday]=dateMD(c); const lat=+(h.lat??h.latitude??c.latitude??hc.latitude??51.5), lon=+(h.lon??h.longitude??c.longitude??hc.longitude??0);
     let off=h.utc_offset??c.utc_offset; if(off==null) off=tzOffsetH(h.tz||h.time_zone||c.time_zone||hc.time_zone, y, dmo, dday); if(off==null) off=-new Date(Date.UTC(y,dmo,dday)).getTimezoneOffset()/60;
     return {name:h.name||hc.location_name||this._tr.sl_home, lat, lon, off:+off}; }
-  _makeRoute(){ const H=this._home(), lg=langOf(this._c), t0=hm(this._c.eta||"23:59")-H.off*60; this._homeName=H.name; this._homeLat=H.lat; this._homeLon=H.lon; this._homeT=t0; this._homeOff=H.off;
+  _makeRoute(){ if(!this._c) return; const H=this._home(), lg=langOf(this._c), t0=hm(this._c.eta||"23:59")-H.off*60; this._homeName=H.name; this._homeLat=H.lat; this._homeLon=H.lon; this._homeT=t0; this._homeOff=H.off;
     const extra=(this._c.extra_stops||[]).map(s=>[s.name,s.name,+s.lat,+s.lon,+s.utc_offset,s.local||"23:30"]);
     /* All stops are shifted by the same amount as your ETA (default 23:59), so Santa reaches every place at the same local clock time
       and the route stays east→west no matter what ETA/location is configured. */
@@ -2943,7 +3030,7 @@ class NordpolSleigh extends HTMLElement {
       .eve-prog i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#f59e0b,#ffd878,#fff3c4);transition:width .25s ease}
       .eve-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
       @media (max-width: 480px){.eve-list{grid-template-columns:minmax(0,1fr)}}
-      .eve-item{appearance:none;display:flex;align-items:center;gap:6px;width:100%;box-sizing:border-box;padding:6px 8px;border-radius:10px;border:1px solid rgba(255,214,120,.3);
+      .eve-item{appearance:none;display:flex;align-items:center;gap:6px;width:100%;min-height:32px;box-sizing:border-box;padding:6px 8px;border-radius:10px;border:1px solid rgba(255,214,120,.3);
         background:rgba(0,0,0,.22);color:#fff8e7;font:600 clamp(11px,1.05vw,13px)/1.25 system-ui,sans-serif;text-align:left;cursor:pointer;overflow-wrap:anywhere}
       .eve-item:hover{border-color:#ffd878;background:rgba(255,255,255,.1)}
       .eve-item.done{background:rgba(14,110,58,.48);border-color:rgba(126,240,168,.55);color:#cfe8d8;text-decoration:line-through}
@@ -2964,13 +3051,13 @@ class NordpolSleigh extends HTMLElement {
     `);
     this._lastInfoHtml=null; this._lastRooftopHtml=null;
     r.innerHTML+=`<ha-card class="np"><div class="hd" id="hd">${this._c.title?esc(this._c.title):t.sl_title}<small id="mode">${t.sl_radar}</small></div><div class="bd">
-      <div class="map"><svg id="svg" viewBox="0 0 360 180" preserveAspectRatio="none"></svg></div><div id="info"><div id="rooftop-slot"></div><div id="info-body"></div></div>
+      <div class="map"><svg id="svg" viewBox="-10 -10 380 200" preserveAspectRatio="none"></svg></div><div id="info"><div id="rooftop-slot"></div><div id="info-body"></div></div>
       <div class="evechk" id="evechk" hidden></div>
       <div class="demobar"><button type="button" class="demobtn" id="demobtn">${t.sl_btn_demo}</button></div></div></ha-card>`;
     const demo=()=>{ this._demo=!this._demo; this._eveForce=false; this._rooftopAlerted=false; this._demoStart=Date.now(); this._tick(); };
     longPress(r.getElementById("hd"),900,demo); keyAct(r.getElementById("hd"), null, demo);
     r.getElementById("demobtn").addEventListener("click",()=>{ demo(); this.dispatchEvent(new CustomEvent("nordpol-sfx",{detail:{type:this._demo?"sleigh":"tap"},bubbles:true,composed:true})); });
-    if(this._hass||this._c.home&&typeof this._c.home==="object"){ this._makeRoute(); this._drawBase(); }
+    if(this._hass||this._c.home&&typeof this._c.home==="object"){ this._makeRoute(); this._drawBase(); this._tick(); }
   }
   startEvePreview(){
     if(!this._route) this._makeRoute();
@@ -3037,6 +3124,8 @@ class NordpolSleigh extends HTMLElement {
     const totalCount=items.length;
     const pct=totalCount>0?Math.round(doneCount*100/totalCount):0;
     const allDone=totalCount>0 && doneCount===totalCount;
+    const ae=this.shadowRoot.activeElement;
+    const focusEi=(ae && box.contains(ae))?ae.dataset.ei:null;
     box.hidden=false;
     box.classList.toggle("all-done", allDone);
     box.innerHTML=`<div class="eve-hd"><span>${this._t.eve_title}</span><span class="eve-meta"><span class="eve-count">${F(this._t.eve_prog,{done:doneCount,total:totalCount})}</span>${allDone?`<span class="eve-done">${this._t.eve_ready}</span>`:""}</span></div>
@@ -3058,9 +3147,10 @@ class NordpolSleigh extends HTMLElement {
       }
       this._renderEveChecklist(new Date(), false);
     }));
+    if(focusEi!=null){ const nb=box.querySelector(`.eve-item[data-ei="${focusEi}"]`); nb&&nb.focus(); }
   }
   _tick(){
-    if(!this._route) return; const t=this._t, R=this._route; const now=new Date(); let min;
+    if(!this._c || !this._route) return; const t=this._t, R=this._route; const now=new Date(); let min;
     const real=(now-this._base(now))/60000;
     if(this._demo){ const el=(Date.now()-this._demoStart)/1000; min=this._demoMin(el); if(min>R[R.length-1].t+10){this._demo=false; this._eveForce=false; this._rooftopAlerted=false; min=undefined;} }
     else if(real>=Math.min(-this._homeOff*60,R[0].t-120) && real<=R[R.length-1].t+30) min=real;
@@ -3168,13 +3258,13 @@ class NordpolBoard extends HTMLElement {
   }
   /* If the dashboard config asks for a newer card (min_version) than the JS this browser has loaded, reload once so a
      long-running tablet picks up the new resource instead of running old code against new config. */
-  _checkVersion(){ const need=this._c.min_version; if(!need) return; const cmp=(a,b)=>{ const x=String(a).split(".").map(Number), y=String(b).split(".").map(Number);
+  _checkVersion(){ const need=this._c&&this._c.min_version; if(!need) return; const cmp=(a,b)=>{ const x=String(a).split(".").map(Number), y=String(b).split(".").map(Number);
       for(let i=0;i<3;i++){ const d=(x[i]||0)-(y[i]||0); if(d) return d; } return 0; };
     if(cmp(VER,need)>=0) return; const key="nordpol-reload-"+need; let n=0; try{ n=+sessionStorage.getItem(key)||0; }catch(e){}
     const r=this.shadowRoot; const bn=document.createElement("div"); bn.textContent=TRaw(this._c).stale+` (v${VER} → v${need})`;
     bn.style.cssText="position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:50;background:#b3121f;color:#fff;font:700 16px system-ui;padding:10px 18px;border-radius:12px;border:2px solid #ffd878;cursor:pointer";
     bn.addEventListener("click",()=>location.reload()); r.appendChild(bn);
-    if(n<2){ try{ sessionStorage.setItem(key,String(n+1)); }catch(e){} setTimeout(()=>location.reload(),4000); } }
+    if(n<2){ try{ sessionStorage.setItem(key,String(n+1)); }catch(e){} clearTimeout(this._reloadT); this._reloadT=setTimeout(()=>{ this._reloadT=null; if(this.isConnected) location.reload(); },4000); } }
   set preview(v){ this._preview=!!v; (this._kids||[]).forEach(k=>{ k.preview=this._preview; }); this._scheduleMischief(); }
   get preview(){ return !!this._preview; }
   getCardSize(){ return 12; }
@@ -3187,24 +3277,28 @@ class NordpolBoard extends HTMLElement {
     e.setConfig(Object.assign(base,cfg||{})); if(cls) cls.split(" ").forEach(x=>e.classList.add(x)); if(this._hass) e.hass=this._hass; if(this._preview) e.preview=true; this._kids.push(e); return e; }
   _build(){
     this.clearPrank(false);
+    clearTimeout(this._back); this._back=null;
+    clearTimeout(this._reloadT); this._reloadT=null;
     clearTimeout(this._mischiefT); this._mischiefT=null;
     clearTimeout(this._toastT); this._toastT=null;
     const r=this.shadowRoot||this.attachShadow({mode:"open"}); r.innerHTML=""; this._kids=[];
     css(r, `
-    :host{display:block}
+    :host{display:block;container-type:inline-size}
     .board{position:relative;overflow-x:hidden;box-sizing:border-box;padding:12px;display:grid;gap:12px;
-      grid-template-columns:minmax(0,1.6fr) minmax(330px,1fr);grid-template-rows:auto minmax(0,1fr);
+      grid-template-columns:minmax(0,1.6fr) minmax(min(330px,100%),1fr);grid-template-rows:auto minmax(0,1fr);
       grid-template-areas:"hero side" "cams side";
       height:calc(100dvh - var(--header-height,56px) - env(safe-area-inset-top,0px));min-height:560px}
     .hero{grid-area:hero;min-width:0}.cams{grid-area:cams;min-height:0;min-width:0;transition:transform .4s ease}
     .cams.elf-tilted{transform:rotate(-1.5deg)}
     .side{grid-area:side;min-height:0;min-width:0;display:flex;flex-direction:column;gap:8px}
-    .tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:6px}
-    .tabs button{font:800 clamp(12px,1.35vw,17px) system-ui,sans-serif;min-height:50px;border-radius:14px;cursor:pointer;color:#fff8e7;
-      border:1.5px solid rgba(255,214,120,.5);background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.03));
+    .tabs-bar{display:flex;gap:6px;align-items:stretch}
+    .tabs{flex:1;min-width:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+    .tabs button,.home-btn{font:800 clamp(12px,1.35vw,17px) system-ui,sans-serif;min-height:50px;border-radius:14px;cursor:pointer;color:#fff8e7;
+      border:1.5px solid rgba(255,214,120,.5);background:#0d1836 linear-gradient(180deg,#1a2b52,#0d1836);
       box-shadow:0 4px 12px rgba(0,0,0,.35);-webkit-tap-highlight-color:transparent;padding:4px 4px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .home-btn{flex:0 1 auto;min-width:60px;max-width:30%;padding:4px 10px 6px}
     .tabs button.on{background:linear-gradient(180deg,#d6202f,#8d0f19);border-color:#ffd878;box-shadow:0 0 16px rgba(214,32,47,.6)}
-    .tabs button span{display:block;font-size:clamp(17px,1.9vw,22px);line-height:1}
+    .tabs button span,.home-btn span{display:block;font-size:clamp(17px,1.9vw,22px);line-height:1}
     .pane{flex:1;min-height:0;overflow:auto;border-radius:22px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
     .pane::-webkit-scrollbar{display:none}
     .pane > *{display:none}.pane > .show{display:block;height:100%}
@@ -3222,6 +3316,11 @@ class NordpolBoard extends HTMLElement {
     .elf-stk:hover{transform:scale(1.1)}
     .elf-toast{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:35;padding:8px 14px;border-radius:999px;
       background:rgba(14,110,58,.94);border:1.5px solid #ffd878;color:#fff8e7;font:800 13.5px system-ui,sans-serif;box-shadow:0 8px 22px rgba(0,0,0,.6);pointer-events:none}
+    @container (max-width: 860px){
+      .board{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;grid-template-areas:"hero" "cams" "side";height:auto;min-height:0}
+      .cams{height:min(calc(56cqi + 110px),720px)}
+      .pane{overflow:visible}
+    }
     @media (orientation: portrait), (max-width: 860px){
       .board{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;grid-template-areas:"hero" "cams" "side";height:auto;min-height:0}
       .cams{height:min(calc(56vw + 110px),720px)}
@@ -3235,18 +3334,20 @@ class NordpolBoard extends HTMLElement {
     this._heroEl=this._mk("nordpol-hero-card",this._c.hero,"compact"); hero.appendChild(this._heroEl);
     this._camsEl=this._mk("nordpol-cam-card",this._c.cams,"fill"); cams.appendChild(this._camsEl);
     const L=T(this._c); const tabs=[["sleigh","🛷",L.tab_sleigh,"nordpol-sleigh-card"],["nice","⭐",L.tab_nice,"nordpol-nice-card"],["elf","🧝",L.tab_elf,"nordpol-elf-card"]];
+    const tabsBar=document.createElement("div"); tabsBar.className="tabs-bar";
     const bar=document.createElement("div"); bar.className="tabs"; bar.setAttribute("role","tablist"); const pane=document.createElement("div"); pane.className="pane";
-    side.append(bar,pane);
+    tabsBar.appendChild(bar); side.append(tabsBar,pane);
     this._tabEls={}; this._btns={};
-    for(const [k,ic,lbl,tag] of tabs){ const btn=document.createElement("button"); btn.innerHTML=`<span aria-hidden="true">${ic}</span>${lbl}`; btn.setAttribute("role","tab");
+    for(const [k,ic,lbl,tag] of tabs){ const btn=document.createElement("button"); btn.type="button"; btn.id=`np-tab-${k}`; btn.innerHTML=`<span aria-hidden="true">${ic}</span>${lbl}`; btn.setAttribute("role","tab"); btn.setAttribute("aria-controls",`np-panel-${k}`);
       btn.addEventListener("click",()=>{ if(k==="elf" && Date.now()-(this._elfHeld||0)<600) return; this._show(k,true); }); bar.appendChild(btn); this._btns[k]=btn;
-      const el=this._mk(tag,this._c[k],"tab"); pane.appendChild(el); this._tabEls[k]=el; }
+      const el=this._mk(tag,this._c[k],"tab"); el.id=`np-panel-${k}`; el.setAttribute("role","tabpanel"); el.setAttribute("aria-labelledby",`np-tab-${k}`); pane.appendChild(el); this._tabEls[k]=el; }
     longPress(this._btns.elf, 900, ()=>{ this._elfHeld=Date.now(); this.triggerPrank(); });
     /* Optional extra button, e.g. home_button: {label: "Home", icon: "🏠", path: "/lovelace/0"} */
     const hb=this._c.home_button;
-    if(hb && hb.path){ const homeBtn=document.createElement("button"); homeBtn.innerHTML=`<span>${esc(hb.icon||"🏠")}</span>${esc(hb.label||"Home")}`;
-      homeBtn.addEventListener("click",()=>{ history.pushState(null,"",hb.path); window.dispatchEvent(new CustomEvent("location-changed",{detail:{replace:false}})); });
-      bar.appendChild(homeBtn); }
+    const safeHomePath=(hb && typeof hb.path==="string")?(()=>{ const p=hb.path.trim(); if(!/^\/(?!\/)/.test(p)) return null; try{ const u=new URL(p,location.origin); return u.origin===location.origin?(u.pathname+u.search+u.hash):null; }catch(e){ return null; } })():null;
+    if(safeHomePath){ const homeBtn=document.createElement("button"); homeBtn.type="button"; homeBtn.className="home-btn"; homeBtn.innerHTML=`<span aria-hidden="true">${esc(hb.icon||"🏠")}</span>${esc(hb.label||"Home")}`;
+      homeBtn.addEventListener("click",()=>{ history.pushState(null,"",safeHomePath); window.dispatchEvent(new CustomEvent("location-changed",{detail:{replace:false}})); });
+      tabsBar.appendChild(homeBtn); }
     const elfLayer=document.createElement("div"); elfLayer.className="elf-layer"; elfLayer.id="elf-layer"; b.appendChild(elfLayer);
     this._show(this._c.default_tab||"sleigh");
   }
@@ -3254,7 +3355,7 @@ class NordpolBoard extends HTMLElement {
   _scheduleMischief(initial){
     clearTimeout(this._mischiefT); this._mischiefT=null;
     const mode=this._mischiefMode();
-    if(!this.isConnected || mode==="off" || this._preview || inPicker(this) || reducedMotion()) return;
+    if(!this._c || !this.isConnected || mode==="off" || this._preview || inPicker(this) || reducedMotion()) return;
     const ranges={rare:[18*60000,30*60000,6*60000,12*60000], normal:[7*60000,14*60000,3*60000,6*60000], cheeky:[2.5*60000,5*60000,60000,120000]};
     const [lo,hi,ilo,ihi]=ranges[mode];
     const now=nowInTz(this._c.time_zone||(this._hass&&this._hass.config&&this._hass.config.time_zone));
@@ -3367,11 +3468,11 @@ class NordpolBoard extends HTMLElement {
       }
     }
   }
-  connectedCallback(){ this._scheduleMischief(true); }
+  connectedCallback(){ if(this._c) this._scheduleMischief(true); }
   _show(k,user){ this._activeTab=k; if(user) this._prevTab=null;
     for(const t in this._tabEls){ this._tabEls[t].classList.toggle("show",t===k); this._btns[t].classList.toggle("on",t===k); this._btns[t].setAttribute("aria-selected",t===k?"true":"false"); }
     clearTimeout(this._back); if(user && k!==(this._c.default_tab||"sleigh")) this._back=setTimeout(()=>this._show(this._c.default_tab||"sleigh"),(this._c.return_after_min||3)*60000); }
-  disconnectedCallback(){ clearTimeout(this._back); clearTimeout(this._mischiefT); clearTimeout(this._prankAutoT); clearTimeout(this._toastT); this.clearPrank(false); }
+  disconnectedCallback(){ clearTimeout(this._back); this._back=null; clearTimeout(this._reloadT); this._reloadT=null; clearTimeout(this._mischiefT); this._mischiefT=null; clearTimeout(this._prankAutoT); this._prankAutoT=null; clearTimeout(this._toastT); this._toastT=null; if(this._boardEl) this._boardEl.querySelectorAll(".elf-toast").forEach(x=>x.remove()); this.clearPrank(false); }
 }
 
 /* ---------- VISUAL CONFIG EDITOR (nordpol-board-card) ---------- */
@@ -3507,8 +3608,9 @@ class NordpolBoardEditor extends HTMLElement {
       r.getElementById("tip").textContent=ed.tip;
       return;
     }
+    const ae=r.activeElement, fid=ae&&ae.id, selStart=(ae&&typeof ae.selectionStart==="number")?ae.selectionStart:null, selEnd=(ae&&typeof ae.selectionEnd==="number")?ae.selectionEnd:null;
     this._form=null; this._schema=null; this._schemaKey=null;
-    const todos=this._hass?Object.keys(this._hass.states).filter(k=>k.startsWith("todo.")).sort():[];
+    const todos=(this._hass&&this._hass.states)?Object.keys(this._hass.states).filter(k=>k.startsWith("todo.")).sort():[];
     const niceStore=(c.nice&&c.nice.store)||""; const nicePin=(c.nice&&c.nice.pin!=null&&c.nice.pin!==false)?String(c.nice.pin):""; const camOv=(c.cams&&c.cams.overlay);
     const lockRaw=Number(c.nice&&c.nice.lock_after); const lockVal=Number.isFinite(lockRaw)&&lockRaw>0?String(Math.round(lockRaw)):"";
     const pctOn=!!(c.nice&&c.nice.show_percent); const letterStore=(c.cams&&c.cams.letter_store)||"";
@@ -3521,11 +3623,11 @@ class NordpolBoardEditor extends HTMLElement {
     const tgt=(c.hero&&c.hero.target)||c.target||"";
     const tgtPh=defaultTarget(c);   /* same default as the card: 12-25 00:00 for fr/es/nl/it/pt, custom date → 00:00 */
     r.innerHTML=`<style>
-      .ed{display:grid;gap:12px;font-family:var(--paper-font-body1_-_font-family,system-ui,sans-serif);color:var(--primary-text-color,#222)}
+      .ed{display:grid;gap:12px;color-scheme:light dark;font-family:var(--paper-font-body1_-_font-family,system-ui,sans-serif);color:var(--primary-text-color,CanvasText)}
       .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
       label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600}
-      input,select{box-sizing:border-box;width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--divider-color,#ccc);
-        background:var(--card-background-color,#fff);color:var(--primary-text-color,#222);font-size:14px}
+      input,select{box-sizing:border-box;width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--divider-color,color-mix(in srgb,currentColor 25%,transparent));
+        background:var(--card-background-color,Canvas);color:var(--primary-text-color,CanvasText);font-size:14px}
       .chk{flex-direction:row;align-items:center;gap:8px;font-weight:600;cursor:pointer}
       .chk input{width:auto}
       .note{font-size:12px;opacity:.7;margin-top:-4px}
@@ -3634,6 +3736,7 @@ class NordpolBoardEditor extends HTMLElement {
     $("eve_checklist").addEventListener("change",e=>upd(n=>{ const v=e.target.value; if(v&&v!=="auto") n.sleigh=Object.assign({},n.sleigh,{eve_checklist:v}); else if(n.sleigh) delete n.sleigh.eve_checklist; }));
     $("show_ticker").addEventListener("change",e=>upd(n=>{ n.hero=Object.assign({},n.hero); if(e.target.checked) delete n.hero.show_ticker; else n.hero.show_ticker=false; }));
     $("atmosphere").addEventListener("change",e=>upd(n=>{ n.hero=Object.assign({},n.hero); if(e.target.checked) delete n.hero.atmosphere; else n.hero.atmosphere=false; }));
+    if(fid){ const nf=$(fid); if(nf && nf.focus){ nf.focus(); if(selStart!=null && typeof nf.setSelectionRange==="function") try{ nf.setSelectionRange(selStart,selEnd); }catch(e){} } }
   }
 }
 if(!customElements.get("nordpol-board-card-editor")) customElements.define("nordpol-board-card-editor", NordpolBoardEditor);

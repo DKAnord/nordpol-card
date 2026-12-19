@@ -1323,6 +1323,186 @@ test("hardening", "NordpolSleigh preserves .rooftop-alert and #info-body DOM ide
   eq(window.__iv.size, 0, "NordpolCams disconnectedCallback clears all intervals");
   __setNow(RealDate.now());
 });
+
+test("hardening", "pre-setConfig, partial hass, storage_blocked, URL validation, lifecycle detach, a11y, focus & narrow layout guards", async ({ eq, ok }) => {
+  const ha = mkHA({ lists: { "todo.nordpol_nice_list": [kid("k1", "Freja", 80)] } });
+  const tags = ["nordpol-board-card", "nordpol-hero-card", "nordpol-cam-card", "nordpol-nice-card", "nordpol-elf-card", "nordpol-sleigh-card"];
+
+  // 1. Pre-setConfig attach + partial hass={} throw zero exceptions on all 6 cards + editor
+  for (const tag of tags) {
+    const el = document.createElement(tag);
+    root.appendChild(el);
+    el.hass = {};
+    el.remove();
+    ok(true, `${tag} survives attach & hass={} before setConfig`);
+  }
+  const ed = document.createElement("nordpol-board-card-editor");
+  ed.hass = {};
+  ed.setConfig({});
+  root.appendChild(ed);
+  ok(!!ed.shadowRoot.getElementById("lang"), "NordpolBoardEditor renders on partial hass={}");
+  // Editor preserves focus across _render() echo
+  const langEl = ed.shadowRoot.getElementById("lang");
+  langEl.focus();
+  ed.setConfig({ language: "da" });
+  eq(ed.shadowRoot.activeElement && ed.shadowRoot.activeElement.id, "lang", "NordpolBoardEditor preserves focus across setConfig echo");
+  ed.remove();
+
+  // 2. NordpolNice _av() rejects protocol-relative & opaque schemes, accepts safe root-relative / http(s)
+  const nice = mount("nordpol-nice-card", { store: "todo.nordpol_nice_list", log_entity: "input_text.log1" }, { ha });
+  await sleep(60);
+  ok(!nice._av("//evil.example/a.png").includes("<img"), "_av rejects protocol-relative // URL");
+  ok(!nice._av("https:foo").includes("<img"), "_av rejects scheme-relative https:foo");
+  ok(!nice._av("javascript:alert(1)").includes("<img"), "_av rejects javascript: URL");
+  ok(nice._av("/local/a.png").includes('<img src="/local/a.png"'), "_av allows root-relative / path");
+  ok(nice._av("https://example.com/a.png").includes('<img src="https://example.com/a.png"'), "_av allows https:// URL");
+
+  // 3. NordpolNice partial hass={} does not crash
+  const nicePartial = document.createElement("nordpol-nice-card");
+  nicePartial.setConfig({ store: "todo.nordpol_nice_list", log_entity: "input_text.log1" });
+  root.appendChild(nicePartial);
+  nicePartial.hass = {};
+  ok(true, "NordpolNice survives hass={} without states");
+  nicePartial.remove();
+
+  // 4. NordpolNice Parent Mode locks on detach & #dlg closes on Escape/detach + restores focus
+  nice._unlockParent();
+  eq(nice._parent, true, "Parent Mode unlocked");
+  const rstBtn = nice.shadowRoot.getElementById("rst");
+  rstBtn.focus();
+  rstBtn.click();
+  const dlg = nice.shadowRoot.getElementById("dlg");
+  eq(dlg.getAttribute("role"), "dialog", "#dlg has role=dialog");
+  eq(dlg.getAttribute("aria-modal"), "true", "#dlg has aria-modal=true");
+  ok(dlg.classList.contains("on"), "#dlg opens");
+  window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }));
+  ok(!dlg.classList.contains("on"), "#dlg closes on Escape");
+  eq(nice.shadowRoot.activeElement && nice.shadowRoot.activeElement.id, "rst", "#dlg Escape restores focus to opener");
+  rstBtn.click();
+  ok(dlg.classList.contains("on"), "#dlg reopens");
+  nice.parentNode.remove();
+  eq(nice._parent, false, "Parent Mode locks on disconnect");
+  ok(!dlg.classList.contains("on"), "#dlg closes on disconnect");
+
+  // 5. NordpolNice _fallback does not call callService after detach; _svc().then guards detach
+  let svcCalls = 0, rejWs;
+  const mockHa = {
+    states: { "todo.nordpol_nice_list": { entity_id: "todo.nordpol_nice_list", state: "0", attributes: {} } },
+    connection: { subscribeMessage: () => new Promise(() => {}) },
+    callWS: () => new Promise((_, r) => { rejWs = r; }),
+    callService: () => { svcCalls++; return Promise.resolve({}); }
+  };
+  const nRace = document.createElement("nordpol-nice-card");
+  nRace.setConfig({ store: "todo.nordpol_nice_list" });
+  root.appendChild(nRace);
+  nRace.hass = mockHa;
+  const gen = nRace._gen = (nRace._gen || 0) + 1;
+  const fbP = nRace._fallback(gen);
+  nRace.remove();
+  rejWs(new Error("ws failed"));
+  await fbP;
+  eq(svcCalls, 0, "NordpolNice._fallback skips callService after detach");
+
+  // 6. NordpolNice _logMem cleared on log_entity change
+  nice._logMem = { lines: ["stale"], t: Date.now() };
+  nice.setConfig({ store: "todo.nordpol_nice_list", log_entity: "input_text.log2" });
+  eq(nice._logMem, null, "NordpolNice clears _logMem when log_entity changes");
+
+  // 7. NordpolElf survives blocked localStorage SecurityError + localized aria-labels
+  const origGet = Storage.prototype.getItem, origSet = Storage.prototype.setItem;
+  try {
+    Storage.prototype.getItem = () => { throw new DOMException("Access denied", "SecurityError"); };
+    Storage.prototype.setItem = () => { throw new DOMException("Access denied", "SecurityError"); };
+    __setNow(Date.parse("2026-12-10T12:00:00+01:00"));
+    const elf = mount("nordpol-elf-card", { language: "da" }, { ha });
+    const prevBtn = elf.shadowRoot.getElementById("advPrev");
+    const nextBtn = elf.shadowRoot.getElementById("advNext");
+    eq(prevBtn.getAttribute("aria-label"), "Forrige dag", "NordpolElf prev aria-label localized (da)");
+    eq(nextBtn.getAttribute("aria-label"), "Næste dag", "NordpolElf next aria-label localized (da)");
+    elf.shadowRoot.getElementById("task").click();
+    const prevLive = elf.shadowRoot.getElementById("advPrev");
+    prevLive.focus();
+    prevLive.click();
+    eq(elf.shadowRoot.activeElement && elf.shadowRoot.activeElement.id, "advPrev", "NordpolElf preserves focus on #advPrev click");
+    ok(true, "NordpolElf renders and toggles cleanly with blocked localStorage");
+  } finally {
+    Storage.prototype.getItem = origGet;
+    Storage.prototype.setItem = origSet;
+  }
+
+  // 8. NordpolBoard home_button validation, tablist/tabpanel ARIA, opaque tabs bg, toast & reload timer cleanup
+  for (const badPath of ["https://evil.example/x", "//evil.example/x", "javascript:alert(1)"]) {
+    const bb = mount("nordpol-board-card", { hero: { snow: false }, cams: { remote: false }, home_button: { label: "Bad", path: badPath } }, { ha });
+    eq(bb.shadowRoot.querySelector(".home-btn"), null, `home_button rejects unsafe path ${badPath}`);
+    bb.parentNode.remove();
+  }
+  const board = mount("nordpol-board-card", { hero: { snow: false }, cams: { remote: false }, home_button: { label: "Home", path: "/lovelace/0" } }, { ha });
+  const tablist = board.shadowRoot.querySelector(".tabs");
+  eq(tablist.children.length, 3, "role=tablist contains only the 3 tabs (homeBtn outside)");
+  ok(!!board.shadowRoot.querySelector(".home-btn"), "valid relative home_button renders outside tablist");
+  for (const tb of tablist.querySelectorAll("[role=tab]")) {
+    const cid = tb.getAttribute("aria-controls");
+    const pnl = cid && board.shadowRoot.getElementById(cid);
+    ok(!!pnl && pnl.getAttribute("role") === "tabpanel" && pnl.getAttribute("aria-labelledby") === tb.id, `tab ${tb.id} wired to tabpanel ${cid}`);
+  }
+  const tabBg = getComputedStyle(tablist.querySelector("button:not(.on)")).backgroundColor;
+  eq(tabBg, "rgb(13, 24, 54)", "unselected tab button has opaque dark backgroundColor fallback");
+  board.triggerPrank("stickers");
+  board.clearPrank(true);
+  eq(board.shadowRoot.querySelectorAll(".elf-toast").length, 1, "toast visible before detach");
+  board.parentNode.remove();
+  eq(board.shadowRoot.querySelectorAll(".elf-toast").length, 0, "stranded .elf-toast removed on disconnect");
+
+  // 9. NordpolCams AbortController probe, cycle .cdot non-nested, periods:[] fallback & #ltrModal Tab trap
+  const origFetch = window.fetch;
+  let sawSignal = false, aborted = false;
+  try {
+    window.fetch = (url, init) => {
+      if (init && init.signal) { sawSignal = true; init.signal.addEventListener("abort", () => { aborted = true; }); }
+      return new Promise(() => {});
+    };
+    const camP = mount("nordpol-cam-card", { prefer_files: true, file_dir: "/local/hang", remote: false, periods: [] }, { ha });
+    await sleep(30);
+    eq(camP._periods().length, 3, "periods:[] falls back to CAM_PERIODS");
+    ok(sawSignal, "NordpolCams._probe passes AbortController signal");
+    camP.parentNode.remove();
+    ok(aborted, "NordpolCams._probe aborts pending HEAD fetch on disconnect");
+  } finally {
+    window.fetch = origFetch;
+  }
+  const camCyc = mount("nordpol-cam-card", { view: "cycle", remote: false }, { ha });
+  const cycStage = camCyc.shadowRoot.querySelector(".cycstage");
+  eq(cycStage.querySelectorAll(".cdot").length, 0, "cycle .cdot buttons are NOT nested inside .cycstage[role=button]");
+  eq(camCyc.shadowRoot.querySelectorAll(".cycdots .cdot").length, 4, "cycle .cdot buttons still rendered as sibling group");
+  camCyc.shadowRoot.getElementById("ltrbtn").click();
+  const lModal = document.querySelector("body > div[role=dialog]");
+  ok(!!lModal, "letter modal opens");
+  const lBtns = lModal.querySelectorAll("button,input,textarea");
+  const lLast = lBtns[lBtns.length - 1];
+  const lTab = new KeyboardEvent("keydown", { key: "Tab", bubbles: true, cancelable: true, composed: true });
+  lLast.dispatchEvent(lTab);
+  eq(lTab.defaultPrevented, true, "letter modal traps Tab on last focusable");
+  camCyc.parentNode.remove();
+
+  // 10. NordpolHero #htitle/#sl keyboard-accessible & NordpolSleigh hm("abc") + viewBox + immediate #info
+  const hero = mount("nordpol-hero-card", { snow: false }, { ha });
+  const htitle = hero.shadowRoot.getElementById("htitle");
+  const hsl = hero.shadowRoot.getElementById("sl");
+  eq(htitle.getAttribute("role"), "button", "NordpolHero #htitle has role=button");
+  eq(htitle.getAttribute("tabindex"), "0", "NordpolHero #htitle is focusable");
+  eq(hsl.getAttribute("role"), "button", "NordpolHero #sl has role=button");
+  eq(hsl.getAttribute("tabindex"), "0", "NordpolHero #sl is focusable");
+
+  const sl = mount("nordpol-sleigh-card", { eta: "abc", eve_checklist: "on", home: { name: "Copenhagen", lat: 55.68, lon: 12.57 } }, { ha });
+  ok(sl.shadowRoot.getElementById("info-body").textContent.length > 0, "NordpolSleigh populates #info-body immediately in _build");
+  ok(!/NaN/.test(sl.shadowRoot.textContent), "NordpolSleigh eta:'abc' does not render NaN");
+  eq(sl.shadowRoot.getElementById("svg").getAttribute("viewBox"), "-10 -10 380 200", "NordpolSleigh SVG viewBox padded against edge clipping");
+  const eve0 = sl.shadowRoot.querySelector(".eve-item[data-ei='0']");
+  eve0.focus();
+  eve0.click();
+  eq(sl.shadowRoot.activeElement && sl.shadowRoot.activeElement.dataset.ei, "0", "NordpolSleigh preserves focus on .eve-item toggle");
+  __setNow(RealDate.now());
+});
 </script>
 </body>
 </html>

@@ -2,6 +2,11 @@
 
 All notable changes to Nordpol Card are documented here. Dates are in Europe/Copenhagen.
 
+## [Unreleased]
+
+- **Contrast, URL Safety & Lifecycle Hardening:** Opaque dark unselected tab styling on `NordpolBoard` (fixing light-theme contrast), tighter `_av()` regex blocking protocol-relative `//` URLs, same-origin relative path check for `home_button.path` `pushState`, `AbortController` + post-await guards on `NordpolCams._probe` / `_doUpdate` / `_glitch()`, Parent Mode + `_fallback` / `_writeLog` detach cleanup on `NordpolNice`, tracked 4s `location.reload` timer and stranded `.elf-toast` cleanup on `NordpolBoard`, pre-`setConfig` and partial `hass={}` guards across all 6 card classes, and `try/catch` around `localStorage`.
+- **Responsive Layout, Accessibility & Editor Polish:** Container-query narrow-column collapse (`NordpolBoard`, `NordpolHero`, `NordpolCams .lost`), `color-scheme` editor fallbacks, proper `tablist`/`tabpanel` wiring, keyboard-accessible `#htitle`/`#sl`, `trapTab()` + `Escape` + focus return on modals (`#ltrModal`, `#pindlg`, `#dlg`), focus retention on re-renders, `≥32px` mobile tap targets, padded `NordpolSleigh` SVG `viewBox`, localized `pin_back`/`elf_prev`/`elf_next` across all 14 languages, and +55 regression checks in `tests/behavior.html`.
+
 ## 2.9.1 – 2026-12-19
 
 - **Modal & Listener Cleanup (PR #3):** Added `_closeFull()` and `_closeLetterModal()` cleanup hooks on `NordpolCams` (`_build()`, `disconnectedCallback()`, and reopen paths) to eliminate document-level modal, interval, and capture-phase `keydown` leaks, guarding focus restoration with `isConnected`.
