@@ -84,6 +84,7 @@ window.__runTests = async () => {
       prank_countdown: "Santa's & Elf's countdown",
       prank_caught: "Caught {elf}'s & Santa's helper ({n})",
       ticker_final: ["Santa's & Elf's bags", "Santa's & Elf's route", "Santa's & Elf's weather over {home}"],
+      ticker_fly: ["Santa's & Elf's sleigh airborne", "Santa's & Elf's radar live", "Rudolph's & Dasher's nose"],
       eve_title: "Santa's & Elf's Eve List",
       eve_items: ["Santa's & Elf's cookies", "Rudolph's & Dasher's carrots", "Santa's & Elf's stockings", "Santa's & Elf's wish"]
     };
@@ -216,6 +217,12 @@ window.__runTests = async () => {
     dec22Hero._tick();
     const tickTxt = dec22Hero.shadowRoot.getElementById("tick").textContent;
     assert("suiteA", "hero ticker_final unescaped", tickTxt === "Santa's & Elf's weather over O'Connor & Co" && !hasEntity(tickTxt), tickTxt);
+    let dec24Fly = Date.parse("2026-12-24T13:46:00Z");
+    while (Math.floor(dec24Fly / 12000) % 3 !== 0) dec24Fly += 12000;
+    window.Date = class extends RealD { constructor(...a){ super(...(a.length?a:[dec24Fly])); } static now(){ return dec24Fly; } };
+    dec22Hero._tick();
+    const flyTickTxt = dec22Hero.shadowRoot.getElementById("tick").textContent;
+    assert("suiteA", "hero ticker_fly unescaped", flyTickTxt === "Santa's & Elf's sleigh airborne" && !hasEntity(flyTickTxt), flyTickTxt);
     window.Date = RealD;
     const eveSl = document.createElement("nordpol-sleigh-card");
     eveSl.setConfig({ language: "en", eve_checklist: "on", strings: strA });
@@ -270,7 +277,7 @@ window.__runTests = async () => {
       prank_stickers: xss + "{elf}", prank_peek: xss + "{elf}{cam}", prank_shoo: xss,
       prank_caught: xss + "{elf}{n}", prank_tag: xss,
       ticker_early: [xss, xss, xss], ticker_mid: [xss, xss, xss], ticker_late: [xss, xss, xss],
-      ticker_final: [xss, xss, xss + "{home}"], ticker_eve: [xss, xss, xss], ticker_off: [xss, xss],
+      ticker_final: [xss, xss, xss + "{home}"], ticker_eve: [xss, xss, xss], ticker_fly: [xss, xss, xss], ticker_off: [xss, xss],
       sl_tel_dist: xss, sl_tel_alt: xss, sl_tel_lead: xss, sl_tel_nose: xss,
       sl_recent: xss + "{stops}", sl_rooftop_near: xss + "{home}{m}", sl_rooftop_over: xss + "{home}",
       eve_title: xss, eve_prog: xss + "{done}{total}", eve_ready: xss, eve_items: [xss, xss, xss, xss], flurry_tip: xss,

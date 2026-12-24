@@ -1102,6 +1102,54 @@ test("mischief", "all 6 pranks, HA trigger, date-aware ticker, snow flurry, and 
   ok(finalTick.includes("Aarhus"), `Dec 22 ticker interpolates {home} (got: ${finalTick})`);
   eq(hero.shadowRoot.querySelector("ha-card").getAttribute("data-dec"), "festive", "Dec 22 sets data-dec=festive");
 
+  // Issue #4: Hero ticker syncs with Sleigh Tracker flight phase (pre -> fly -> off, incl. custom sleigh.eta)
+  const syncHa = mkHA({ config: { time_zone: "Europe/Copenhagen", location_name: "Copenhagen", latitude: 55.68, longitude: 12.57 } });
+  const syncBoard = mount("nordpol-board-card", {
+    language: "en",
+    time_zone: "Europe/Copenhagen",
+    hero: { snow: false },
+    cams: { remote: false },
+    sleigh: { eta: "19:00" }
+  }, { ha: syncHa });
+  const syncHero = syncBoard.shadowRoot.querySelector("nordpol-hero-card");
+  const syncSleigh = syncBoard.shadowRoot.querySelector("nordpol-sleigh-card");
+  const heroTick = () => syncHero.shadowRoot.getElementById("tick").textContent;
+  const sleighInfo = () => syncSleigh.shadowRoot.getElementById("info-body").textContent;
+
+  __setNow(Date.parse("2026-12-24T05:30:00+01:00"));
+  syncHero._tick(); syncSleigh._tick();
+  ok(/being loaded/i.test(sleighInfo()), "custom eta=19:00 at 05:30 is pre-flight");
+  ok(/checklist|tuned|imminent/i.test(heroTick()), `hero shows pre-flight ticker at 05:30 (got: ${heroTick()})`);
+
+  __setNow(Date.parse("2026-12-24T08:00:00+01:00"));
+  syncHero._tick(); syncSleigh._tick();
+  ok(!/being loaded/i.test(sleighInfo()) && /Flying|landing/i.test(sleighInfo()), "custom eta=19:00 at 08:00 is already airborne");
+  ok(/airborne|tracking|lighting/i.test(heroTick()), `hero forwards sleigh.eta and shows ticker_fly at 08:00 (got: ${heroTick()})`);
+
+  __setNow(Date.parse("2026-12-24T13:46:00+01:00"));
+  syncHero._tick(); syncSleigh._tick();
+  ok(/Flying|landing/i.test(sleighInfo()), "custom eta=19:00 at 13:46 is in flight");
+  ok(/airborne|tracking|lighting/i.test(heroTick()), `hero shows ticker_fly at 13:46 (got: ${heroTick()})`);
+
+  const soloHero = mount("nordpol-hero-card", { language: "en", snow: false, time_zone: "Europe/Copenhagen" }, { ha: syncHa });
+  const soloTick = () => soloHero.shadowRoot.getElementById("tick").textContent;
+  __setNow(Date.parse("2026-12-24T09:00:00+01:00")); soloHero._tick();
+  ok(/checklist|tuned|imminent/i.test(soloTick()), `standalone hero Dec 24 09:00 shows ticker_eve (got: ${soloTick()})`);
+  __setNow(Date.parse("2026-12-24T13:46:00+01:00")); soloHero._tick();
+  ok(/airborne|tracking|lighting/i.test(soloTick()), `standalone hero Dec 24 13:46 shows ticker_fly (got: ${soloTick()})`);
+  __setNow(Date.parse("2026-12-25T02:00:00+01:00")); soloHero._tick();
+  ok(/airborne|tracking|lighting/i.test(soloTick()), `standalone hero Dec 25 02:00 still flying shows ticker_fly (got: ${soloTick()})`);
+  __setNow(Date.parse("2026-12-25T14:00:00+01:00")); soloHero._tick();
+  ok(/next year|cocoa/i.test(soloTick()), `standalone hero Dec 25 14:00 landed shows ticker_off (got: ${soloTick()})`);
+
+  const frHa = mkHA({ config: { time_zone: "Europe/Paris", location_name: "Paris", latitude: 48.86, longitude: 2.35 } });
+  const frHero = mount("nordpol-hero-card", { language: "fr", snow: false, time_zone: "Europe/Paris" }, { ha: frHa });
+  const frTick = () => frHero.shadowRoot.getElementById("tick").textContent;
+  __setNow(Date.parse("2026-12-24T14:00:00+01:00")); frHero._tick();
+  ok(/décollé|radar|éclaire/i.test(frTick()), `fr hero Dec 24 14:00 flying shows ticker_fly (got: ${frTick()})`);
+  __setNow(Date.parse("2026-12-25T15:00:00+01:00")); frHero._tick();
+  ok(/prochain|chocolat/i.test(frTick()), `fr hero Dec 25 15:00 landed shows ticker_off (got: ${frTick()})`);
+
   // Christmas Eve checklist visibility & persistence
   const sleigh = mount("nordpol-sleigh-card", { language: "en", home: { name: "Aarhus", lat: 56.15, lon: 10.21 } }, { ha });
   __setNow(Date.parse("2026-12-11T12:00:00+01:00")); sleigh._tick();

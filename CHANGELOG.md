@@ -2,6 +2,10 @@
 
 All notable changes to Nordpol Card are documented here. Dates are in Europe/Copenhagen.
 
+## [Unreleased]
+
+- **Hero Ticker / Sleigh Flight Sync (#4):** Synced `NordpolHero`'s status ticker with the Sleigh Tracker's real-time flight phase (sharing `sleighRoute` and forwarding `sleigh` flight config from `NordpolBoard`) and added localized in-flight `ticker_fly` messages across all 14 languages so pre-flight/departure-imminent messages switch to live in-flight status once Santa departs and post-flight status once landed.
+
 ## 2.9.2 – 2026-12-20
 
 - **Contrast, URL Safety & Lifecycle Hardening:** Opaque dark unselected tab styling on `NordpolBoard` (fixing light-theme contrast), tighter `_av()` regex blocking protocol-relative `//` URLs, same-origin relative path check for `home_button.path` `pushState`, `AbortController` + post-await guards on `NordpolCams._probe` / `_doUpdate` / `_glitch()`, Parent Mode + `_fallback` / `_writeLog` detach cleanup on `NordpolNice`, tracked 4s `location.reload` timer and stranded `.elf-toast` cleanup on `NordpolBoard`, pre-`setConfig` and partial `hass={}` guards across all 6 card classes, and `try/catch` around `localStorage`.
