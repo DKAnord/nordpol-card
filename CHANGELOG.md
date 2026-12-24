@@ -2,9 +2,10 @@
 
 All notable changes to Nordpol Card are documented here. Dates are in Europe/Copenhagen.
 
-## [Unreleased]
+## 2.9.3 – 2026-12-24
 
 - **Hero Ticker / Sleigh Flight Sync (#4):** Synced `NordpolHero`'s status ticker with the Sleigh Tracker's real-time flight phase (sharing `sleighRoute` and forwarding `sleigh` flight config from `NordpolBoard`) and added localized in-flight `ticker_fly` messages across all 14 languages so pre-flight/departure-imminent messages switch to live in-flight status once Santa departs and post-flight status once landed.
+- **SW Cache:** Bumped `web/sw.js` shell cache to `nordpol-shell-v16`.
 
 ## 2.9.2 – 2026-12-20
 
