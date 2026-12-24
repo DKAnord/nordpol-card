@@ -2,6 +2,12 @@
 
 All notable changes to Nordpol Card are documented here. Dates are in Europe/Copenhagen.
 
+## 2.10.0 – 2026-12-24
+
+- **Christmas Eve Flight-Phase Cams & Live Sleigh Cam (#5):** Added 5 new 35mm North Pole cinema loops (`cam1..4_flight.mp4` + `cam_sleigh_flight.mp4`) hosted on `gh-pages` / `nordpol.pages.dev` (31 total clips). While Santa is airborne (real Christmas Eve flight or `✈️ Test flight` demo), `NordpolCams` automatically switches all 4 rooms to quiet empty post-departure scenes (`periods.flight`), surfaces a 1-tap **`🛷 Sleigh Cam`** toggle in the 4-cam grid header (`#sleighbtn`), and leads the 1-view cycle rotation with Sleigh Cam (5 dots: `🛷`, `1..4`). Falls back gracefully to time-of-day clips when flight clips are absent (e.g. offline hosts) or opted out via `cams.flight_cams: false`.
+- **Test Flight Sync & Optional `target: "eta"`:** Synced `NordpolSleigh`'s `✈️ Test flight` demo phase across both `NordpolHero` (`ticker_fly`) and `NordpolCams` (`flight` + Sleigh Cam). Added optional `target: "eta"` (in `dist/nordpol-card.js`, `web/storage.js`, and all 14 `ED_H` tooltips) to lock the Hero countdown directly to `sleigh.eta` without changing default `12-24 18:00` / `12-25 00:00` behavior.
+- **14-Language Parity, CI & SW Cache:** Added `periods.flight`, `cam_sleigh_btn`, `cam_sleigh_label`, and `cam_sleigh_back` across all 14 languages; upgraded `.github/workflows/pages.yml` media integrity guard from 26 → 31 clips; bumped `web/sw.js` cache to `nordpol-shell-v17`.
+
 ## 2.9.3 – 2026-12-24
 
 - **Hero Ticker / Sleigh Flight Sync (#4):** Synced `NordpolHero`'s status ticker with the Sleigh Tracker's real-time flight phase (sharing `sleighRoute` and forwarding `sleigh` flight config from `NordpolBoard`) and added localized in-flight `ticker_fly` messages across all 14 languages so pre-flight/departure-imminent messages switch to live in-flight status once Santa departs and post-flight status once landed.

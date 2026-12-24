@@ -45,12 +45,12 @@ Create a dedicated **Local To-do** list named **`Nordpol nice list`** (`todo.nor
 2. Click **+ Add Card** → choose **Nordpol: tablet board**.
 3. Pick your **Language**, **Sleigh ETA**, and **Nice list** to-do entity in the visual editor and click **Save**.
 
-All North Pole cam videos (`12` 4-grid cams + `12` 25s 1-view cycle clips + `mailroom_letter.mp4` + optional `cam_elf_peek.mp4` prank cameo) and your Home Assistant location & time zone work automatically out of the box.
+All North Pole cam videos (`12` 4-grid cams + `12` 25s 1-view cycle clips + `4` Christmas Eve empty-room flight cams + `cam_sleigh_flight.mp4` live Sleigh Cam + `mailroom_letter.mp4` + `cam_elf_peek.mp4` prank cameo) and your Home Assistant location & time zone work automatically out of the box.
 
 > [!TIP]
 > **Quick & parent controls:**
 > * **Nice list:** Press and hold the **Nice list** title (or the bottom **Parent Mode** pill) for **1 second** to unlock **Parent Mode** (add/edit children, award ⭐/+5/−5 points, or reset; on Web, also read Santa’s Mailroom wishes and print certificates). Set an optional **Parent PIN** (`nice.pin` in YAML, the card's visual editor, or Web Settings) to open a pane-scoped keypad after holding — keeping clever readers from deducting siblings' points!
-> * **North Pole cams:** Click **1-View / 4-View** (`#viewbtn`) to switch between the 4-cam grid and the 25s 1-view scene cycle, or click **✉️** (`#ltrbtn`) to send a wish/letter to Santa's Mailroom live spotlight (and optionally save letters to a To-do list via `cams.letter_store`).
+> * **North Pole cams:** Click **1-View / 4-View** (`#viewbtn`) to switch between the 4-cam grid and the 25s 1-view scene cycle, click **✉️** (`#ltrbtn`) to send a wish/letter to Santa's Mailroom live spotlight (and optionally save letters to a To-do list via `cams.letter_store`), and while Santa is airborne (Christmas Eve or **✈️ Test flight**) all 4 rooms switch to empty post-departure scenes with a 1-tap **🛷 Sleigh Cam** toggle (disable via `cams.flight_cams: false`).
 > * **Sleigh tracker:** Click **✈️ Test flight** (or press and hold the **Sleigh tracker** title for **1 second**) to launch a **test flight** any day of the year.
 > * **Elf of the day:** In December, browse previous Advent elves and completed tasks with **◀ / ▶** (future days stay locked).
 
@@ -106,7 +106,7 @@ sleigh: { eta: "23:59" }
   ```
   See [docs/VIDEOS.md](docs/VIDEOS.md) for customising periods or generating your own clips.
 * **Automations:** Add [`helpers/nordpol_package.yaml`](helpers/nordpol_package.yaml) (Home Assistant 2024.8 or newer) if you want to award nice points from HA scripts or automations: `script.nordpol_give_points` (`child`, `points`, optional `reason`) and `script.nordpol_reset_nice_list` (optional `start`). They write the elf log to the same place the card reads it: the completed `📜 log` item in the nice list. If your card uses `log_entity: input_text.nordpol_elf_log`, pass `log_entity: input_text.nordpol_elf_log` to the scripts as well.
-* **Sleigh home:** Defaults to your Home Assistant location and time zone. Override with `sleigh.home`.
+* **Sleigh home & countdown sync:** Defaults to your Home Assistant location and time zone (override with `sleigh.home`). Set `target: "eta"` (or `hero.target: "eta"`) to lock the countdown timer directly to `sleigh.eta`.
 * **Advanced YAML keys preserved:** Keys like `cams.cams`, `strings`, `sleigh.home`, `extra_stops`, and custom `elves` are preserved untouched when using the visual editor.
 
 </details>

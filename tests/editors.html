@@ -347,7 +347,7 @@
         eq(Object.keys(I18N[lg]).sort().join(), enKeys.slice().sort().join(), `I18N.${lg} key set matches en`);
         eq(Object.keys(ED_T[lg]).sort().join(), Object.keys(ED_T.en).sort().join(), `ED_T.${lg} key set matches en`);
         eq(Object.keys(ED_H[lg]).sort().join(), Object.keys(ED_H.en).sort().join(), `ED_H.${lg} key set matches en`);
-        eq(Object.keys(I18N[lg].periods).sort().join(), Object.keys(I18N.en.periods).sort().join(), `I18N.${lg}.periods has all 6 keys`);
+        eq(Object.keys(I18N[lg].periods).sort().join(), Object.keys(I18N.en.periods).sort().join(), `I18N.${lg}.periods has all 7 keys`);
         eq(I18N[lg].lv.length, 5, `${lg} lv length 5`);
         eq(I18N[lg].sl_rows.length, 5, `${lg} sl_rows length 5`);
         eq(I18N[lg].sl_after_rows.length, 3, `${lg} sl_after_rows length 3`);
@@ -423,6 +423,7 @@
       eq(ED_H.pl.target.includes("12-24 18:00"), true, "ed_h.pl.target states 12-24 18:00");
       eq(ED_H.cs.target.includes("12-24 18:00"), true, "ed_h.cs.target states 12-24 18:00");
       eq(ED_H.hu.target.includes("12-24 18:00"), true, "ed_h.hu.target states 12-24 18:00");
+      for (const lg of ALL) eq(ED_H[lg].target.includes("'eta'"), true, `ed_h.${lg}.target mentions 'eta'`);
       eq(I18N.hu.locale, "hu-HU", "I18N.hu.locale is hu-HU");
       eq(I18N.hu.elf_date.replace("{d}", "24"), new Date(2026, 11, 24).toLocaleDateString("hu-HU", { month: "long", day: "numeric" }), "hu elf_date matches the hu-HU long date format");
       const langOptsM = src.match(/const LANG_OPTS = (\[[^\n]*\]);/);

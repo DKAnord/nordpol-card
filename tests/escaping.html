@@ -51,7 +51,10 @@ window.__runTests = async () => {
       cam_foot: "Santa's kids & elves \"only\"",
       cam_letter_item: "Santa's letter from {name} ({time})",
       cam_letter_item_anon: "Santa's anonymous letter ({time})",
-      periods: { morning: "Santa's morning & dawn", day: "Santa's day & sun", evening: "Santa's eve & moon" },
+      periods: { morning: "Santa's morning & dawn", day: "Santa's day & sun", evening: "Santa's eve & moon", flight: "Santa's sleigh & flight" },
+      cam_sleigh_btn: "Santa's Sleigh Cam",
+      cam_sleigh_label: "Santa's LIVE Sleigh & Feed",
+      cam_sleigh_back: "Santa's 4 cams",
       nice_title: "Santa's Nice & Good List",
       nice_sub: "Santa's \"notebook\"",
       parent: "Santa's parent mode ({t})",
@@ -120,7 +123,14 @@ window.__runTests = async () => {
     assert("suiteA", "cam title", camHdText === strA.cam_title, camHdText);
     assert("suiteA", "cam lost_label", camSr.querySelector(".lostT .lab").textContent === strA.cam_lost_label, camSr.querySelector(".lostT .lab").textContent);
     assert("suiteA", "cam foot", camSr.querySelector(".foot").textContent === strA.cam_foot, camSr.querySelector(".foot").textContent);
-    assert("suiteA", "cam period label", camSr.querySelector(".per").textContent === strA.periods.evening, camSr.querySelector(".per").textContent);
+    const camPerTxt = camSr.querySelector(".per").textContent;
+    assert("suiteA", "cam period label", [strA.periods.morning, strA.periods.day, strA.periods.evening, strA.periods.flight].includes(camPerTxt) && !hasEntity(camPerTxt), camPerTxt);
+    const camElA = board.shadowRoot.querySelector("nordpol-cam-card");
+    camElA.setDemoPhase("fly");
+    await sleep(40);
+    assert("suiteA", "cam flight period label", camSr.querySelector(".per").textContent === strA.periods.flight && !hasEntity(camSr.querySelector(".per").textContent), camSr.querySelector(".per").textContent);
+    assert("suiteA", "cam sleigh btn unescaped", camSr.getElementById("sleighbtn").textContent.includes(strA.cam_sleigh_btn) && !hasEntity(camSr.getElementById("sleighbtn").textContent), camSr.getElementById("sleighbtn").textContent);
+    camElA.setDemoPhase(null);
 
     // 4. Elf
     const elfSr = board.shadowRoot.querySelector("nordpol-elf-card").shadowRoot;
@@ -255,7 +265,8 @@ window.__runTests = async () => {
       party: xss, party_sub: xss, cam_title: xss, cam_live: xss, cam_tap: xss, cam_lost: xss,
       cam_restore: xss, cam_lost_label: xss, cam_foot: xss, cam_close: xss,
       cam_letter_item: xss + "{name}{time}", cam_letter_item_anon: xss + "{time}",
-      periods: { morning: xss, day: xss, evening: xss },
+      periods: { morning: xss, day: xss, evening: xss, flight: xss },
+      cam_sleigh_btn: xss, cam_sleigh_label: xss, cam_sleigh_back: xss,
       nice_title: xss, nice_sub: xss, parent: xss + "{t}", why: xss, log_title: xss, no_log: xss, hold: xss,
       hold_pin: xss, pin_title: xss, pin_wrong: xss, pin_ph: xss, pin_unlock: xss,
       lv: [xss, xss, xss, xss, xss], reset: xss, reset_q: xss, reset_txt: xss, yes_reset: xss,
