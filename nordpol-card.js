@@ -119,6 +119,7 @@ const I18N = {
   ticker_late:["🛷 Kanen bliver vokset og poleret til højglans", "🔴 Rudolfs næse kalibreret til 100% lysstyrke", "🎒 Nisserne dobbelttjekker de store gavesække"],
   ticker_final:["🛷 Alle gavesække læsses på kanen nu", "🗺️ Sidste rutetjek på nisse-radaren", "🌦️ Tjekker tagvejr over {home}!"],
   ticker_eve:["✅ Sidste tjekliste før afgang gennemgås", "🔔 Bjælderne på kanen er stemt og klar", "🛷 Afgang fra Nordpolen lige om lidt!"],
+  ticker_fly:["🛷 Kanen er i luften – juleudbringningen er i gang!", "📡 Nisse-radaren følger kanen live verden rundt", "🔴 Rudolfs næse lyser vejen op gennem natten"],
   ticker_off:["📐 Værkstedet tegner næste års legetøj", "☕ Nisserne slapper af med varm kakao"],
   eve_title:"🎄 Juleaftens-tjekliste",
   eve_ready:"✨ Alt klar til julemanden!",
@@ -212,6 +213,7 @@ const I18N = {
   ticker_late:["🛷 Släden vallas och poleras till spegelglans", "🔴 Rudolfs mule kalibrerad till 100% ljusstyrka", "🎒 Nissarna dubbelkollar de stora klappsäckarna"],
   ticker_final:["🛷 Alla julklappssäckar lastas på släden nu", "🗺️ Sista ruttkollen på tomteradarn", "🌦️ Kollar takvädret över {home}!"],
   ticker_eve:["✅ Sista checklistan före avfärd gås igenom", "🔔 Slädens bjällror är stämda och klara", "🛷 Avfärd från Nordpolen alldeles strax!"],
+  ticker_fly:["🛷 Släden är i luften – julklappsutdelningen är igång!", "📡 Tomteradarn följer släden live jorden runt", "🔴 Rudolfs mule lyser upp vägen genom natten"],
   ticker_off:["📐 Verkstaden ritar nästa års leksaker", "☕ Nissarna vilar ut med varm choklad"],
   eve_title:"🎄 Julaftons checklista",
   eve_ready:"✨ Allt klart för tomten!",
@@ -305,6 +307,7 @@ const I18N = {
   ticker_late:["🛷 Sleigh runners waxed and polished to a mirror shine", "🔴 Rudolph’s nose calibrated to 100% brightness", "🎒 Elves double-checking every giant gift sack"],
   ticker_final:["🛷 Loading final gift sacks onto the sleigh", "🗺️ Final route check on the North Pole radar", "🌦️ Checking rooftop weather over {home}!"],
   ticker_eve:["✅ Running the final pre-flight checklist", "🔔 Sleigh bells tuned and harness buckled", "🛷 Departure from the North Pole is imminent!"],
+  ticker_fly:["🛷 The sleigh is airborne — deliveries are underway!", "📡 North Pole radar is tracking the sleigh live", "🔴 Rudolph’s nose is lighting the way through the night"],
   ticker_off:["📐 Workshop sketching blueprints for next year’s toys", "☕ Elves resting by the fire with hot cocoa"],
   eve_title:"🎄 Christmas Eve Checklist",
   eve_ready:"✨ All set for Santa!",
@@ -398,6 +401,7 @@ const I18N = {
   ticker_late:["🛷 Les patins du traîneau sont cirés et lustrés", "🔴 Le nez de Rodolphe est calibré à 100 %", "🎒 Vérification finale des grands sacs de cadeaux"],
   ticker_final:["🛷 Chargement des derniers sacs sur le traîneau", "🗺️ Dernier contrôle d’itinéraire sur le radar", "🌦️ Vérification météo des toits sur {home} !"],
   ticker_eve:["✅ Vérification de la liste avant décollage", "🔔 Clochettes du traîneau accordées et prêtes", "🛷 Départ imminent du Pôle Nord !"],
+  ticker_fly:["🛷 Le traîneau a décollé — la tournée est en cours !", "📡 Le radar du Pôle Nord suit le traîneau en direct", "🔴 Le nez de Rodolphe éclaire la route dans la nuit"],
   ticker_off:["📐 L’atelier dessine les jouets de l’an prochain", "☕ Les lutins se reposent avec un chocolat chaud"],
   eve_title:"🎄 Liste du Réveillon",
   eve_ready:"✨ Tout est prêt pour le Père Noël !",
@@ -491,6 +495,7 @@ const I18N = {
   ticker_late:["🛷 Schlittenkufen frisch gewachst und poliert", "🔴 Rudolfs Nase auf 100 % Leuchtkraft kalibriert", "🎒 Letzte Kontrolle der großen Geschenksäcke"],
   ticker_final:["🛷 Alle Geschenksäcke werden jetzt verladen", "🗺️ Letzter Routencheck auf dem Wichtelradar", "🌦️ Dachwetter-Check über {home}!"],
   ticker_eve:["✅ Letzte Checkliste vor dem Abflug läuft", "🔔 Schlittenglöckchen gestimmt und bereit", "🛷 Abflug vom Nordpol steht kurz bevor!"],
+  ticker_fly:["🛷 Der Schlitten ist abgehoben – die Bescherung läuft!", "📡 Das Nordpol-Radar verfolgt den Schlitten live", "🔴 Rudolfs Nase leuchtet den Weg durch die Nacht"],
   ticker_off:["📐 Werkstatt entwirft neue Spielzeuge", "☕ Wichtel ruhen sich bei heißem Kakao aus"],
   eve_title:"🎄 Heiligabend-Checkliste",
   eve_ready:"✨ Alles bereit für den Weihnachtsmann!",
@@ -584,6 +589,7 @@ const I18N = {
   ticker_late:["🛷 Trineo encerado y pulido como un espejo", "🔴 Nariz de Rodolfo calibrada al 100 %", "🎒 Revisión final de los sacos de regalos"],
   ticker_final:["🛷 Cargando los últimos sacos en el trineo", "🗺️ Última revisión de ruta en el radar", "🌦️ ¡Comprobando el clima sobre {home}!"],
   ticker_eve:["✅ Repasando la lista final antes de despegar", "🔔 Cascabeles del trineo afinados y listos", "🛷 ¡Salida inminente desde el Polo Norte!"],
+  ticker_fly:["🛷 ¡El trineo ya despegó — el reparto está en marcha!", "📡 El radar del Polo Norte sigue el trineo en directo", "🔴 La nariz de Rodolfo ilumina el camino en la noche"],
   ticker_off:["📐 El taller diseña los juguetes del próximo año", "☕ Los elfos descansan con chocolate caliente"],
   eve_title:"🎄 Lista de Nochebuena",
   eve_ready:"✨ ¡Todo listo para Papá Noel!",
@@ -650,6 +656,7 @@ const I18N = {
   ticker_late:["🛷 Sleden vokses og poleres til speilglans", "🔴 Rudolfs nese kalibrert til 100 % lysstyrke", "🎒 Nissene dobbeltsjekker de store gavesekkene"],
   ticker_final:["🛷 Alle gavesekkene lastes på sleden nå", "🗺️ Siste rutesjekk på nisseradaren", "🌦️ Sjekker takværet over {home}!"],
   ticker_eve:["✅ Siste sjekkliste før avgang gjennomgås", "🔔 Sledebjellene er stemt og klare", "🛷 Avgang fra Nordpolen straks!"],
+  ticker_fly:["🛷 Sleden er i luften – gaveutdelingen er i gang!", "📡 Nisseradaren følger sleden direkte verden rundt", "🔴 Rudolfs nese lyser opp veien gjennom natten"],
   ticker_off:["📐 Verkstedet tegner neste års leker", "☕ Nissene slapper av med varm kakao"],
   eve_title:"🎄 Julaftens sjekkliste",
   eve_ready:"✨ Alt klart for julenissen!",
@@ -716,6 +723,7 @@ const I18N = {
   ticker_late:["🛷 Slee wordt gewaxt en opgepoetst tot spiegelglans", "🔴 Rudolfs neus gekalibreerd op 100% helderheid", "🎒 Elfen controleren alle grote cadeautaszakken"],
   ticker_final:["🛷 Alle cadeautaszakken worden nu opgeladen", "🗺️ Laatste routecheck op de Noordpool-radar", "🌦️ Dakweer checken boven {home}!"],
   ticker_eve:["✅ Laatste checklist voor vertrek wordt afgevinkt", "🔔 Sleebellen gestemd en tuigage vast", "🛷 Vertrek vanaf de Noordpool is aanstaande!"],
+  ticker_fly:["🛷 De arrenslee is opgestegen – de bezorging is bezig!", "📡 De Noordpool-radar volgt de slee live", "🔴 Rudolfs neus verlicht de weg door de nacht"],
   ticker_off:["📐 Werkplaats tekent plannen voor volgend jaar", "☕ Elfen rusten uit met warme chocolademelk"],
   eve_title:"🎄 Kerstavond-checklist",
   eve_ready:"✨ Helemaal klaar voor de Kerstman!",
@@ -782,6 +790,7 @@ const I18N = {
   ticker_late:["🛷 Reen jalakset vahattu ja kiillotettu", "🔴 Petteri Punakuonon nenä kalibroitu 100 %:iin", "🎒 Tontut tarkistavat suuret lahjasäkit"],
   ticker_final:["🛷 Viimeisiä lahjasäkkejä lastataan rekeen", "🗺️ Viimeinen reittitarkistus tonttututkassa", "🌦️ Tarkistetaan kattosää kohteessa {home}!"],
   ticker_eve:["✅ Lähtölistaa käydään läpi viimeistä kertaa", "🔔 Reen kulkuset viritetty ja valjaat kiinni", "🛷 Lähtö Korvatunturilta aivan pian!"],
+  ticker_fly:["🛷 Reki on noussut ilmaan – lahjakierros on käynnissä!", "📡 Korvatunturin tutka seuraa rekeä suorana", "🔴 Petteri Punakuonon nenä valaisee yötaivaan"],
   ticker_off:["📐 Paja piirtää ensi vuoden leluja", "☕ Tontut lepäävät kaakaon ääressä"],
   eve_title:"🎄 Jouluaaton muistilista",
   eve_ready:"✨ Kaikki valmiina Joulupukille!",
@@ -848,6 +857,7 @@ const I18N = {
   ticker_late:["🛷 Płozy sań nawoskowane na wysoki połysk", "🔴 Nos Rudolfa skalibrowany na 100% jasności", "🎒 Elfy sprawdzają wielkie worki z prezentami"],
   ticker_final:["🛷 Ostatnie worki z prezentami trafiają na sanie", "🗺️ Ostatni test trasy na radarze elfów", "🌦️ Sprawdzamy pogodę nad dachami w {home}!"],
   ticker_eve:["✅ Ostatnia lista kontrolna przed odlotem", "🔔 Dzwoneczki sań nastrojone i gotowe", "🛷 Odlot z Bieguna Północnego już za chwilę!"],
+  ticker_fly:["🛷 Sanie wystartowały — rozwożenie prezentów trwa!", "📡 Radar elfów śledzi sanie na żywo", "🔴 Nos Rudolfa oświetla drogę przez noc"],
   ticker_off:["📐 Warsztat projektuje zabawki na przyszły rok", "☕ Elfy odpoczywają przy gorącym kakao"],
   eve_title:"🎄 Lista przedwigilijna",
   eve_ready:"✨ Wszystko gotowe dla Mikołaja!",
@@ -914,6 +924,7 @@ const I18N = {
   ticker_late:["🛷 Pattini della slitta cerati e lucidati a specchio", "🔴 Naso di Rudolph calibrato al 100%", "🎒 Controllo finale dei grandi sacchi dei regali"],
   ticker_final:["🛷 Caricamento degli ultimi sacchi sulla slitta", "🗺️ Ultimo controllo rotta sul radar polare", "🌦️ Controllo meteo sui tetti di {home}!"],
   ticker_eve:["✅ Verifica finale della lista pre-volo", "🔔 Campanelli della slitta accordati e pronti", "🛷 Partenza dal Polo Nord imminente!"],
+  ticker_fly:["🛷 La slitta è decollata — la consegna è in corso!", "📡 Il radar polare segue la slitta in diretta", "🔴 Il naso di Rudolph illumina la rotta nella notte"],
   ticker_off:["📐 Il laboratorio progetta i giocattoli futuri", "☕ Gli elfi si riposano con cioccolata calda"],
   eve_title:"🎄 Lista della Vigilia",
   eve_ready:"✨ Tutto pronto per Babbo Natale!",
@@ -980,6 +991,7 @@ const I18N = {
   ticker_late:["🛷 Patins do trenó encerados e polidos", "🔴 Nariz do Rodolfo calibrado a 100%", "🎒 Elfos conferem os grandes sacos de prendas"],
   ticker_final:["🛷 A carregar os últimos sacos no trenó", "🗺️ Última verificação da rota no radar", "🌦️ A verificar o tempo nos telhados de {home}!"],
   ticker_eve:["✅ A rever a lista final antes da descolagem", "🔔 Guizos do trenó afinados e prontos", "🛷 Partida do Polo Norte quase a acontecer!"],
+  ticker_fly:["🛷 O trenó já descolou — a entrega está a decorrer!", "📡 O radar do Polo Norte acompanha o trenó em direto", "🔴 O nariz do Rodolfo ilumina o caminho pela noite"],
   ticker_off:["📐 A oficina desenha os brinquedos do próximo ano", "☕ Os elfos descansam com chocolate quente"],
   eve_title:"🎄 Lista da Véspera",
   eve_ready:"✨ Tudo pronto para o Pai Natal!",
@@ -1046,6 +1058,7 @@ const I18N = {
   ticker_late:["🛷 Skluznice saní navoskovány do zrcadlového lesku", "🔴 Rudolfův nos zkalibrován na 100 % jasu", "🎒 Elfové kontrolují velké pytle s dárky"],
   ticker_final:["🛷 Nakládají se poslední pytle na saně", "🗺️ Poslední kontrola trasy na elfím radaru", "🌦️ Kontrolujeme počasí nad střechami v {home}!"],
   ticker_eve:["✅ Probíhá závěrečná předletová kontrola", "🔔 Zvonečky na saních naladěny a připraveny", "🛷 Odlet ze severního pólu je na spadnutí!"],
+  ticker_fly:["🛷 Saně už vzlétly — rozdávání dárků je v plném proudu!", "📡 Elfí radar sleduje saně v přímém přenosu", "🔴 Rudolfův nos svítí na cestu noční oblohou"],
   ticker_off:["📐 Dílna kreslí plány hraček na příští rok", "☕ Elfové odpočívají u horkého kakaa"],
   eve_title:"🎄 Štědrovečerní seznam",
   eve_ready:"✨ Vše připraveno na Ježíška!",
@@ -1112,6 +1125,7 @@ const I18N = {
   ticker_late:["🛷 A szán talpai tükörfényesre vannak waxolva", "🔴 Rudolf orra 100%-os fényerőre kalibrálva", "🎒 A manók átnézik a nagy ajándékzsákokat"],
   ticker_final:["🛷 Az utolsó ajándékzsákok felkerülnek a szánra", "🗺️ Utolsó útvonal-ellenőrzés a manóradaron", "🌦️ Tetőidőjárás ellenőrzése itt: {home}!"],
   ticker_eve:["✅ Indulás előtti végső ellenőrzőlista fut", "🔔 A szán csengői behangolva és készen", "🛷 Indulás az Északi-sarkról pillanatokon belül!"],
+  ticker_fly:["🛷 A szán már a levegőben — az ajándékosztás elindult!", "📡 A manóradar élőben követi a szán útját", "🔴 Rudolf orra bevilágítja az éjszakai utat"],
   ticker_off:["📐 A műhely a jövő évi játékokat tervezi", "☕ A manók forró kakaóval pihennek"],
   eve_title:"🎄 Szentesti teendőlista",
   eve_ready:"✨ Minden készen áll az ünnepre!",
@@ -1462,7 +1476,7 @@ class NordpolHero extends HTMLElement {
       computeHelper: mkHelper()
     };
   }
-  setConfig(c){ this._t=T(c); const tr=TRaw(c); this._tr=tr; this._c = Object.assign({title:tr.hero_title, subtitle:tr.hero_sub, snow:true, show_ticker:true, atmosphere:true}, c||{}); this._prankCountdown=null; this._build(); this._applySnow(); }
+  setConfig(c){ this._t=T(c); const tr=TRaw(c); this._tr=tr; this._c = Object.assign({title:tr.hero_title, subtitle:tr.hero_sub, snow:true, show_ticker:true, atmosphere:true}, c||{}); this._prankCountdown=null; this._sleighCache=null; this._build(); this._applySnow(); }
   /* the page-wide snow layer follows the config live (also when the editor changes it on a mounted card) */
   /* HA sets preview=true in the card editor; the picker is detected from the DOM. Neither starts the page-wide snow. */
   set preview(v){ this._preview=!!v; this._applySnow(); }
@@ -1470,7 +1484,27 @@ class NordpolHero extends HTMLElement {
   _applySnow(){ const want=this.isConnected && !!this._c && this._c.snow!==false && !this._preview && !inPicker(this) && !reducedMotion();
     if(want && !this._snow){ Snow.start(); this._snow=true; } else if(!want && this._snow){ Snow.stop(); this._snow=false; } }
   set hass(h){ const prev=this._hass, pc=prev&&prev.config||{}, hc=h&&h.config||{}; this._hass=h; if(!this._c) return;
-    if(!prev || pc.time_zone!==hc.time_zone || pc.location_name!==hc.location_name) this._tick(); }
+    if(!prev || pc.time_zone!==hc.time_zone || pc.location_name!==hc.location_name || pc.latitude!==hc.latitude || pc.longitude!==hc.longitude){ this._sleighCache=null; this._tick(); } }
+  _sleighPhase(nowMs){
+    const c=this._c; if(!c) return "parked";
+    const now=new Date(nowMs);
+    const sc=c._sleigh_cfg || c;
+    const tz=sc.time_zone||(this._hass&&this._hass.config&&this._hass.config.time_zone);
+    const y=eventYear(nowInTz(tz, now), sc);
+    if(!this._sleighCache || this._sleighCache.y!==y){
+      const {H, R}=sleighRoute(sc, this._hass, this._tr, now);
+      this._sleighCache={y, H, R};
+    }
+    const {H, R}=this._sleighCache;
+    const [mo, d]=dateMD(sc);
+    const base=Date.UTC(y, mo, d);
+    const real=(nowMs - base)/60000;
+    if(real > R[R.length-1].t + 30) return "after";
+    if(real < Math.min(-H.off*60, R[0].t - 120)) return "parked";
+    if(real <= R[0].t) return "pre";
+    if(real <= R[R.length-1].t) return "fly";
+    return "done";
+  }
   getCardSize(){ return 4; }
   getGridOptions(){ return {columns:"full", rows:"auto"}; }
   triggerFlurry(){ Snow.flurry(3500); this.dispatchEvent(new CustomEvent("nordpol-sfx",{detail:{type:"flurry"},bubbles:true,composed:true})); }
@@ -1592,7 +1626,16 @@ class NordpolHero extends HTMLElement {
     if(tickEl){
       if(this._c.show_ticker===false){ tickEl.hidden=true; }
       else {
-        const arr = nights===0 ? TR.ticker_eve : (nights>=1 && nights<=3) ? TR.ticker_final : (nights>=4 && nights<=8) ? TR.ticker_late : (nights>=9 && nights<=14) ? TR.ticker_mid : (nights>=15 && nights<=24) ? TR.ticker_early : TR.ticker_off;
+        const phase = this._sleighPhase(nowMs);
+        const arr = phase==="fly" ? TR.ticker_fly
+          : phase==="pre" ? TR.ticker_eve
+          : (phase==="done" || phase==="after") ? TR.ticker_off
+          : nights===0 ? TR.ticker_eve
+          : (nights>=1 && nights<=3) ? TR.ticker_final
+          : (nights>=4 && nights<=8) ? TR.ticker_late
+          : (nights>=9 && nights<=14) ? TR.ticker_mid
+          : (nights>=15 && nights<=24) ? TR.ticker_early
+          : TR.ticker_off;
         const idx = (Array.isArray(arr) && arr.length) ? (reducedMotion() ? 0 : Math.floor(nowMs/12000)%arr.length) : 0;
         const rawHome = (typeof this._c.home==="string" ? this._c.home : (this._c.home && this._c.home.name)) || (this._hass && this._hass.config && this._hass.config.location_name) || TR.sl_home;
         const txt = (Array.isArray(arr) && arr[idx]) ? F(arr[idx], { home: rawHome }) : "";
@@ -2937,6 +2980,34 @@ const hm = s => { const plus=/\+$/.test(s); const [h,m]=String(s||"0:0").replace
 function tzOffsetH(tz, y, mo=11, dd=24){ if(!tz) return null; try{ const d=new Date(Date.UTC(y,mo,dd,12));
   const p=new Intl.DateTimeFormat("en-US",{timeZone:tz,hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"}).formatToParts(d).reduce((a,x)=>(a[x.type]=x.value,a),{});
   return Math.round((Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute)-d)/900000)/4; }catch(e){ return null; } }
+function sleighHome(c, hass, tr, now){
+  const cfg=c||{}, hc=(hass&&hass.config)||{};
+  const h=typeof cfg.home==="object"&&cfg.home?cfg.home:{name:cfg.home};
+  const tz=cfg.time_zone||hc.time_zone;
+  const y=eventYear(nowInTz(tz, now), cfg), [dmo,dday]=dateMD(cfg);
+  const lat=+(h.lat??h.latitude??cfg.latitude??hc.latitude??51.5), lon=+(h.lon??h.longitude??cfg.longitude??hc.longitude??0);
+  let off=h.utc_offset??cfg.utc_offset;
+  if(off==null) off=tzOffsetH(h.tz||h.time_zone||cfg.time_zone||hc.time_zone, y, dmo, dday);
+  if(off==null) off=-new Date(Date.UTC(y,dmo,dday)).getTimezoneOffset()/60;
+  return {name:h.name||hc.location_name||tr.sl_home, lat, lon, off:+off};
+}
+function sleighRoute(c, hass, tr, now){
+  const cfg=c||{}, H=sleighHome(cfg, hass, tr, now), lg=langOf(cfg), t0=hm(cfg.eta||"23:59")-H.off*60;
+  const extra=(cfg.extra_stops||[]).map(s=>[s.name,s.name,+s.lat,+s.lon,+s.utc_offset,s.local||"23:30"]);
+  /* All stops are shifted by the same amount as your ETA (default 23:59), so Santa reaches every place at the same local clock time
+     and the route stays east→west no matter what ETA/location is configured. */
+  const sh=hm(cfg.eta||"23:59")-1439;
+  let R=[...STOPS,...extra].map(s=>({name:lg==="da"?s[0]:((STOP_NAMES[lg]&&STOP_NAMES[lg][s[1]])||s[1]), lat:s[2], lon:s[3], t:hm(s[5])+sh-s[4]*60}))
+    .filter(s=>Math.abs(s.t-t0)>=8 && Math.hypot(s.lat-H.lat,s.lon-H.lon)>=4 && s.name.toLowerCase()!==String(H.name).toLowerCase() && !(cfg.skip_stops||[]).includes(s.name));
+  R.push({name:H.name+" 🏠", lat:H.lat, lon:H.lon, t:t0, home:true}); R.sort((a,b)=>a.t-b.t);
+  /* drop stops that would force an implausible hop (e.g. a home in southern Africa squeezed between two distant stops) */
+  const gcd=(a,b)=>{ const r=Math.PI/180, co=Math.sin(a.lat*r)*Math.sin(b.lat*r)+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.cos((a.lon-b.lon)*r); return Math.acos(Math.max(-1,Math.min(1,co)))*6371; };
+  for(let g=0; g<40; g++){ let rm=-1; for(let i=0;i<R.length-1;i++){ const a=R[i], b=R[i+1];
+      if(gcd(a,b)/Math.max(b.t-a.t,1) > 6500/60){ rm = b.home ? i : (a.home ? i+1 : i); break; } }
+    if(rm<0) break; R.splice(rm,1); }
+  const np=tr.sl_np; R.unshift({name:np, lat:84, lon:179.5, t:R[0].t-45}); R.push({name:np, lat:84, lon:-170, t:R[R.length-1].t+90});
+  return { H, t0, R };
+}
 class NordpolSleigh extends HTMLElement {
   static getStubConfig(){ return {eta:"23:59"}; }
   static getConfigForm(){
@@ -2970,24 +3041,8 @@ class NordpolSleigh extends HTMLElement {
     const a=Math.sin(dLat/2)**2 + Math.cos(lat1*r)*Math.cos(lat2*r)*Math.sin(dLon/2)**2;
     return 2*R*Math.atan2(Math.sqrt(a), Math.sqrt(Math.max(0,1-a)));
   }
-  _home(){ const c=this._c||{}, hc=(this._hass&&this._hass.config)||{}; const h=typeof c.home==="object"&&c.home?c.home:{name:c.home};
-    const y=eventYear(this._wall(new Date()),c), [dmo,dday]=dateMD(c); const lat=+(h.lat??h.latitude??c.latitude??hc.latitude??51.5), lon=+(h.lon??h.longitude??c.longitude??hc.longitude??0);
-    let off=h.utc_offset??c.utc_offset; if(off==null) off=tzOffsetH(h.tz||h.time_zone||c.time_zone||hc.time_zone, y, dmo, dday); if(off==null) off=-new Date(Date.UTC(y,dmo,dday)).getTimezoneOffset()/60;
-    return {name:h.name||hc.location_name||this._tr.sl_home, lat, lon, off:+off}; }
-  _makeRoute(){ if(!this._c) return; const H=this._home(), lg=langOf(this._c), t0=hm(this._c.eta||"23:59")-H.off*60; this._homeName=H.name; this._homeLat=H.lat; this._homeLon=H.lon; this._homeT=t0; this._homeOff=H.off;
-    const extra=(this._c.extra_stops||[]).map(s=>[s.name,s.name,+s.lat,+s.lon,+s.utc_offset,s.local||"23:30"]);
-    /* All stops are shifted by the same amount as your ETA (default 23:59), so Santa reaches every place at the same local clock time
-      and the route stays east→west no matter what ETA/location is configured. */
-    const sh=hm(this._c.eta||"23:59")-1439;
-    let R=[...STOPS,...extra].map(s=>({name:lg==="da"?s[0]:((STOP_NAMES[lg]&&STOP_NAMES[lg][s[1]])||s[1]), lat:s[2], lon:s[3], t:hm(s[5])+sh-s[4]*60}))
-      .filter(s=>Math.abs(s.t-t0)>=8 && Math.hypot(s.lat-H.lat,s.lon-H.lon)>=4 && s.name.toLowerCase()!==String(H.name).toLowerCase() && !(this._c.skip_stops||[]).includes(s.name));
-    R.push({name:H.name+" 🏠", lat:H.lat, lon:H.lon, t:t0, home:true}); R.sort((a,b)=>a.t-b.t);
-    /* drop stops that would force an implausible hop (e.g. a home in southern Africa squeezed between two distant stops) */
-    const gcd=(a,b)=>{ const r=Math.PI/180, c=Math.sin(a.lat*r)*Math.sin(b.lat*r)+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.cos((a.lon-b.lon)*r); return Math.acos(Math.max(-1,Math.min(1,c)))*6371; };
-    for(let g=0; g<40; g++){ let rm=-1; for(let i=0;i<R.length-1;i++){ const a=R[i], b=R[i+1];
-        if(gcd(a,b)/Math.max(b.t-a.t,1) > 6500/60){ rm = b.home ? i : (a.home ? i+1 : i); break; } }
-      if(rm<0) break; R.splice(rm,1); }
-    const np=this._tr.sl_np; R.unshift({name:np, lat:84, lon:179.5, t:R[0].t-45}); R.push({name:np, lat:84, lon:-170, t:R[R.length-1].t+90}); this._route=R; }
+  _home(){ return sleighHome(this._c, this._hass, this._tr, new Date()); }
+  _makeRoute(){ if(!this._c) return; const {H, t0, R}=sleighRoute(this._c, this._hass, this._tr, new Date()); this._homeName=H.name; this._homeLat=H.lat; this._homeLon=H.lon; this._homeT=t0; this._homeOff=H.off; this._route=R; }
   _build(){
     const r=this.shadowRoot||this.attachShadow({mode:"open"}); r.innerHTML=""; const t=this._t;
     css(r, BASE_CSS+`
@@ -3271,8 +3326,11 @@ class NordpolBoard extends HTMLElement {
   getGridOptions(){ return {columns:"full", rows:"auto"}; }
   triggerFlurry(){ this._heroEl && this._heroEl.triggerFlurry(); }
   _mk(tag,cfg,cls){ const e=document.createElement(tag); const base={}; for(const k of ["language","strings","date","target","time_zone"]) if(this._c[k]) base[k]=this._c[k];
-    if(tag==="nordpol-hero-card" && !(cfg&&cfg.home) && this._c.sleigh && this._c.sleigh.home){
-      const sh=this._c.sleigh.home; base.home=typeof sh==="string"?sh:(sh.name||"");
+    if(tag==="nordpol-hero-card"){
+      base._sleigh_cfg=Object.assign({}, base, this._c.sleigh||{});
+      if(!(cfg&&cfg.home) && this._c.sleigh && this._c.sleigh.home){
+        const sh=this._c.sleigh.home; base.home=typeof sh==="string"?sh:(sh.name||"");
+      }
     }
     e.setConfig(Object.assign(base,cfg||{})); if(cls) cls.split(" ").forEach(x=>e.classList.add(x)); if(this._hass) e.hass=this._hass; if(this._preview) e.preview=true; this._kids.push(e); return e; }
   _build(){
