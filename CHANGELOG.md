@@ -2,6 +2,10 @@
 
 All notable changes to Nordpol Card are documented here. Dates are in Europe/Copenhagen.
 
+## [Unreleased]
+
+- **Configurable Compact Telemetry & Cams Placement:** Added `telemetry_position: "top" | "bottom"` (default `"bottom"`) on `NordpolSleigh` (`sleigh.telemetry_position` on `NordpolBoard`) to display Christmas Eve proximity alerts, telemetry, and ETA above the map, plus `cams_position: "top" | "bottom"` (default `"top"`, also accepting `board.cams_position`) on `NordpolBoard` to place the Sleigh/Nice/Elf side pane above cameras on narrow HA Sections and portrait wall tablets, with full 14-language graphical `<ha-form>` and HTML fallback editor support.
+
 ## 2.10.0 – 2026-12-24
 
 - **Christmas Eve Flight-Phase Cams & Live Sleigh Cam (#5):** Added 5 new 35mm North Pole cinema loops (`cam1..4_flight.mp4` + `cam_sleigh_flight.mp4`) hosted on `gh-pages` / `nordpol.pages.dev` (31 total clips). While Santa is airborne (real Christmas Eve flight or `✈️ Test flight` demo), `NordpolCams` automatically switches all 4 rooms to quiet empty post-departure scenes (`periods.flight`), surfaces a 1-tap **`🛷 Sleigh Cam`** toggle in the 4-cam grid header (`#sleighbtn`), and leads the 1-view cycle rotation with Sleigh Cam (5 dots: `🛷`, `1..4`). Falls back gracefully to time-of-day clips when flight clips are absent (e.g. offline hosts) or opted out via `cams.flight_cams: false`.

@@ -43,7 +43,7 @@
         ["nordpol-cam-card", ["language", "title", "view", "letter_store", "overlay", "cctv_style", "date_format", "time_zone", "footer", "glitch"]],
         ["nordpol-nice-card", ["language", "title", "store", "log_entity", "default_start", "log_lines", "pin", "lock_after", "show_percent"]],
         ["nordpol-elf-card", ["language", "title", "date", "time_zone", "entity"]],
-        ["nordpol-sleigh-card", ["language", "title", "eta", "date", "time_zone", "eve_checklist"]]
+        ["nordpol-sleigh-card", ["language", "title", "eta", "date", "time_zone", "eve_checklist", "telemetry_position"]]
       ];
 
       for (const [tag, expectedNames] of standalone) {
@@ -184,8 +184,10 @@
       eq(ed.shadowRoot.getElementById("ov").value, "cctv", "fallback #ov reads boolean overlay=true as cctv");
       eq(ed.shadowRoot.getElementById("cctv").value, "mono", "fallback #cctv reads mono");
       eq(ed.shadowRoot.getElementById("tz").value, "Europe/Copenhagen", "fallback #tz reads time_zone");
+      eq(ed.shadowRoot.getElementById("telemetry_position").value, "bottom", "fallback #telemetry_position defaults to bottom");
+      eq(ed.shadowRoot.getElementById("cams_position").value, "top", "fallback #cams_position defaults to top");
 
-      // Edit fallback #view, #tz, #pin, #lock_after, #letter_store, #show_percent and #ov and verify nested emit + advanced key preservation
+      // Edit fallback #view, #tz, #pin, #lock_after, #letter_store, #show_percent, #ov, #telemetry_position and #cams_position and verify nested emit + advanced key preservation
       ed.shadowRoot.getElementById("view").value = "cycle";
       ed.shadowRoot.getElementById("view").dispatchEvent(new Event("change"));
       ed.shadowRoot.getElementById("pin").value = "2412";
@@ -198,8 +200,14 @@
       ed.shadowRoot.getElementById("show_percent").dispatchEvent(new Event("change"));
       ed.shadowRoot.getElementById("ov").value = "off";
       ed.shadowRoot.getElementById("ov").dispatchEvent(new Event("change"));
+      ed.shadowRoot.getElementById("telemetry_position").value = "top";
+      ed.shadowRoot.getElementById("telemetry_position").dispatchEvent(new Event("change"));
+      ed.shadowRoot.getElementById("cams_position").value = "bottom";
+      ed.shadowRoot.getElementById("cams_position").dispatchEvent(new Event("change"));
       let last = changes[changes.length - 1];
       eq(last.cams.view, "cycle", "fallback #view=cycle maps to cams.view=cycle");
+      eq(last.sleigh.telemetry_position, "top", "fallback #telemetry_position=top maps to sleigh.telemetry_position=top");
+      eq(last.cams_position, "bottom", "fallback #cams_position=bottom maps to cams_position=bottom");
       eq(last.cams.letter_store, "todo.other", "fallback #letter_store maps to cams.letter_store");
       eq(last.nice.pin, "2412", "fallback #pin maps to nice.pin");
       eq(last.nice.lock_after, 60, "fallback #lock_after maps to nice.lock_after");
@@ -241,6 +249,8 @@
         mischief: "normal",
         mischief_trigger: "",
         eve_checklist: "auto",
+        telemetry_position: "top",
+        cams_position: "bottom",
         show_ticker: true,
         atmosphere: true
       }, "<ha-form> receives flattened data");
@@ -255,7 +265,7 @@
         bubbles: true, composed: true
       }));
       last = changes[changes.length - 1];
-      eq(last.sleigh, { eta: "23:15", home: { name: "Odense", lat: 55.4, lon: 10.4 } }, "<ha-form> preserves sleigh.home when updating eta");
+      eq(last.sleigh, { eta: "23:15", home: { name: "Odense", lat: 55.4, lon: 10.4 }, telemetry_position: "top" }, "<ha-form> preserves sleigh.home and telemetry_position when updating eta");
       eq(last.hero, { target: "12-24 19:00", snow: true }, "<ha-form> updates hero.snow without losing hero.target");
       ed.setConfig(last);
       assert(haForm.schema === schemaEn, "<ha-form>.schema keeps object identity when language & strings are unchanged");
@@ -295,13 +305,15 @@
       eq(last.strings, { tab_sleigh: "Santa's Sled & Co" }, "strings preserved across ha-form edits");
 
       haForm.dispatchEvent(new CustomEvent("value-changed", {
-        detail: { value: Object.assign({}, haForm.data, { language: "", mischief: "normal", mischief_trigger: "", eve_checklist: "auto", show_ticker: true, atmosphere: true }) },
+        detail: { value: Object.assign({}, haForm.data, { language: "", mischief: "normal", mischief_trigger: "", eve_checklist: "auto", telemetry_position: "bottom", cams_position: "top", show_ticker: true, atmosphere: true }) },
         bubbles: true, composed: true
       }));
       last = changes[changes.length - 1];
       assert(!("mischief" in last), "default mischief=normal cleans key");
       assert(!("mischief_trigger" in last), "empty mischief_trigger cleans key");
       assert(!("eve_checklist" in last.sleigh), "default eve_checklist=auto cleans key");
+      assert(!("telemetry_position" in last.sleigh), "default telemetry_position=bottom cleans key");
+      assert(!("cams_position" in last), "default cams_position=top cleans key");
       assert(!("show_ticker" in last.hero), "default show_ticker=true cleans key");
       assert(!("atmosphere" in last.hero), "default atmosphere=true cleans key");
 
@@ -435,12 +447,16 @@
       const VWL = new Function("return (" + src.match(/const VIEW_OPTS_L = (\{[\s\S]*?\n\});/)[1] + ")")();
       const MSL = new Function("return (" + src.match(/const MISCHIEF_OPTS_L = (\{[\s\S]*?\n\});/)[1] + ")")();
       const EVL = new Function("return (" + src.match(/const EVE_OPTS_L = (\{[\s\S]*?\n\});/)[1] + ")")();
+      const TPL = new Function("return (" + src.match(/const TEL_POS_OPTS_L = (\{[\s\S]*?\n\});/)[1] + ")")();
+      const CPL = new Function("return (" + src.match(/const CAMS_POS_OPTS_L = (\{[\s\S]*?\n\});/)[1] + ")")();
       for (const lg of ALL) {
         eq((OVL[lg] || []).map(o => o.value).join(), "minimal,cctv,off", `OV_OPTS_L.${lg} has minimal/cctv/off`);
         eq((CCL[lg] || []).map(o => o.value).join(), "color,mono", `CCTV_OPTS_L.${lg} has color/mono`);
         eq((VWL[lg] || []).map(o => o.value).join(), "grid,cycle", `VIEW_OPTS_L.${lg} has grid/cycle`);
         eq((MSL[lg] || []).map(o => o.value).join(), "off,rare,normal,cheeky", `MISCHIEF_OPTS_L.${lg} has off/rare/normal/cheeky`);
         eq((EVL[lg] || []).map(o => o.value).join(), "auto,on,off", `EVE_OPTS_L.${lg} has auto/on/off`);
+        eq((TPL[lg] || []).map(o => o.value).join(), "bottom,top", `TEL_POS_OPTS_L.${lg} has bottom/top`);
+        eq((CPL[lg] || []).map(o => o.value).join(), "top,bottom", `CAMS_POS_OPTS_L.${lg} has top/bottom`);
       }
       eq(ovOpts({ language: "hu" })[2].label, "Ki (csak videó)", "ovOpts hu translated");
       eq(ED_H.nl.target.includes("12-25 00:00"), true, "ed_h.nl.target states 12-25 00:00");

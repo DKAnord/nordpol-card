@@ -1656,6 +1656,58 @@ test("v210", "flight-phase empty rooms, live Sleigh Cam grid/cycle, legacy fallb
   ok(srcs(dCams).every((s, i) => s.endsWith(`/remote/cam${i + 1}_day.mp4?v=2.10.0`)), "stopping demo restores day clips");
   eq(dCams.shadowRoot.getElementById("sleighbtn").hidden, true, "stopping demo hides #sleighbtn");
 
+  // 6. Configurable compact telemetry_position ('bottom' | 'top') & board cams_position ('top' | 'bottom')
+  __setNow(Date.parse("2026-12-24T23:40:00+01:00"));
+  const slDef = mount("nordpol-sleigh-card", { language: "en", eta: "23:59", time_zone: "Europe/Copenhagen" }, { ha, width: 400 });
+  slDef._tick();
+  const slDefMap = slDef.shadowRoot.querySelector(".map").getBoundingClientRect();
+  const slDefInfo = slDef.shadowRoot.getElementById("info").getBoundingClientRect();
+  ok(slDefMap.top < slDefInfo.top, "default sleigh telemetry_position='bottom' renders map above telemetry");
+
+  const slTop = mount("nordpol-sleigh-card", { language: "en", eta: "23:59", telemetry_position: "top", time_zone: "Europe/Copenhagen" }, { ha, width: 400 });
+  slTop._tick();
+  const slTopMap = slTop.shadowRoot.querySelector(".map").getBoundingClientRect();
+  const slTopInfo = slTop.shadowRoot.getElementById("info").getBoundingClientRect();
+  ok(slTop.shadowRoot.querySelector(".bd").classList.contains("tel-top"), "telemetry_position='top' adds .tel-top on .bd");
+  ok(slTopInfo.top < slTopMap.top, "sleigh telemetry_position='top' renders proximity/telemetry above map");
+
+  const bDef = mount("nordpol-board-card", {
+    language: "en",
+    time_zone: "Europe/Copenhagen",
+    hero: { snow: false },
+    cams: { remote_dir: "/remote" },
+    sleigh: { eta: "23:59" }
+  }, { ha, width: 420 });
+  await sleep(40);
+  const bDefCams = bDef.shadowRoot.querySelector(".cams").getBoundingClientRect();
+  const bDefSide = bDef.shadowRoot.querySelector(".side").getBoundingClientRect();
+  ok(bDefCams.top < bDefSide.top, "default board cams_position='top' places cams above side pane in compact/portrait width");
+
+  const bBot = mount("nordpol-board-card", {
+    language: "en",
+    time_zone: "Europe/Copenhagen",
+    cams_position: "bottom",
+    hero: { snow: false },
+    cams: { remote_dir: "/remote" },
+    sleigh: { eta: "23:59", telemetry_position: "top" }
+  }, { ha, width: 420 });
+  await sleep(40);
+  const bBotCams = bBot.shadowRoot.querySelector(".cams").getBoundingClientRect();
+  const bBotSide = bBot.shadowRoot.querySelector(".side").getBoundingClientRect();
+  ok(bBot.shadowRoot.querySelector(".board").classList.contains("cams-bottom"), "cams_position='bottom' adds .cams-bottom on .board");
+  ok(bBotSide.top < bBotCams.top, "board cams_position='bottom' places side pane above cams in compact/portrait width");
+  const bBotSl = bBot.shadowRoot.querySelector("nordpol-sleigh-card");
+  ok(bBotSl.shadowRoot.getElementById("info").getBoundingClientRect().top < bBotSl.shadowRoot.querySelector(".map").getBoundingClientRect().top, "nested sleigh.telemetry_position='top' places telemetry above map inside board");
+
+  const bNestedAlias = mount("nordpol-board-card", {
+    language: "en",
+    board: { cams_position: "bottom" },
+    hero: { snow: false },
+    cams: { remote_dir: "/remote" }
+  }, { ha, width: 420 });
+  await sleep(30);
+  ok(bNestedAlias.shadowRoot.querySelector(".side").getBoundingClientRect().top < bNestedAlias.shadowRoot.querySelector(".cams").getBoundingClientRect().top, "nested board.cams_position='bottom' alias also places side pane above cams");
+
   __setNow(RealDate.now());
 });
 </script>
