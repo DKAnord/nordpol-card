@@ -308,6 +308,7 @@
         settings = saveSettings(Object.assign({}, settings, { cam_view: v }));
         const sel = drawer.querySelector("#np-cam-view");
         if (sel) sel.value = v;
+        if (isDrawerOpen()) syncShareQr();
       }
     });
 
@@ -378,15 +379,32 @@
       if (box) box.hidden = true;
     }
 
+    function buildShareQrSvg() {
+      try {
+        return qrToSvg(currentShareUrl(), { margin: 2, fg: "#081026", bg: "#fff8e7" });
+      } catch {
+        return qrToSvg(window.location.origin + window.location.pathname, { margin: 2, fg: "#081026", bg: "#fff8e7" });
+      }
+    }
+
+    function syncShareQr() {
+      const box = drawer.querySelector("#np-qr-box");
+      if (box) box.innerHTML = buildShareQrSvg();
+    }
+
     function updateSettings(patch, { reRenderDrawer = false } = {}) {
       settings = saveSettings(Object.assign({}, settings, patch));
       refreshBoard();
-      if (reRenderDrawer && isDrawerOpen()) {
-        const activeId = document.activeElement && document.activeElement.id;
-        renderDrawer();
-        if (activeId) {
-          const el = drawer.querySelector("#" + activeId);
-          if (el) el.focus();
+      if (isDrawerOpen()) {
+        if (reRenderDrawer) {
+          const activeId = document.activeElement && document.activeElement.id;
+          renderDrawer();
+          if (activeId) {
+            const el = drawer.querySelector("#" + activeId);
+            if (el) el.focus();
+          }
+        } else {
+          syncShareQr();
         }
       }
     }
@@ -808,13 +826,7 @@
       const geoSupported = Boolean(opts.geolocation || navigator.geolocation);
       const canNativeShare = typeof (opts.share || navigator.share) === "function";
       const wishCount = loadWishes().length;
-      const shareUrl = currentShareUrl();
-      let qrSvg = "";
-      try {
-        qrSvg = qrToSvg(shareUrl, { margin: 2, fg: "#081026", bg: "#fff8e7" });
-      } catch {
-        qrSvg = qrToSvg(window.location.origin + window.location.pathname, { margin: 2, fg: "#081026", bg: "#fff8e7" });
-      }
+      const qrSvg = buildShareQrSvg();
 
       gearBtn.setAttribute("aria-label", L.btn_settings);
       gearBtn.title = L.btn_settings;
