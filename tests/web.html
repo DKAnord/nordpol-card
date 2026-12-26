@@ -280,6 +280,21 @@ window.__runWebTests = async () => {
   }
   assert(resolveLang("no") === "nb" && resolveLang("nn-NO") === "nb", "no/nn maps to nb");
   assert(resolveLang("fr-CA") === "fr", "fr-CA maps to fr");
+  const navProto = Object.getPrototypeOf(w.navigator);
+  const origLangDesc = Object.getOwnPropertyDescriptor(w.navigator, "language");
+  const origLangsDesc = Object.getOwnPropertyDescriptor(w.navigator, "languages");
+  try {
+    Object.defineProperty(w.navigator, "language", { configurable: true, get: () => "da-DK" });
+    assert(resolveLang("") === "da", "Auto resolves navigator.language over <html lang='en'>");
+    Object.defineProperty(w.navigator, "language", { configurable: true, get: () => "ja-JP" });
+    Object.defineProperty(w.navigator, "languages", { configurable: true, get: () => ["ja-JP", "de-DE", "en-US"] });
+    assert(resolveLang("") === "de", "Auto falls back to first supported navigator.languages entry");
+  } finally {
+    if (origLangDesc) Object.defineProperty(w.navigator, "language", origLangDesc);
+    else if (Object.getOwnPropertyDescriptor(navProto, "language")) delete w.navigator.language;
+    if (origLangsDesc) Object.defineProperty(w.navigator, "languages", origLangsDesc);
+    else if (Object.getOwnPropertyDescriptor(navProto, "languages")) delete w.navigator.languages;
+  }
 
   for (const [tz, c] of Object.entries(TZ_CITIES)) {
     assert(typeof c.name === "string" && c.name.length > 0, `TZ city name for ${tz}`);
@@ -366,7 +381,7 @@ window.__runWebTests = async () => {
   assert(!drawer.classList.contains("open"), "Drawer closes after Load Demo Kids");
   assert(api.backend.load().filter(i => i.summary !== "📜 log").length === 2, "Demo kids saved");
 
-  // Language switch: fr -> da -> en
+  // Language switch: fr -> auto -> da -> en
   gear.click();
   await sleep(30);
   const langSel = doc.getElementById("np-lang");
@@ -375,6 +390,11 @@ window.__runWebTests = async () => {
   await sleep(40);
   assert(doc.getElementById("np-drawer-title").textContent.includes("Pôle Nord"), "Drawer translated to French");
   assert(api.board.shadowRoot.querySelector('.tabs button[role="tab"]').textContent.includes("Traîneau"), "Board tabs translated to French");
+
+  doc.getElementById("np-lang").value = "";
+  doc.getElementById("np-lang").dispatchEvent(new Event("change"));
+  await sleep(40);
+  assert(doc.documentElement.lang === "en", "Switching back to Auto uses browser language rather than previous explicit language");
 
   doc.getElementById("np-lang").value = "da";
   doc.getElementById("np-lang").dispatchEvent(new Event("change"));
@@ -448,6 +468,7 @@ window.__runWebTests = async () => {
   await sleep(40);
   assert(api.getSettings().cam_view === "cycle", "Clicking cam card #viewbtn switches back to cycle before share hash check");
 
+  const qrBefore = doc.querySelector("#np-qr-box svg path").getAttribute("d");
   const etaIn = doc.getElementById("np-eta");
   etaIn.value = "20:15";
   etaIn.dispatchEvent(new Event("change"));
@@ -457,6 +478,14 @@ window.__runWebTests = async () => {
   await sleep(30);
   assert(api.buildBoardConfig().sleigh.eta === "20:15", "Sleigh ETA updated to 20:15");
   assert(api.buildBoardConfig().date === "12-25", "Celebration date updated to 12-25");
+  const qrAfter = doc.querySelector("#np-qr-box svg path").getAttribute("d");
+  const expectedQrSvg = w.NordpolQr.toSvg(
+    w.location.origin + w.location.pathname + w.location.search + w.NordpolWebStorage.encodeShareHash(api.getSettings()),
+    { margin: 2, fg: "#081026", bg: "#fff8e7" }
+  );
+  const expectedQrD = (expectedQrSvg.match(/<path d="([^"]+)"/) || [])[1];
+  assert(qrAfter !== qrBefore && expectedQrD && qrAfter === expectedQrD,
+    "Live Settings edit updates #np-qr-box SVG in place");
 
   // 5. Kid Lock (quick click blocked + toast; 1s hold opens drawer)
   const klChk = doc.getElementById("np-kid-lock");
