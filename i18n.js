@@ -21,11 +21,31 @@
     { value: "hu", label: "Magyar" }
   ];
 
-  function resolveLang(explicit) {
-    const raw = String(explicit || (typeof document !== "undefined" && document.documentElement.lang) || (typeof navigator !== "undefined" && navigator.language) || "en").toLowerCase();
-    if (raw.startsWith("nb") || raw.startsWith("no") || raw.startsWith("nn")) return "nb";
+  function matchLang(raw) {
+    const s = String(raw || "").trim().toLowerCase();
+    if (!s) return "";
+    if (s.startsWith("nb") || s.startsWith("no") || s.startsWith("nn")) return "nb";
     for (const k of LANGS) {
-      if (k !== "en" && k !== "nb" && raw.startsWith(k)) return k;
+      if (s.startsWith(k)) return k;
+    }
+    return "";
+  }
+
+  function resolveLang(explicit) {
+    if (explicit) return matchLang(explicit) || "en";
+    if (typeof navigator !== "undefined") {
+      const primary = matchLang(navigator.language);
+      if (primary) return primary;
+      if (Array.isArray(navigator.languages)) {
+        for (const pref of navigator.languages) {
+          const hit = matchLang(pref);
+          if (hit) return hit;
+        }
+      }
+    }
+    if (typeof document !== "undefined") {
+      const docLang = matchLang(document.documentElement.lang);
+      if (docLang) return docLang;
     }
     return "en";
   }
