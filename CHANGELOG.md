@@ -2,9 +2,11 @@
 
 All notable changes to Nordpol Card are documented here. Dates are in Europe/Copenhagen.
 
-## [Unreleased]
+## 2.10.1 – 2026-12-27
 
 - **Configurable Compact Telemetry & Cams Placement:** Added `telemetry_position: "top" | "bottom"` (default `"bottom"`) on `NordpolSleigh` (`sleigh.telemetry_position` on `NordpolBoard`) to display Christmas Eve proximity alerts, telemetry, and ETA above the map, plus `cams_position: "top" | "bottom"` (default `"top"`, also accepting `board.cams_position`) on `NordpolBoard` to place the Sleigh/Nice/Elf side pane above cameras on narrow HA Sections and portrait wall tablets, with full 14-language graphical `<ha-form>` and HTML fallback editor support.
+- **Web App Browser Language Auto-Detect & Live QR Sync (#6):** Updated `web/i18n.js` to check `navigator.language` / `navigator.languages` before `<html lang>` when `Auto (browser)` is active, and updated `web/app.js` to live-sync the Settings share QR code (`#np-qr-box`) on settings and camera-view edits.
+- **SW Cache & Dev Check Gate:** Bumped `web/sw.js` shell cache to `nordpol-shell-v18` and added a zero-dependency `Makefile` check gate (`node --check` + `tools/check_elves.py`).
 
 ## 2.10.0 – 2026-12-24
 

@@ -528,14 +528,14 @@ test("probes", "default config (hosted clips): zero requests to /local and src =
   __setNow(instant("Europe/Copenhagen", 2026, 11, 10, 12, 0));
   const { el, log } = await camRun(camCfg(), 300);
   eq(log.filter(r => r.p.startsWith("/local/")).length, 0, "no /local probes (no 404s)");
-  ok(srcs(el).every((s, i) => s === `https://dkanord.github.io/nordpol-card/media/cam${i + 1}_day.mp4?v=2.10.0`), "all 4 tiles use the hosted day clip " + srcs(el).join(" "));
+  ok(srcs(el).every((s, i) => s === `https://dkanord.github.io/nordpol-card/media/cam${i + 1}_day.mp4?v=2.10.1`), "all 4 tiles use the hosted day clip " + srcs(el).join(" "));
 });
 test("probes", "custom remote_dir: zero 404s, every request succeeds", async ({ eq, ok }) => {
   __setNow(instant("Europe/Copenhagen", 2026, 11, 10, 19, 0));
   const { el, log } = await camRun(camCfg({ remote_dir: "/remote" }));
   eq(log.filter(r => r.p.startsWith("/local/")).length, 0, "no /local requests");
   ok(log.length > 0 && log.every(r => r.p.startsWith("/remote/cam")), "only /remote clip requests");
-  ok(srcs(el).every((s, i) => s.endsWith(`/remote/cam${i + 1}_evening.mp4?v=2.10.0`)), "evening clips");
+  ok(srcs(el).every((s, i) => s.endsWith(`/remote/cam${i + 1}_evening.mp4?v=2.10.1`)), "evening clips");
 });
 test("probes", "local files present: 1 HEAD per cam, local wins, no duplicate probes, recheck is bounded", async ({ eq, ok }) => {
   __setNow(instant("Europe/Copenhagen", 2026, 11, 10, 12, 0));
@@ -582,12 +582,12 @@ test("cycle", "view toggle switches 4-grid <-> 1-view cycle, cycles on ended, an
   const dots = [...el.shadowRoot.querySelectorAll(".cdot")];
   eq(dots.length, 4, "4 cycle indicator dots rendered");
   const activeVid = () => el.shadowRoot.querySelector(".cycstage video.active");
-  ok((activeVid().getAttribute("src") || "").endsWith("/remote/cycle1_day.mp4?v=2.10.0"), "cycle slot 0 loads cycle1_day.mp4?v=2.10.0");
+  ok((activeVid().getAttribute("src") || "").endsWith("/remote/cycle1_day.mp4?v=2.10.1"), "cycle slot 0 loads cycle1_day.mp4?v=2.10.1");
 
   for (const [step, wantNum] of [[1, 2], [2, 3], [3, 4], [4, 1]]) {
     activeVid().dispatchEvent(new Event("ended"));
     await sleep(60);
-    ok((activeVid().getAttribute("src") || "").endsWith(`/remote/cycle${wantNum}_day.mp4?v=2.10.0`), `ended step ${step} advances to cycle${wantNum}_day.mp4?v=2.10.0`);
+    ok((activeVid().getAttribute("src") || "").endsWith(`/remote/cycle${wantNum}_day.mp4?v=2.10.1`), `ended step ${step} advances to cycle${wantNum}_day.mp4?v=2.10.1`);
     ok(el.shadowRoot.querySelector(`.cdot[data-ci="${wantNum - 1}"]`).classList.contains("on"), `dot ${wantNum} active`);
   }
   el.shadowRoot.querySelector('.cdot[data-ci="2"]').click();
@@ -602,7 +602,7 @@ test("cycle", "view toggle switches 4-grid <-> 1-view cycle, cycles on ended, an
   const leg = mount("nordpol-cam-card", camCfg({ view: "cycle", remote_dir: "/remote-legacy" }), { hass: mkHA().makeHass() });
   await sleep(220);
   const legSrc = leg.shadowRoot.querySelector(".cycstage video.active").getAttribute("src") || "";
-  ok(new URL(legSrc, location.href).pathname.endsWith("/remote-legacy/cam1_day.mp4") && legSrc.includes("?v=2.10.0"), "cycle falls back to legacy cam1_day.mp4?v=2.10.0 when cycle1_day.mp4 404s (got " + legSrc + ")");
+  ok(new URL(legSrc, location.href).pathname.endsWith("/remote-legacy/cam1_day.mp4") && legSrc.includes("?v=2.10.1"), "cycle falls back to legacy cam1_day.mp4?v=2.10.1 when cycle1_day.mp4 404s (got " + legSrc + ")");
   cleanup();
   eq(__iv.size, beforeIv, "no leaked intervals after cycle card removal");
 });
@@ -1183,7 +1183,7 @@ test("v29", "cam_elf_peek resolution order, SVG fallback, letter_cue v2 parity, 
   const ovVid = cOv.shadowRoot.querySelector(".elf-peek-wrap video");
   ok(!!ovVid && ovVid.getAttribute("src") === "/remote/custom_peek.mp4", "explicit elf_peek_clip override used directly");
 
-  // 1b. Local prefer_files probes /local/present/cam_elf_peek.mp4?v=2.10.0
+  // 1b. Local prefer_files probes /local/present/cam_elf_peek.mp4?v=2.10.1
   await reqlog(true);
   const cLoc = mount("nordpol-cam-card", camCfg({ prefer_files: true, file_dir: "/local/present", remote_dir: "/remote" }), { ha });
   await sleep(40);
@@ -1193,9 +1193,9 @@ test("v29", "cam_elf_peek resolution order, SVG fallback, letter_cue v2 parity, 
   const locReqs = await reqlog(true);
   ok(locReqs.some(r => r.m === "HEAD" && r.p === "/local/present/cam_elf_peek.mp4"), "local prefer_files HEAD-probes cam_elf_peek.mp4");
   const locVid = cLoc.shadowRoot.querySelector(".elf-peek-wrap video");
-  ok(!!locVid && (locVid.getAttribute("src") || "").includes("/local/present/cam_elf_peek.mp4?v=2.10.0"), "local cam_elf_peek.mp4?v=2.10.0 selected when present");
+  ok(!!locVid && (locVid.getAttribute("src") || "").includes("/local/present/cam_elf_peek.mp4?v=2.10.1"), "local cam_elf_peek.mp4?v=2.10.1 selected when present");
 
-  // 1c. Remote default (prefer_files: false, remote: true) uses remote cam_elf_peek.mp4?v=2.10.0 with 0 /local probes
+  // 1c. Remote default (prefer_files: false, remote: true) uses remote cam_elf_peek.mp4?v=2.10.1 with 0 /local probes
   const cRem = mount("nordpol-cam-card", camCfg({ prefer_files: false, remote: true, remote_dir: "/remote" }), { ha });
   await sleep(40);
   await reqlog(true);
@@ -1204,7 +1204,7 @@ test("v29", "cam_elf_peek resolution order, SVG fallback, letter_cue v2 parity, 
   const remReqs = await reqlog(true);
   eq(remReqs.filter(r => r.p.startsWith("/local/")).length, 0, "remote cam_peek makes 0 /local requests");
   const remVid = cRem.shadowRoot.querySelector(".elf-peek-wrap video");
-  ok(!!remVid && (remVid.getAttribute("src") || "").includes("/remote/cam_elf_peek.mp4?v=2.10.0"), "remote cam_elf_peek.mp4?v=2.10.0 selected");
+  ok(!!remVid && (remVid.getAttribute("src") || "").includes("/remote/cam_elf_peek.mp4?v=2.10.1"), "remote cam_elf_peek.mp4?v=2.10.1 selected");
 
   // 1d. Remote 404 falls back cleanly to inline SVG elf
   const cMiss = mount("nordpol-cam-card", camCfg({ prefer_files: false, remote: true, remote_dir: "/remote-legacy" }), { ha });
@@ -1571,7 +1571,7 @@ test("v210", "flight-phase empty rooms, live Sleigh Cam grid/cycle, legacy fallb
   const fCams = fBoard.shadowRoot.querySelector("nordpol-cam-card");
   const fBtns = fCams.shadowRoot.getElementById("sleighbtn");
   eq(fCams.shadowRoot.querySelector(".per").textContent, "🛷 in flight", "board switches cams period label to in flight");
-  ok(srcs(fCams).every((s, i) => s.endsWith(`/remote/cam${i + 1}_flight.mp4?v=2.10.0`)), "grid mode loads cam1..4_flight.mp4?v=2.10.0");
+  ok(srcs(fCams).every((s, i) => s.endsWith(`/remote/cam${i + 1}_flight.mp4?v=2.10.1`)), "grid mode loads cam1..4_flight.mp4?v=2.10.1");
   eq(fBtns.hidden, false, "#sleighbtn visible during flight");
 
   // target: "eta" locks Hero countdown to 19:00 (4h41m from 14:19:00)
@@ -1594,7 +1594,7 @@ test("v210", "flight-phase empty rooms, live Sleigh Cam grid/cycle, legacy fallb
   await sleep(60);
   const sStage = fCams.shadowRoot.querySelector(".sleigh-stage");
   ok(!!sStage, ".sleigh-stage mounts when #sleighbtn clicked");
-  ok((sStage.querySelector("video").getAttribute("src") || "").endsWith("/remote/cam_sleigh_flight.mp4?v=2.10.0"), "sleigh cam loads cam_sleigh_flight.mp4?v=2.10.0");
+  ok((sStage.querySelector("video").getAttribute("src") || "").endsWith("/remote/cam_sleigh_flight.mp4?v=2.10.1"), "sleigh cam loads cam_sleigh_flight.mp4?v=2.10.1");
   eq(fBtns.getAttribute("aria-pressed"), "true", "#sleighbtn aria-pressed=true");
   fCams.shadowRoot.getElementById("slback").click();
   await sleep(40);
@@ -1608,24 +1608,24 @@ test("v210", "flight-phase empty rooms, live Sleigh Cam grid/cycle, legacy fallb
   eq(cDots.length, 5, "cycle flight mode renders 5 dots (sleigh + 4 rooms)");
   eq(cDots[0].textContent, "🛷", "first cycle dot is sleigh icon");
   const cycVid = () => cycFly.shadowRoot.querySelector(".cycstage video.active");
-  ok((cycVid().getAttribute("src") || "").endsWith("/remote/cam_sleigh_flight.mp4?v=2.10.0"), "cycle flight slot 0 loads cam_sleigh_flight.mp4");
+  ok((cycVid().getAttribute("src") || "").endsWith("/remote/cam_sleigh_flight.mp4?v=2.10.1"), "cycle flight slot 0 loads cam_sleigh_flight.mp4");
   cDots[1].click();
   await sleep(60);
-  ok((cycVid().getAttribute("src") || "").endsWith("/remote/cam1_flight.mp4?v=2.10.0"), "cycle flight dot 1 loads cam1_flight.mp4");
+  ok((cycVid().getAttribute("src") || "").endsWith("/remote/cam1_flight.mp4?v=2.10.1"), "cycle flight dot 1 loads cam1_flight.mp4");
 
   // 3. Legacy host fallback when cam*_flight.mp4 404s
   const legFly = mount("nordpol-cam-card", { language: "en", remote_dir: "/remote-legacy", time_zone: "Europe/Copenhagen", _sleigh_cfg: { eta: "19:00", time_zone: "Europe/Copenhagen" } }, { ha });
   await sleep(80);
   const firstSrcs = srcs(legFly);
-  ok(firstSrcs.every((s, i) => s.endsWith(`/remote-legacy/cam${i + 1}_flight.mp4?v=2.10.0`)), "initially tries flight clips");
+  ok(firstSrcs.every((s, i) => s.endsWith(`/remote-legacy/cam${i + 1}_flight.mp4?v=2.10.1`)), "initially tries flight clips");
   legFly.shadowRoot.querySelectorAll(".tile[data-i] video").forEach(v => v.dispatchEvent(new Event("error")));
   await sleep(160);
-  ok(srcs(legFly).every((s, i) => s.endsWith(`/remote-legacy/cam${i + 1}_day.mp4?v=2.10.0`)), "falls back cleanly to day clips when flight clips 404");
+  ok(srcs(legFly).every((s, i) => s.endsWith(`/remote-legacy/cam${i + 1}_day.mp4?v=2.10.1`)), "falls back cleanly to day clips when flight clips 404");
 
   // 4. flight_cams: false opts out cleanly
   const optOut = mount("nordpol-cam-card", { language: "en", flight_cams: false, remote_dir: "/remote", time_zone: "Europe/Copenhagen", _sleigh_cfg: { eta: "19:00", time_zone: "Europe/Copenhagen" } }, { ha });
   await sleep(80);
-  ok(srcs(optOut).every((s, i) => s.endsWith(`/remote/cam${i + 1}_day.mp4?v=2.10.0`)), "flight_cams:false keeps day clips during flight");
+  ok(srcs(optOut).every((s, i) => s.endsWith(`/remote/cam${i + 1}_day.mp4?v=2.10.1`)), "flight_cams:false keeps day clips during flight");
   eq(optOut.shadowRoot.getElementById("sleighbtn").hidden, true, "flight_cams:false keeps #sleighbtn hidden");
 
   // 5. Test flight demo sync (non-Christmas day)
@@ -1641,19 +1641,19 @@ test("v210", "flight-phase empty rooms, live Sleigh Cam grid/cycle, legacy fallb
   const dHero = dBoard.shadowRoot.querySelector("nordpol-hero-card");
   const dCams = dBoard.shadowRoot.querySelector("nordpol-cam-card");
   const dSleigh = dBoard.shadowRoot.querySelector("nordpol-sleigh-card");
-  ok(srcs(dCams).every((s, i) => s.endsWith(`/remote/cam${i + 1}_day.mp4?v=2.10.0`)), "normal Dec 10 uses day clips");
+  ok(srcs(dCams).every((s, i) => s.endsWith(`/remote/cam${i + 1}_day.mp4?v=2.10.1`)), "normal Dec 10 uses day clips");
   dSleigh.shadowRoot.getElementById("demobtn").click();
   // Fast-forward past pre-flight demo intro into active flight
   dSleigh._demoStart = Date.now() - 8000;
   dSleigh._tick();
   await sleep(120);
   ok(/airborne|tracking|lighting/i.test(dHero.shadowRoot.getElementById("tick").textContent), "demo sync switches hero ticker to ticker_fly");
-  ok(srcs(dCams).every((s, i) => s.endsWith(`/remote/cam${i + 1}_flight.mp4?v=2.10.0`)), "demo sync switches cams to flight clips");
+  ok(srcs(dCams).every((s, i) => s.endsWith(`/remote/cam${i + 1}_flight.mp4?v=2.10.1`)), "demo sync switches cams to flight clips");
   eq(dCams.shadowRoot.getElementById("sleighbtn").hidden, false, "demo sync shows #sleighbtn");
   // Stop demo -> restores normal day clips
   dSleigh.shadowRoot.getElementById("demobtn").click();
   await sleep(120);
-  ok(srcs(dCams).every((s, i) => s.endsWith(`/remote/cam${i + 1}_day.mp4?v=2.10.0`)), "stopping demo restores day clips");
+  ok(srcs(dCams).every((s, i) => s.endsWith(`/remote/cam${i + 1}_day.mp4?v=2.10.1`)), "stopping demo restores day clips");
   eq(dCams.shadowRoot.getElementById("sleighbtn").hidden, true, "stopping demo hides #sleighbtn");
 
   // 6. Configurable compact telemetry_position ('bottom' | 'top') & board cams_position ('top' | 'bottom')
