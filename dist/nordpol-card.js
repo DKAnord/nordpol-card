@@ -23,7 +23,7 @@ ha-card{display:block}
  radial-gradient(120% 90% at 100% 100%,rgba(15,110,60,.55),transparent 60%),
  linear-gradient(160deg,#0d1836 0%,#081026 100%);
  border:1.5px solid rgba(255,214,120,.55);box-shadow:0 0 0 1px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.45),inset 0 0 40px rgba(255,214,120,.08);
- font-family:var(--paper-font-body1_-_font-family,system-ui,sans-serif)}
+ font-family:var(--ha-font-family-body,system-ui,sans-serif)}
 .np:before{content:"";position:absolute;left:0;right:0;top:0;height:7px;
  background:repeating-linear-gradient(135deg,#d6202f 0 14px,#fff 14px 28px);opacity:.9}
 .hd{display:flex;align-items:center;gap:10px;padding:18px 18px 6px;font-family:${FONT_X};
@@ -3914,7 +3914,7 @@ class NordpolBoardEditor extends HTMLElement {
     const tgt=(c.hero&&c.hero.target)||c.target||"";
     const tgtPh=defaultTarget(c);   /* same default as the card: 12-25 00:00 for fr/es/nl/it/pt, custom date → 00:00 */
     r.innerHTML=`<style>
-      .ed{display:grid;gap:12px;color-scheme:light dark;font-family:var(--paper-font-body1_-_font-family,system-ui,sans-serif);color:var(--primary-text-color,CanvasText)}
+      .ed{display:grid;gap:12px;color-scheme:light dark;font-family:var(--ha-font-family-body,system-ui,sans-serif);color:var(--primary-text-color,CanvasText)}
       .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
       label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600}
       input,select{box-sizing:border-box;width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--divider-color,color-mix(in srgb,currentColor 25%,transparent));

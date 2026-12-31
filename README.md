@@ -21,6 +21,7 @@ A self-contained Christmas dashboard for Home Assistant — **no YAML required**
 ## Quick Start (3 easy steps)
 
 ### 1. Install Nordpol Card
+<!-- ha-marketplace:exclude-start -->
 Click below to open Nordpol Card in the Home Assistant Marketplace, install it, and reload your browser:
 
 [![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=DKAnord&repository=nordpol-card&category=plugin)
@@ -34,6 +35,7 @@ Click below to open Nordpol Card in the Home Assistant Marketplace, install it, 
 * **Manual:** Copy `dist/nordpol-card.js` to `<config>/www/` and add `/local/nordpol-card.js` (JavaScript module) under *Settings → Dashboards → ⋮ → Resources*.
 
 </details>
+<!-- ha-marketplace:exclude-end -->
 
 ### 2. Create your Nice List (1 click)
 Create a dedicated **Local To-do** list named **`Nordpol nice list`** (`todo.nordpol_nice_list`) so the Nice List has its own place to store kids, scores, and the elf log (your other to-do lists are never touched):
