@@ -1,5 +1,3 @@
-export PATH := /config/.local/bin:$(PATH)
-
 .PHONY: check js-check elves-check
 
 check: js-check elves-check
